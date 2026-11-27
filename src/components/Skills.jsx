@@ -1,6 +1,7 @@
 import useReveal from '../hooks/useReveal';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading, techIcon } from './ui';
+import Carousel from './Carousel';
 
 export default function Skills() {
   const cardsRef = useReveal();
@@ -25,9 +26,14 @@ export default function Skills() {
           })}
         </ul>
 
-        <div ref={groupsRef} className="grid gap-4 mt-8 items-start" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px,1fr))' }}>
+        <div ref={groupsRef} className="reveal mt-8">
+          <Carousel
+            label="Skill groups"
+            itemLabel="Skill group"
+            slideClass="w-[85%] sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)]"
+          >
           {groups.map((group) => (
-            <div key={group.title} className="reveal glass rounded-2xl p-5">
+            <div key={group.title} className="glass rounded-2xl p-5 w-full min-h-[230px]">
               <h3 className="text-[13px] font-bold uppercase tracking-wider text-teal mb-3">{group.title}</h3>
               <ul className="flex flex-wrap gap-2">
                 {(group.items || []).map((label) => (
@@ -38,6 +44,7 @@ export default function Skills() {
               </ul>
             </div>
           ))}
+          </Carousel>
         </div>
       </div>
     </section>

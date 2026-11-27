@@ -23,8 +23,8 @@ export default function About() {
               <img
                 src={photo}
                 alt="Vishwjeet Kumar, Full Stack Laravel and Vue.js developer"
-                width={495}
-                height={520}
+                width={600}
+                height={750}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover object-top"

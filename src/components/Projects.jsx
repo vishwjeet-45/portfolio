@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, FolderGit2 } from 'lucide-react';
 import useReveal from '../hooks/useReveal';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading, techIcon } from './ui';
+import Carousel from './Carousel';
 import { optimizedImage, projectPath } from '../seo';
 
 function ProjectCover({ project }) {
@@ -38,13 +39,19 @@ export default function Projects() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
         <SectionHeading id="projects-title" title={heading} sub="Some of my recent work — open a project for the full case study" />
 
-        <ul ref={ref} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={ref} className="reveal">
+        <Carousel
+          label="Projects"
+          itemLabel="Project"
+          interval={5000}
+          slideClass="w-[88%] sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]"
+        >
           {items.map((p) => {
             const techs = (p.tech || '').split('·').map((t) => t.trim()).filter(Boolean);
             return (
-              <li key={p.name} className="reveal">
                 <article
-                  className={`group relative h-full glass glass-hover rounded-2xl overflow-hidden flex flex-col ${
+                  key={p.name}
+                  className={`group relative w-full glass glass-hover rounded-2xl overflow-hidden flex flex-col ${
                     p.highlight ? 'ring-1 ring-teal/50' : ''
                   }`}
                 >
@@ -58,9 +65,9 @@ export default function Projects() {
                         {p.name}
                       </Link>
                     </h3>
-                    <p className="text-text-body text-[14px] leading-relaxed grow">{p.desc}</p>
+                    <p className="text-text-body text-[14px] leading-relaxed line-clamp-4">{p.desc}</p>
                     {p.role && (
-                      <p className="text-[13px] text-text-dim">
+                      <p className="text-[13px] text-text-dim line-clamp-2">
                         <span className="text-amber font-semibold">My role:</span> {p.role}
                       </p>
                     )}
@@ -73,7 +80,7 @@ export default function Projects() {
                         ))}
                       </ul>
                     )}
-                    <div className="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 mt-1 border-t border-white/10 text-[13.5px] font-semibold">
+                    <div className="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 mt-auto border-t border-white/10 text-[13.5px] font-semibold">
                       <Link to={projectPath(p)} className="inline-flex items-center gap-1.5 text-teal hover:underline">
                         Details<span className="sr-only"> — {p.name.split(' — ')[0]}</span> <ArrowRight size={15} aria-hidden="true" />
                       </Link>
@@ -93,10 +100,10 @@ export default function Projects() {
                     </div>
                   </div>
                 </article>
-              </li>
             );
           })}
-        </ul>
+        </Carousel>
+        </div>
       </div>
     </section>
   );
