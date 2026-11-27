@@ -97,7 +97,7 @@ const items = content.projects.items || [];
 // Hero photo preload (LCP) — matches the srcset rendered by Hero.jsx.
 const heroPreload = content.hero.photoUrl
   ? `<link rel="preload" as="image" href="${esc(seo.optimizedImage(content.hero.photoUrl, 640))}" fetchpriority="high" />`
-  : '<link rel="preload" as="image" href="/images/vishwjeet-kumar-full-stack-developer-622.webp" imagesrcset="/images/vishwjeet-kumar-full-stack-developer-440.webp 440w, /images/vishwjeet-kumar-full-stack-developer-622.webp 622w" imagesizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px" fetchpriority="high" />';
+  : '<link rel="preload" as="image" href="/images/vishwjeet-kumar-full-stack-developer-banner-720.webp" imagesrcset="/images/vishwjeet-kumar-full-stack-developer-banner-480.webp 480w, /images/vishwjeet-kumar-full-stack-developer-banner-720.webp 720w" imagesizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px" fetchpriority="high" />';
 
 write('index.html', page('/', content, headFor({ ...seo.homeMeta(), ogType: 'profile', jsonLd: seo.homeJsonLd(content), preload: heroPreload })));
 

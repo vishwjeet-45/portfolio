@@ -6,10 +6,10 @@ import { optimizedImage } from '../seo';
 
 // Bundled cut-out photo (two widths). Admin → Hero → "Banner photo" overrides it.
 const DEFAULT_PHOTO = {
-  src: '/images/vishwjeet-kumar-full-stack-developer-622.webp',
-  srcSet: '/images/vishwjeet-kumar-full-stack-developer-440.webp 440w, /images/vishwjeet-kumar-full-stack-developer-622.webp 622w',
-  width: 622,
-  height: 1039,
+  src: '/images/vishwjeet-kumar-full-stack-developer-banner-720.webp',
+  srcSet: '/images/vishwjeet-kumar-full-stack-developer-banner-480.webp 480w, /images/vishwjeet-kumar-full-stack-developer-banner-720.webp 720w',
+  width: 720,
+  height: 995,
 };
 
 function HeroPhoto({ url, alt }) {
@@ -107,16 +107,16 @@ export default function Hero() {
             <HeroPhoto url={hero.photoUrl} alt={`${hero.name} — ${hero.titleBefore} ${hero.titleHighlight}`} />
           </div>
 
-          <span className="float absolute -left-2 top-[18%] w-12 h-12 rounded-xl glass flex items-center justify-center" style={{ '--d': '0s', '--r': '-8deg' }} aria-hidden="true">
+          <span className="float z-10 absolute -left-2 top-[18%] w-12 h-12 rounded-xl glass flex items-center justify-center" style={{ '--d': '0s', '--r': '-8deg' }} aria-hidden="true">
             <SiLaravel size={22} color="#FF2D20" />
           </span>
-          <span className="float absolute -right-1 top-[30%] w-12 h-12 rounded-xl glass flex items-center justify-center" style={{ '--d': '1.2s', '--r': '6deg' }} aria-hidden="true">
+          <span className="float z-10 absolute -right-1 top-[30%] w-12 h-12 rounded-xl glass flex items-center justify-center" style={{ '--d': '1.2s', '--r': '6deg' }} aria-hidden="true">
             <SiVuedotjs size={22} color="#42B883" />
           </span>
-          <span className="float absolute left-[2%] bottom-[22%] w-11 h-11 rounded-xl glass hidden sm:flex items-center justify-center" style={{ '--d': '2.1s', '--r': '4deg' }} aria-hidden="true">
+          <span className="float z-10 absolute left-[2%] bottom-[22%] w-11 h-11 rounded-xl glass hidden sm:flex items-center justify-center" style={{ '--d': '2.1s', '--r': '4deg' }} aria-hidden="true">
             <SiPhp size={24} color="#8892BF" />
           </span>
-          <span className="float absolute right-[8%] top-[6%] font-mono text-[13px] text-teal glass rounded-lg px-2.5 py-1" style={{ '--d': '.6s' }} aria-hidden="true">
+          <span className="float z-10 absolute right-[8%] top-[6%] font-mono text-[13px] text-teal glass rounded-lg px-2.5 py-1" style={{ '--d': '.6s' }} aria-hidden="true">
             &lt;/&gt;
           </span>
         </div>
