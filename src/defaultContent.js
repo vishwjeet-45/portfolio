@@ -97,6 +97,8 @@ export const defaultContent = {
       {
         role: 'Full Stack Developer',
         company: 'DDT Software & Ecommerce Pvt Ltd, New Delhi',
+        website: 'https://ddtsoftwareandecommerce.com/',
+        logoUrl: '/images/companies/ddt-software-and-ecommerce.webp',
         date: 'Sep 2025 — Present',
         current: true,
         points: [
@@ -111,6 +113,8 @@ export const defaultContent = {
       {
         role: 'Laravel / PHP Developer',
         company: 'Ipistis Technologies',
+        website: 'https://www.ipistis.com/',
+        logoUrl: '/images/companies/ipistis-technologies.webp',
         date: 'Aug 2024 — Sep 2025',
         current: false,
         points: [
@@ -124,6 +128,8 @@ export const defaultContent = {
       {
         role: 'Laravel / PHP Developer',
         company: 'Hilt Web Solutions',
+        website: 'https://hiltweb.com/',
+        logoUrl: '/images/companies/hilt-web-solutions.webp',
         date: 'Mar 2023 — Aug 2024',
         current: false,
         points: [

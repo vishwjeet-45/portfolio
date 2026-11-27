@@ -11,10 +11,17 @@ export default function ExperienceEditor({ value, onChange }) {
         items={value.jobs || []}
         onChange={set('jobs')}
         itemLabel="Job"
-        emptyItem={{ role: '', company: '', date: '', current: false, points: [] }}
+        emptyItem={{ role: '', company: '', website: '', logoUrl: '', date: '', current: false, points: [] }}
         fields={[
           { key: 'role', label: 'Role / title', type: 'text' },
           { key: 'company', label: 'Company', type: 'text' },
+          { key: 'website', label: 'Company website (e.g. https://company.com) — logo khud aa jayega', type: 'text' },
+          {
+            key: 'logoUrl',
+            label: 'Company logo (optional)',
+            type: 'image',
+            helpText: 'Khaali chhodoge to website se logo apne aap aa jayega. Square logo sabse achha lagta hai.',
+          },
           { key: 'date', label: 'Date range', type: 'text' },
           { key: 'current', label: 'Currently working here?', type: 'checkbox' },
           { key: 'points', label: 'Responsibilities / bullet points', type: 'stringlist' },
