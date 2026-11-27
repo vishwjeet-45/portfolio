@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Download, Menu, X } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import ShareButton from './ShareButton';
+import { navLinks } from './ui';
 
 function Logo() {
   return (
@@ -20,15 +22,20 @@ function Logo() {
 
 export default function Header() {
   const { content } = useContent();
-  const { brand, brandSuffix, links } = content.header;
+  const { brand, brandSuffix } = content.header;
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+  const links = navLinks(content.header.links, isHome);
   const resumeUrl = content.hero.resumeUrl;
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#home');
+  const [sectionActive, setActive] = useState('#home');
+  const active = isHome ? sectionActive : pathname.startsWith('/blog') ? '/blog' : '';
   const [scrolled, setScrolled] = useState(false);
 
   // Highlight the link of the section currently in view.
+  const linkKey = links.map((l) => l.href).join(' ');
   useEffect(() => {
-    const ids = links.map((l) => l.href).filter((h) => h.startsWith('#'));
+    const ids = isHome ? linkKey.split(' ').filter((h) => h.startsWith('#')) : [];
     const sections = ids.map((h) => document.querySelector(h)).filter(Boolean);
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
@@ -42,7 +49,7 @@ export default function Header() {
       io.disconnect();
       window.removeEventListener('scroll', onScroll);
     };
-  }, [links]);
+  }, [linkKey, isHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -58,7 +65,7 @@ export default function Header() {
       }`}
     >
       <nav aria-label="Main" className="max-w-[1200px] mx-auto px-5 sm:px-7 h-[72px] flex items-center justify-between gap-4">
-        <a href="#home" className="flex items-center gap-2.5 shrink-0" aria-label={`${brand} — home`}>
+        <a href={isHome ? '#home' : '/'} className="flex items-center gap-2.5 shrink-0" aria-label={`${brand} — home`}>
           <Logo />
           <span className="leading-tight">
             <span className="block font-extrabold text-[17px] text-text">{brand}</span>
@@ -70,7 +77,7 @@ export default function Header() {
           {links.map((l) => (
             <li key={l.href}>
               <a
-                href={l.href}
+                href={l.to}
                 aria-current={active === l.href ? 'true' : undefined}
                 className={`px-3.5 py-2 rounded-lg transition-colors ${
                   active === l.href ? 'bg-blue text-white font-semibold' : 'text-text-body hover:text-teal'
@@ -112,7 +119,7 @@ export default function Header() {
             {links.map((l) => (
               <li key={l.href}>
                 <a
-                  href={l.href}
+                  href={l.to}
                   onClick={() => setOpen(false)}
                   className={`block px-3 py-3 rounded-lg text-[15px] ${active === l.href ? 'text-teal font-semibold' : 'text-text-body'}`}
                 >

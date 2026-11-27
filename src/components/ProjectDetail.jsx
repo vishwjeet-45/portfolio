@@ -37,7 +37,7 @@ export default function ProjectDetail() {
     setActiveImg(0);
   }, [slug]);
 
-  if (!project) {
+  if (!project || project.hidden) {
     // A project added from the admin may not be in the built HTML yet —
     // wait for Firestore before deciding it doesn't exist.
     if (loading) return <div className="min-h-screen" />;

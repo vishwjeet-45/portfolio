@@ -14,6 +14,8 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetail from './components/ProjectDetail';
 import NotFound from './components/NotFound';
+import BlogList from './components/blog/BlogList';
+import BlogPost from './components/blog/BlogPost';
 import useSeo from './hooks/useSeo';
 import { homeMeta } from './seo';
 
@@ -55,6 +57,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Portfolio />} />
       <Route path="/projects/:slug" element={<ProjectDetail />} />
+      <Route path="/blog" element={<BlogList />} />
+      <Route path="/blog/:slug" element={<BlogPost />} />
       <Route
         path="/admin/login"
         element={

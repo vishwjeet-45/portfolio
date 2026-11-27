@@ -12,7 +12,10 @@ export default function ProjectsEditor({ value, onChange }) {
         items={value.items || []}
         onChange={set('items')}
         itemLabel="Project"
+        itemTitle={(p) => (p.name || '').split(' — ')[0]}
+        itemBadge={(p) => (p.hidden ? { text: 'HIDDEN', tone: 'off' } : null)}
         emptyItem={{
+          hidden: false,
           tag: '',
           name: '',
           desc: '',
@@ -29,6 +32,15 @@ export default function ProjectsEditor({ value, onChange }) {
           screenshots: [],
         }}
         fields={[
+          {
+            key: 'hidden',
+            label: 'Show on website',
+            type: 'toggle',
+            invert: true,
+            onText: 'VISIBLE',
+            offText: 'HIDDEN',
+            helpText: "OFF karoge to ye project website ke slider, detail page aur sitemap se hat jayega (data delete nahi hoga). 'Save changes' dabana mat bhoolna.",
+          },
           { key: 'tag', label: 'Tag (e.g. 01 / Open Source)', type: 'text' },
           { key: 'name', label: 'Project name', type: 'text' },
           { key: 'desc', label: 'Short description (shown on card)', type: 'textarea' },

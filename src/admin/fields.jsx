@@ -37,6 +37,31 @@ export function CheckboxField({ label, checked, onChange }) {
   );
 }
 
+// On/off switch. `invert` stores the opposite of what is shown — e.g. the
+// "Show on website" switch saves `hidden`, so items saved before the switch
+// existed (no `hidden` field) stay visible.
+export function ToggleField({ label, checked, onChange, invert = false, onText = 'ON', offText = 'OFF', helpText }) {
+  const on = invert ? !checked : !!checked;
+  return (
+    <div className="mb-4">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        onClick={() => onChange(invert ? on : !on)}
+        className="flex items-center gap-3 text-sm text-text font-mono"
+      >
+        <span className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors ${on ? 'bg-teal' : 'bg-line'}`}>
+          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
+        </span>
+        <span>{label}</span>
+        <span className={`text-[11px] font-bold ${on ? 'text-teal' : 'text-red-400'}`}>{on ? onText : offText}</span>
+      </button>
+      {helpText && <p className="text-[11px] text-text-dim mt-1.5 ml-14">{helpText}</p>}
+    </div>
+  );
+}
+
 export function StringListField({ label, value = [], onChange, placeholder }) {
   function update(i, v) {
     const next = [...value];

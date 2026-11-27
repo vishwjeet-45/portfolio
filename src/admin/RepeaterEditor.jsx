@@ -1,14 +1,16 @@
 import { Plus, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
-import { TextField, TextAreaField, CheckboxField, StringListField, PairListField } from './fields';
+import { TextField, TextAreaField, CheckboxField, ToggleField, StringListField, PairListField } from './fields';
 import ImageUpload from './ImageUpload';
 import ImageListUpload from './ImageListUpload';
 import { StarPicker } from '../components/StarRatingWidgets';
 
 /**
  * fields: [{ key, label, type }]
- * type: 'text' | 'textarea' | 'checkbox' | 'stringlist' | 'image' | 'imagelist' | 'linklist' | 'rating'
+ * type: 'text' | 'textarea' | 'checkbox' | 'toggle' | 'stringlist' | 'image' | 'imagelist' | 'linklist' | 'rating'
+ * itemTitle: optional (item) => string shown next to "Project #1"
+ * itemBadge: optional (item) => { text, tone: 'off' | 'on' } | null
  */
-export default function RepeaterEditor({ items = [], onChange, fields, emptyItem, itemLabel = 'Item', folder }) {
+export default function RepeaterEditor({ items = [], onChange, fields, emptyItem, itemLabel = 'Item', folder, itemTitle, itemBadge }) {
   function update(idx, key, val) {
     onChange(items.map((it, i) => (i === idx ? { ...it, [key]: val } : it)));
   }
@@ -31,8 +33,18 @@ export default function RepeaterEditor({ items = [], onChange, fields, emptyItem
       {items.map((item, idx) => (
         <div key={idx} className="border border-line rounded-lg p-4 bg-bg">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-mono text-teal">
-              {itemLabel} #{idx + 1}
+            <span className="flex items-center gap-2 min-w-0 text-xs font-mono text-teal">
+              <span className="shrink-0">{itemLabel} #{idx + 1}</span>
+              {itemTitle?.(item) && <span className="truncate text-text-dim">— {itemTitle(item)}</span>}
+              {itemBadge?.(item) && (
+                <span
+                  className={`shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                    itemBadge(item).tone === 'off' ? 'bg-red-500/15 text-red-400' : 'bg-teal/15 text-teal'
+                  }`}
+                >
+                  {itemBadge(item).text}
+                </span>
+              )}
             </span>
             <div className="flex items-center gap-3">
               <button type="button" onClick={() => move(idx, -1)} className="text-text-dim hover:text-amber" title="Move up">
@@ -56,6 +68,20 @@ export default function RepeaterEditor({ items = [], onChange, fields, emptyItem
             }
             if (f.type === 'checkbox') {
               return <CheckboxField key={f.key} label={f.label} checked={val} onChange={(v) => update(idx, f.key, v)} />;
+            }
+            if (f.type === 'toggle') {
+              return (
+                <ToggleField
+                  key={f.key}
+                  label={f.label}
+                  checked={val}
+                  invert={f.invert}
+                  onText={f.onText}
+                  offText={f.offText}
+                  helpText={f.helpText}
+                  onChange={(v) => update(idx, f.key, v)}
+                />
+              );
             }
             if (f.type === 'stringlist') {
               return <StringListField key={f.key} label={f.label} value={val || []} onChange={(v) => update(idx, f.key, v)} />;

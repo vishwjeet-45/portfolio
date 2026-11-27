@@ -186,3 +186,37 @@ karna zaroori hai — warna comments submit/manage nahi ho payenge.
   Bada content change karne ke baad Vercel pe ek redeploy kar dena.
 - Project URLs ab `/projects/<slug>` hain (jaise `/projects/support-on-wheels`).
   Purane `/projects/0` links naye URL pe redirect ho jaate hain.
+
+## Blog
+
+Admin → **Blog** tab → **New post**. Title, short summary, cover image, tags,
+publish date and the article (Markdown: `## heading`, `**bold**`, `- list`,
+```` ``` ```` code, **Insert image** button uploads to Cloudinary). Turn
+**Publish on website** ON and press **Save & publish**. Drafts stay admin-only.
+
+- Public pages: `/blog` (all posts, tag filter) and `/blog/<slug>`.
+- Posts are stored in the Firestore `blogs` collection (one document per post,
+  document ID = slug), not in `site/content` — so the main content document
+  never grows. Blog posts are saved from the Blog tab itself, not with
+  "Save changes".
+- Don't change a post's URL after publishing — shared links would break.
+
+### One-time setup (required)
+
+1. **Firestore rules** — Firebase Console → Firestore → Rules → paste the
+   whole `firestore.rules` file from this repo → **Publish**. It adds the
+   `blogs` (public reads published posts only) and `private` (admin only)
+   rules. Without this the Blog tab shows a load error.
+2. **Auto rebuild (recommended)** — posts appear on /blog immediately, but
+   Google/WhatsApp/Facebook get the post's title and banner from the
+   prerendered HTML, which updates on deploy. Vercel → Project → Settings →
+   Git → **Deploy Hooks** → create one for branch `main` → paste its URL in
+   Admin → Blog → *Auto rebuild* → Save. Every publish then triggers a
+   rebuild (1–2 min). The URL is stored in Firestore `private/settings`,
+   readable only by the signed-in admin.
+
+## Hide / show a project
+
+Admin → Projects → each project has a **Show on website** switch. OFF hides it
+from the slider, its detail page and the sitemap (data is kept). Press
+**Save changes** afterwards.

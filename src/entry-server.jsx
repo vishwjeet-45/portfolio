@@ -5,15 +5,20 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import { ContentContext } from './context/ContentContext';
+import { BlogContext } from './context/BlogContext';
 
 export { resolveContent } from './contentSync';
 export * as seo from './seo';
+export { fetchPostSummaries, fetchPost } from './blog';
 
-export function render(url, content) {
+// blog: { posts } for /blog, { post } for /blog/<slug>
+export function render(url, content, blog = {}) {
   return renderToString(
     <StaticRouter location={url}>
       <ContentContext.Provider value={{ content, loading: false }}>
-        <App />
+        <BlogContext.Provider value={blog}>
+          <App />
+        </BlogContext.Provider>
       </ContentContext.Provider>
     </StaticRouter>
   );

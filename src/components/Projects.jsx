@@ -30,9 +30,17 @@ function ProjectCover({ project }) {
 }
 
 export default function Projects() {
-  const ref = useReveal();
   const { content } = useContent();
-  const { heading, items } = content.projects;
+  // Projects switched off in Admin → Projects ("Show on website") are skipped.
+  const items = (content.projects.items || []).filter((p) => !p.hidden);
+  if (items.length === 0) return null;
+  return <ProjectsSection heading={content.projects.heading} items={items} />;
+}
+
+// Separate component so the reveal observer mounts together with the section
+// (it would never attach if the section first rendered as null).
+function ProjectsSection({ heading, items }) {
+  const ref = useReveal();
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative py-12 md:py-16">

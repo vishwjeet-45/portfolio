@@ -20,6 +20,7 @@ import CertificationsEditor from './sections/CertificationsEditor';
 import EducationEditor from './sections/EducationEditor';
 import FooterEditor from './sections/FooterEditor';
 import CommentsAdmin from './sections/CommentsAdmin';
+import BlogAdmin from './sections/BlogAdmin';
 
 const TABS = [
   { key: 'header', label: 'Header', Editor: HeaderEditor },
@@ -29,6 +30,8 @@ const TABS = [
   { key: 'skills', label: 'Skills', Editor: SkillsEditor },
   { key: 'experience', label: 'Experience', Editor: ExperienceEditor },
   { key: 'projects', label: 'Projects', Editor: ProjectsEditor },
+  // Saves its own documents — the "Save changes" button doesn't apply.
+  { key: 'blog', label: 'Blog', Editor: BlogAdmin, standalone: true },
   { key: 'services', label: 'Services', Editor: ServicesEditor },
   { key: 'testimonials', label: 'Testimonials', Editor: TestimonialsEditor },
   { key: 'certifications', label: 'Certifications', Editor: CertificationsEditor },
@@ -80,7 +83,8 @@ export default function AdminDashboard() {
     return <div className="min-h-screen flex items-center justify-center text-text-dim font-mono text-sm">Loading content…</div>;
   }
 
-  const ActiveEditor = TABS.find((t) => t.key === activeTab)?.Editor;
+  const activeDef = TABS.find((t) => t.key === activeTab);
+  const ActiveEditor = activeDef?.Editor;
 
   return (
     <div className="min-h-screen bg-bg text-text flex">
@@ -122,7 +126,7 @@ export default function AdminDashboard() {
       <main className="flex-1 overflow-y-auto">
         <div className="sticky top-0 z-10 bg-bg/90 backdrop-blur-md border-b border-line px-8 py-4 flex items-center justify-between">
           <span className="font-mono text-xs text-text-dim">Editing: {TABS.find((t) => t.key === activeTab)?.label}</span>
-          <div className="flex items-center gap-3">
+          <div className={`flex items-center gap-3 ${activeDef?.standalone ? 'hidden' : ''}`}>
             {status.state === 'saved' && (
               <span className="inline-flex items-center gap-1.5 text-xs text-teal font-mono">
                 <Check size={14} /> {status.message}
@@ -149,7 +153,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="max-w-[720px] px-8 py-8">
+        <div className={`${activeDef?.standalone ? 'max-w-[900px]' : 'max-w-[720px]'} px-8 py-8`}>
           {ActiveEditor && (
             <ActiveEditor value={draft[activeTab]} onChange={(v) => setDraft((d) => ({ ...d, [activeTab]: v }))} />
           )}

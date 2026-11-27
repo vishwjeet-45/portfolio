@@ -16,6 +16,7 @@ export default function ShareButton({
   text = 'Check out the portfolio of Vishwjeet Kumar — Full Stack Laravel & Vue.js Developer',
   variant = 'icon',
   label = 'Share',
+  heading = 'Share portfolio',
   className = '',
 }) {
   const url = `${SITE_URL}${path}`;
@@ -140,7 +141,7 @@ export default function ShareButton({
             className="relative w-full sm:max-w-[420px] max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#0C1430] p-5 shadow-2xl"
           >
             <div className="flex items-center justify-between mb-3">
-              <h2 id="share-title" className="text-[18px] font-bold">Share portfolio</h2>
+              <h2 id="share-title" className="text-[18px] font-bold">{heading}</h2>
               <button type="button" onClick={close} aria-label="Close" className="w-10 h-10 rounded-full hover:bg-white/[0.06] flex items-center justify-center text-text-dim">
                 <X size={18} />
               </button>

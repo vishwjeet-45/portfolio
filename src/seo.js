@@ -49,9 +49,9 @@ export function projectMeta(project) {
 
 // A project's first screenshot as a 1200x630 JPEG banner (Cloudinary crops
 // it); falls back to the site banner.
-export function ogImage(url) {
+export function ogImage(url, gravity = 'north') {
   if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) return OG_IMAGE;
-  return url.replace('/image/upload/', '/image/upload/c_fill,g_north,w_1200,h_630,f_jpg,q_80/');
+  return url.replace('/image/upload/', `/image/upload/c_fill,g_${gravity},w_1200,h_630,f_jpg,q_80/`);
 }
 
 export const homeMeta = () => ({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: '/', image: OG_IMAGE });
@@ -109,6 +109,90 @@ export function projectJsonLd(project) {
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/#projects` },
       { '@type': 'ListItem', position: 3, name: (project.name || '').split(' — ')[0], item: `${SITE_URL}${meta.path}` },
+    ],
+  };
+}
+
+// ---- Blog ----
+
+export const BLOG_TITLE = 'Blog — Vishwjeet Kumar | Laravel, Vue.js & Full Stack Development';
+export const BLOG_DESCRIPTION =
+  'Articles by Vishwjeet Kumar on Laravel, PHP, Vue.js, React Native, REST APIs, SaaS architecture and lessons from real full stack projects.';
+
+export const blogPath = (slug) => `/blog/${slug}`;
+
+export const blogListMeta = () => ({ title: BLOG_TITLE, description: BLOG_DESCRIPTION, path: '/blog', image: OG_IMAGE });
+
+export function blogPostMeta(post) {
+  return {
+    title: `${post.title} | Vishwjeet Kumar`,
+    description: truncate(post.excerpt || post.content || post.title, 158),
+    path: blogPath(post.slug),
+    image: ogImage(post.coverImage, 'auto'),
+  };
+}
+
+const author = { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Vishwjeet Kumar', url: `${SITE_URL}/` };
+
+export function blogListJsonLd(posts) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Blog',
+        '@id': `${SITE_URL}/blog#blog`,
+        url: `${SITE_URL}/blog`,
+        name: 'Vishwjeet Kumar — Blog',
+        description: BLOG_DESCRIPTION,
+        inLanguage: 'en',
+        author,
+        blogPost: posts.map((p) => ({
+          '@type': 'BlogPosting',
+          headline: p.title,
+          url: `${SITE_URL}${blogPath(p.slug)}`,
+          datePublished: p.publishedAt || undefined,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+        ],
+      },
+    ],
+  };
+}
+
+export function blogPostJsonLd(post) {
+  const meta = blogPostMeta(post);
+  const url = `${SITE_URL}${meta.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: post.title,
+        description: meta.description,
+        image: meta.image,
+        url,
+        mainEntityOfPage: url,
+        datePublished: post.publishedAt || undefined,
+        dateModified: post.updatedAt || post.publishedAt || undefined,
+        keywords: (post.tags || []).join(', ') || undefined,
+        inLanguage: 'en',
+        author,
+        publisher: author,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        ],
+      },
     ],
   };
 }

@@ -91,3 +91,15 @@ export function SocialLinks({ socials = [], size = 18, className = '' }) {
     </ul>
   );
 }
+
+// Nav links from the admin are in-page anchors (#about); the Blog link is a
+// page. Adds the Blog link (before Contact) unless the admin already has one,
+// and turns anchors into /#about when not on the home page.
+export function navLinks(links = [], isHome = true) {
+  const list = [...links];
+  if (!list.some((l) => l.href.startsWith('/blog'))) {
+    const at = list.findIndex((l) => l.href === '#contact');
+    list.splice(at === -1 ? list.length : at, 0, { href: '/blog', label: 'Blog' });
+  }
+  return list.map((l) => ({ ...l, to: !isHome && l.href.startsWith('#') ? `/${l.href}` : l.href }));
+}

@@ -1,5 +1,6 @@
-// Runs after `vite build`: renders the home page, every project page and the
-// 404 page to static HTML, and writes robots.txt + sitemap.xml.
+// Runs after `vite build`: renders the home page, every visible project page,
+// the blog list, every published blog post and the 404 page to static HTML,
+// and writes robots.txt + sitemap.xml.
 //
 // Content comes from Firestore (public read) at build time, so the static
 // HTML matches the live site; on failure it falls back to defaultContent.
@@ -14,7 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const env = { ...loadEnv('production', root, ''), ...process.env };
 
-const { render, resolveContent, seo } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
+const { render, resolveContent, seo, fetchPostSummaries, fetchPost } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
 
 // Firestore REST value → plain JS
 function fromFirestore(v) {
@@ -80,12 +81,13 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 // the last deploy (see vercel.json rewrites).
 fs.writeFileSync(path.join(dist, 'spa.html'), template.replace('<!--app-html-->', '').replace('<!--initial-content-->', ''));
 
-function page(url, content, head) {
-  const html = render(url, content);
+function page(url, content, head, blog) {
+  const html = render(url, content, blog);
+  const initialBlog = blog ? `<script>window.__INITIAL_BLOG__=${jsonForHtml(blog)}</script>` : '';
   return template
     .replace(/<!-- seo:start[\s\S]*?<!-- seo:end -->/, head)
     .replace('<!--app-html-->', html)
-    .replace('<!--initial-content-->', `<script>window.__INITIAL_CONTENT__=${jsonForHtml(content)}</script>`);
+    .replace('<!--initial-content-->', `<script>window.__INITIAL_CONTENT__=${jsonForHtml(content)}</script>${initialBlog}`);
 }
 
 function write(file, html) {
@@ -95,7 +97,8 @@ function write(file, html) {
 }
 
 const content = resolveContent(await loadSavedContent());
-const items = content.projects.items || [];
+// Projects switched off in the admin get no page and no sitemap entry.
+const items = (content.projects.items || []).filter((p) => !p.hidden);
 
 // Hero photo preload (LCP) — matches the srcset rendered by Hero.jsx.
 const heroPreload = content.hero.photoUrl
@@ -113,20 +116,49 @@ for (const project of items) {
   write(`${meta.path.slice(1)}.html`, page(meta.path, content, headFor({ ...meta, ogType: 'article', jsonLd: seo.projectJsonLd(project) })));
 }
 
+// ---- Blog ----
+let posts = [];
+try {
+  posts = await fetchPostSummaries(env.VITE_FIREBASE_PROJECT_ID);
+} catch (err) {
+  console.warn(`[prerender] Blog posts unavailable (${err.message}) — /blog renders without posts.`);
+}
+write('blog.html', page('/blog', content, headFor({ ...seo.blogListMeta(), jsonLd: seo.blogListJsonLd(posts) }), { posts }));
+
+const postPages = [];
+for (const summary of posts) {
+  try {
+    const post = await fetchPost(summary.slug, env.VITE_FIREBASE_PROJECT_ID);
+    if (!post) continue;
+    const meta = seo.blogPostMeta(post);
+    // /blog/<slug>.html is served at /blog/<slug> (cleanUrls in vercel.json)
+    write(`${meta.path.slice(1)}.html`, page(meta.path, content, headFor({ ...meta, ogType: 'article', jsonLd: seo.blogPostJsonLd(post) }), { post }));
+    postPages.push({ path: meta.path, lastmod: (post.updatedAt || post.publishedAt || '').slice(0, 10) });
+  } catch (err) {
+    console.warn(`[prerender] Blog post "${summary.slug}" skipped (${err.message}).`);
+  }
+}
+
 write(
   '404.html',
   page('/404', content, headFor({ title: 'Page not found | Vishwjeet Kumar', description: 'This page does not exist.', path: '/404', image: seo.OG_IMAGE, noindex: true }))
 );
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['/', ...seen];
+const entries = [
+  { path: '/', changefreq: 'monthly', priority: '1.0' },
+  ...[...seen].map((p) => ({ path: p, changefreq: 'yearly', priority: '0.7' })),
+  { path: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: postPages[0]?.lastmod },
+  ...postPages.map((p) => ({ ...p, changefreq: 'monthly', priority: '0.7' })),
+];
+const urls = entries.map((e) => e.path);
 write(
   'sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url>\n    <loc>${seo.SITE_URL}${u}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u === '/' ? 'monthly' : 'yearly'}</changefreq>\n    <priority>${u === '/' ? '1.0' : '0.7'}</priority>\n  </url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
+    .map((e) => `  <url>\n    <loc>${seo.SITE_URL}${e.path}</loc>\n    <lastmod>${e.lastmod || today}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`)
     .join('\n')}\n</urlset>\n`
 );
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${seo.SITE_URL}/sitemap.xml\n`);
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`[prerender] ${urls.length} pages + 404, sitemap.xml, robots.txt (${content === null ? 'defaults' : 'live content'})`);
+console.log(`[prerender] ${urls.length} pages (${postPages.length} blog posts) + 404, sitemap.xml, robots.txt`);

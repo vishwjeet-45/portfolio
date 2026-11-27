@@ -1,10 +1,13 @@
 import { ArrowUp } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
+import { navLinks } from './ui';
 
 export default function Footer() {
   const { content } = useContent();
   const f = content.footer;
-  const links = content.header.links || [];
+  const isHome = useLocation().pathname === '/';
+  const links = navLinks(content.header.links, isHome);
 
   return (
     <footer className="relative mt-6 border-t border-line">
@@ -15,12 +18,12 @@ export default function Footer() {
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px]">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="text-text-dim hover:text-teal transition-colors">{l.label}</a>
+                <a href={l.to} className="text-text-dim hover:text-teal transition-colors">{l.label}</a>
               </li>
             ))}
           </ul>
         </nav>
-        <a href="#home" aria-label="Back to top" className="w-11 h-11 rounded-full glass flex items-center justify-center text-text hover:text-teal hover:-translate-y-0.5 transition-all">
+        <a href={isHome ? '#home' : '#top'} aria-label="Back to top" className="w-11 h-11 rounded-full glass flex items-center justify-center text-text hover:text-teal hover:-translate-y-0.5 transition-all">
           <ArrowUp size={18} />
         </a>
       </div>
