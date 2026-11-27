@@ -1,4 +1,4 @@
-import { TextField, PairListField } from '../fields';
+import { TextField, TextAreaField } from '../fields';
 import ImageUpload from '../ImageUpload';
 import FileUpload from '../FileUpload';
 
@@ -6,45 +6,36 @@ export default function HeroEditor({ value, onChange }) {
   const set = (key) => (v) => onChange({ ...value, [key]: v });
   return (
     <div>
-      <h2 className="text-lg font-bold text-text mb-1">Hero Section</h2>
-      <p className="text-xs text-text-dim mb-5">Top heading, profile photo (optional), aur contact info.</p>
-
-      <TextField label="Heading — pehla hissa" value={value.headingBefore} onChange={set('headingBefore')} />
-      <TextField label="Heading — highlighted (amber) hissa" value={value.headingHighlight} onChange={set('headingHighlight')} />
-      <TextField label="Heading — aakhri hissa" value={value.headingAfter} onChange={set('headingAfter')} />
+      <h2 className="text-lg font-bold text-text mb-1">Hero Banner</h2>
+      <p className="text-xs text-text-dim mb-5">Top banner ka text, banner photo, resume aur contact info.</p>
 
       <ImageUpload
-        label="Profile photo (optional)"
+        label="Banner photo (right side)"
         value={value.photoUrl}
         onChange={set('photoUrl')}
-        folder="hero"
-        helpText="Agar upload nahi karoge to sirf text dikhega, jaisa abhi hai."
+        helpText="Transparent background wali PNG/WebP sabse achhi lagti hai (jaise remove.bg se). Khaali chhodoge to default photo dikhegi."
+        emptyText="Default banner photo use ho rahi hai."
       />
+
+      <TextField label="Greeting" value={value.greeting} onChange={set('greeting')} />
+      <TextField label="Name (H1 — SEO ke liye important)" value={value.name} onChange={set('name')} />
+      <TextField label="Title — pehla hissa (e.g. Full Stack)" value={value.titleBefore} onChange={set('titleBefore')} />
+      <TextField label="Title — highlighted (orange) hissa" value={value.titleHighlight} onChange={set('titleHighlight')} />
+      <TextField label="Technologies line" value={value.techLine} onChange={set('techLine')} />
+      <TextAreaField label="Short intro" value={value.intro} onChange={set('intro')} rows={3} />
 
       <FileUpload
         label="Resume (PDF upload)"
         value={value.resumeUrl}
         onChange={set('resumeUrl')}
         accept=".pdf"
-        helpText="Nayi PDF upload karo — 'Download Resume' button isi file ko dega. Upload ke baad 'Save changes' dabana mat bhoolna."
+        helpText="Nayi PDF upload karo — 'Download CV' button isi file ko dega. Upload ke baad 'Save changes' dabana mat bhoolna."
       />
       <TextField label="Resume URL (ya manually link paste karo)" value={value.resumeUrl} onChange={set('resumeUrl')} />
       <TextField label="GitHub URL" value={value.githubUrl} onChange={set('githubUrl')} />
       <TextField label="Phone" value={value.phone} onChange={set('phone')} />
       <TextField label="Email" value={value.email} onChange={set('email')} />
       <TextField label="Location" value={value.location} onChange={set('location')} />
-      <TextField label="Live project — label" value={value.liveProjectLabel} onChange={set('liveProjectLabel')} />
-      <TextField label="Live project — URL" value={value.liveProjectUrl} onChange={set('liveProjectUrl')} />
-
-      <PairListField
-        label="Terminal lines (command / output)"
-        value={value.terminalLines || []}
-        onChange={set('terminalLines')}
-        keyA="t"
-        keyB="out"
-        placeholderA="command"
-        placeholderB="output text"
-      />
     </div>
   );
 }

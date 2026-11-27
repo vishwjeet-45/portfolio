@@ -1,76 +1,28 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa6';
-import { SiLeetcode } from 'react-icons/si';
-import { Package, Link as LinkIcon } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
-
-const ICONS = {
-  github: FaGithub,
-  linkedin: FaLinkedin,
-  email: FaEnvelope,
-  leetcode: SiLeetcode,
-  packagist: Package,
-};
-
-function iconFor(label) {
-  const key = (label || '').toLowerCase();
-  for (const k of Object.keys(ICONS)) {
-    if (key.includes(k)) return ICONS[k];
-  }
-  return LinkIcon;
-}
 
 export default function Footer() {
   const { content } = useContent();
   const f = content.footer;
+  const links = content.header.links || [];
 
   return (
-    <footer id="contact" className="relative z-10 py-16 pb-10">
-      <div className="max-w-[1080px] mx-auto px-7">
-        <div className="reveal in-view bg-bg-raised border border-line rounded-2xl p-9 md:p-11 text-center">
-          <h2 className="text-[clamp(24px,4vw,36px)] font-extrabold mb-3.5">{f.heading}</h2>
-          <p className="text-text-dim max-w-[520px] mx-auto mb-6">{f.subtext}</p>
-          <div className="flex flex-wrap justify-center gap-3.5 mb-9">
-            <a
-              href={`mailto:${f.ctaEmail}`}
-              className="font-mono text-[13.5px] px-5.5 py-3 rounded-lg bg-amber hover:bg-amber-hover text-bg font-bold transition-colors"
-            >
-              Email me
-            </a>
-            <a
-              href={`tel:${f.ctaPhone}`}
-              className="font-mono text-[13.5px] px-5.5 py-3 rounded-lg border border-line hover:border-amber hover:text-amber transition-colors"
-            >
-              Call: {f.ctaPhone}
-            </a>
-            <a
-              href={f.ctaProjectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-[13.5px] px-5.5 py-3 rounded-lg border border-line hover:border-amber hover:text-amber transition-colors"
-            >
-              {f.ctaProjectLabel}
-            </a>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-6 pt-6 border-t border-line">
-            {(f.socials || []).map(({ label, href }) => {
-              const Icon = iconFor(label);
-              return (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-[13px] text-text-dim hover:text-teal transition-colors"
-                >
-                  <Icon size={16} />
-                  {label}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-        <div className="text-center font-mono text-xs text-text-dim mt-9">{f.copyright}</div>
+    <footer className="relative mt-6 border-t border-line">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue to-transparent" aria-hidden="true" />
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-7 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
+        <p className="text-[13px] text-text-dim text-center md:text-left">{f.copyright}</p>
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px]">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-text-dim hover:text-teal transition-colors">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a href="#home" aria-label="Back to top" className="w-11 h-11 rounded-full glass flex items-center justify-center text-text hover:text-teal hover:-translate-y-0.5 transition-all">
+          <ArrowUp size={18} />
+        </a>
       </div>
     </footer>
   );

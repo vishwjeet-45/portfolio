@@ -1,7 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
+import { getFirestore } from 'firebase/firestore/lite';
 
 // All values come from environment variables (set in .env locally and in
 // Vercel Project Settings → Environment Variables for production).
@@ -16,7 +14,8 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
+// The public site only reads content and comments, so it uses the much smaller
+// Firestore Lite SDK (no realtime listeners). The admin panel uses the full
+// SDK (admin/adminDb.js) and Auth (firebaseAuth.js), both lazy-loaded.
 export const db = getFirestore(app);
-export const storage = getStorage(app);
 export default app;

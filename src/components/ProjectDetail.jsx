@@ -1,14 +1,32 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, ImageOff, Check } from 'lucide-react';
+import { useParams, Link, Navigate } from 'react-router-dom';
+import { ArrowLeft, ExternalLink, ImageOff, Check, ChevronRight } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import CommentSection from './CommentSection';
+import NotFound from './NotFound';
+import useSeo from '../hooks/useSeo';
+import { optimizedImage, projectMeta, projectPath, projectSlug } from '../seo';
+
+// Comments are stored against the project's position (projectIndex), so the
+// slug is resolved back to that index.
+function findProject(items, slug) {
+  const bySlug = items.findIndex((p) => projectSlug(p) === slug);
+  if (bySlug !== -1) return { project: items[bySlug], index: bySlug, legacy: false };
+  // Old URLs were /projects/<index> — still resolve them, then redirect.
+  if (/^\d+$/.test(slug) && items[Number(slug)]) return { project: items[Number(slug)], index: Number(slug), legacy: true };
+  return { project: null, index: -1, legacy: false };
+}
+
+function ProjectSeo({ project }) {
+  useSeo(projectMeta(project));
+  return null;
+}
 
 export default function ProjectDetail() {
-  const { index } = useParams();
-  const { content } = useContent();
+  const { slug } = useParams();
+  const { content, loading } = useContent();
   const items = content.projects.items || [];
-  const project = items[Number(index)];
+  const { project, index, legacy } = findProject(items, slug);
   const [activeImg, setActiveImg] = useState(0);
 
   // The router keeps the previous scroll position, so without this the page
@@ -16,20 +34,23 @@ export default function ProjectDetail() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setActiveImg(0);
-  }, [index]);
+  }, [slug]);
 
   if (!project) {
-    return (
-      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center gap-4 px-7 text-center">
-        <p className="text-text-dim font-mono text-sm">Project not found.</p>
-        <Link to="/#projects" className="text-amber font-mono text-sm hover:underline">
-          ← Back to portfolio
-        </Link>
-      </div>
-    );
+    // A project added from the admin may not be in the built HTML yet —
+    // wait for Firestore before deciding it doesn't exist.
+    if (loading) return <div className="min-h-screen" />;
+    return <NotFound />;
+  }
+  if (legacy) {
+    // Numeric URLs refer to the saved order — wait for the live content.
+    if (loading) return <div className="min-h-screen" />;
+    return <Navigate to={projectPath(project)} replace />;
   }
 
   const screenshots = project.screenshots || [];
+  const shortName = project.name.split(' — ')[0];
+  const techs = (project.tech || '').split('·').map((t) => t.trim()).filter(Boolean);
   const listSections = [
     { title: 'Key features', items: project.highlights },
     { title: 'My contribution', items: project.responsibilities },
@@ -37,127 +58,145 @@ export default function ProjectDetail() {
   ].filter((s) => s.items && s.items.length > 0);
 
   return (
-    <div className="relative z-10 min-h-screen">
-      <div className="fixed inset-0 bg-grid pointer-events-none z-0" />
-      <div className="max-w-[1080px] mx-auto px-7 py-12">
-        <Link
-          to="/#projects"
-          className="inline-flex items-center gap-1.5 font-mono text-[13px] text-text-dim hover:text-amber mb-8 transition-colors"
-        >
-          <ArrowLeft size={15} /> Back to portfolio
-        </Link>
+    <div className="relative min-h-screen">
+      <ProjectSeo project={project} />
+      <div className="absolute inset-x-0 top-0 h-[480px] bg-aurora pointer-events-none" aria-hidden="true" />
+      <main className="relative max-w-[1080px] mx-auto px-5 sm:px-7 py-10 md:py-14">
+        <nav aria-label="Breadcrumb" className="mb-8">
+          <ol className="flex flex-wrap items-center gap-1.5 text-[13.5px] text-text-dim">
+            <li>
+              <Link to="/" className="hover:text-teal">Home</Link>
+            </li>
+            <ChevronRight size={14} aria-hidden="true" />
+            <li>
+              <a href="/#projects" className="hover:text-teal">Projects</a>
+            </li>
+            <ChevronRight size={14} aria-hidden="true" />
+            <li aria-current="page" className="text-text">{shortName}</li>
+          </ol>
+        </nav>
 
-        <div className="font-mono text-text-dim text-xs mb-2">{project.tag}</div>
-        <h1 className="text-[clamp(28px,5vw,44px)] font-extrabold tracking-tight mb-4">{project.name}</h1>
+        <p className="font-mono text-text-dim text-xs mb-2">{project.tag}</p>
+        <h1 className="text-[clamp(28px,5vw,46px)] font-extrabold tracking-tight leading-tight mb-4">{project.name}</h1>
+        <p className="max-w-[760px] text-[17px] text-text-body leading-relaxed mb-6">{project.desc}</p>
 
-        {project.feats && project.feats.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mb-6">
+        {project.feats?.length > 0 && (
+          <ul className="flex flex-wrap gap-2 mb-8" aria-label="Highlights">
             {project.feats.map((f) => (
-              <span key={f} className="font-mono text-[11px] text-teal border border-line px-2 py-1 rounded-md">
-                {f}
-              </span>
+              <li key={f} className="text-[12.5px] text-teal border border-teal/25 bg-teal/5 px-2.5 py-1 rounded-md">{f}</li>
             ))}
-          </div>
+          </ul>
         )}
 
-        {/* Screenshot gallery */}
         {screenshots.length > 0 ? (
-          <div className="mb-9">
-            <div className="bg-bg-raised border border-line rounded-xl overflow-hidden mb-3">
-              <img src={screenshots[activeImg]} alt={project.name} className="w-full h-auto max-h-[520px] object-contain bg-[#0D1626]" />
+          <div className="mb-10">
+            <div className="glass rounded-2xl overflow-hidden mb-3">
+              <img
+                src={optimizedImage(screenshots[activeImg], 1280)}
+                alt={`${shortName} — screenshot ${activeImg + 1} of ${screenshots.length}`}
+                width={1280}
+                height={720}
+                fetchPriority={activeImg === 0 ? 'high' : undefined}
+                className="w-full h-auto max-h-[540px] object-contain bg-[#0A1128]"
+              />
             </div>
             {screenshots.length > 1 && (
               <div className="flex flex-wrap gap-2.5">
                 {screenshots.map((url, i) => (
                   <button
-                    key={i}
+                    key={url}
+                    type="button"
                     onClick={() => setActiveImg(i)}
+                    aria-label={`Show screenshot ${i + 1}`}
+                    aria-pressed={activeImg === i}
                     className={`w-20 h-14 rounded-lg overflow-hidden border-2 transition-colors ${
                       activeImg === i ? 'border-amber' : 'border-line hover:border-teal'
                     }`}
                   >
-                    <img src={url} alt="" className="w-full h-full object-cover" />
+                    <img src={optimizedImage(url, 160)} alt="" loading="lazy" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
             )}
           </div>
         ) : (
-          <div className="mb-9 bg-bg-raised border border-line rounded-xl p-10 flex flex-col items-center justify-center gap-2 text-text-dim">
-            <ImageOff size={22} />
-            <span className="font-mono text-xs">No screenshots added yet</span>
+          <div className="mb-10 glass rounded-2xl p-10 flex flex-col items-center justify-center gap-2 text-text-dim">
+            <ImageOff size={22} aria-hidden="true" />
+            <span className="text-xs">Screenshots are not public for this project</span>
           </div>
         )}
 
-        {project.role && (
-          <div className="font-mono text-[13px] text-text-dim mb-4">
-            Role: <span className="text-amber">{project.role}</span>
-          </div>
-        )}
+        <div className="grid gap-8 lg:grid-cols-[1fr_300px] mb-10">
+          <section aria-labelledby="overview-title">
+            <h2 id="overview-title" className="text-[22px] font-bold mb-3">Project overview</h2>
+            <p className="text-[16px] text-text-body leading-relaxed whitespace-pre-wrap">{project.longDescription || project.desc}</p>
+          </section>
 
-        <h2 className="font-mono text-amber text-sm mb-2">// overview</h2>
-        <p className="max-w-[760px] text-[16px] text-text-body leading-relaxed mb-9 whitespace-pre-wrap">
-          {project.longDescription || project.desc}
-        </p>
-
-        {listSections.length > 0 && (
-          <div className="grid gap-5 mb-9" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px,1fr))' }}>
-            {listSections.map(({ title, items: list }) => (
-              <div key={title} className="bg-bg-raised border border-line rounded-xl p-6">
-                <h3 className="text-base font-bold mb-3">{title}</h3>
-                <ul className="flex flex-col gap-2.5">
-                  {list.filter(Boolean).map((item) => (
-                    <li key={item} className="flex gap-2.5 text-sm text-text-body leading-relaxed">
-                      <Check size={15} className="text-teal shrink-0 mt-0.5" />
-                      <span>{item}</span>
+          <aside className="glass rounded-2xl p-6 h-fit flex flex-col gap-5">
+            {project.role && (
+              <div>
+                <h2 className="text-[12px] uppercase tracking-wider text-text-dim mb-1">My role</h2>
+                <p className="text-[15px] text-amber font-semibold">{project.role}</p>
+              </div>
+            )}
+            {techs.length > 0 && (
+              <div>
+                <h2 className="text-[12px] uppercase tracking-wider text-text-dim mb-2">Tech stack</h2>
+                <ul className="flex flex-wrap gap-1.5">
+                  {techs.map((t) => (
+                    <li key={t} className="text-[12.5px] text-text bg-white/[0.05] border border-white/10 px-2.5 py-1 rounded-md">{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {project.links?.length > 0 && (
+              <div>
+                <h2 className="text-[12px] uppercase tracking-wider text-text-dim mb-2">Links</h2>
+                <ul className="flex flex-col gap-2">
+                  {project.links.map(({ label, href }) => (
+                    <li key={label}>
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-teal hover:underline">
+                        <ExternalLink size={14} aria-hidden="true" /> {label}
+                      </a>
                     </li>
                   ))}
                 </ul>
               </div>
+            )}
+          </aside>
+        </div>
+
+        {listSections.length > 0 && (
+          <div className="grid gap-5 mb-10" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(290px,1fr))' }}>
+            {listSections.map(({ title, items: list }) => (
+              <section key={title} className="glass rounded-2xl p-6">
+                <h2 className="text-[17px] font-bold mb-3">{title}</h2>
+                <ul className="flex flex-col gap-2.5">
+                  {list.filter(Boolean).map((item) => (
+                    <li key={item} className="flex gap-2.5 text-[14.5px] text-text-body leading-relaxed">
+                      <Check size={16} className="text-teal shrink-0 mt-1" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
           </div>
         )}
 
         {project.outcome && (
-          <div className="max-w-[760px] border-l-2 border-teal pl-5 mb-9">
-            <h3 className="font-mono text-teal text-sm mb-1.5">Outcome</h3>
-            <p className="text-[15px] text-text-body leading-relaxed whitespace-pre-wrap">{project.outcome}</p>
-          </div>
+          <section className="max-w-[760px] border-l-2 border-teal pl-5 mb-10">
+            <h2 className="text-teal text-[15px] font-bold mb-1.5">Outcome</h2>
+            <p className="text-[15.5px] text-text-body leading-relaxed whitespace-pre-wrap">{project.outcome}</p>
+          </section>
         )}
 
-        {project.tech && (
-          <div className="mb-8">
-            <h3 className="font-mono text-amber text-sm mb-2">// tech stack</h3>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tech.split('·').map((t) => t.trim()).filter(Boolean).map((t) => (
-                <span key={t} className="font-mono text-[12px] text-text border border-line bg-bg-raised px-2.5 py-1 rounded-md">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
+        <a href="/#projects" className="btn-outline">
+          <ArrowLeft size={16} aria-hidden="true" /> Back to all projects
+        </a>
 
-        {project.links && project.links.length > 0 && (
-          <div className="flex flex-wrap gap-4">
-            {project.links.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[13px] text-amber hover:underline"
-              >
-                <ExternalLink size={14} /> {label}
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="max-w-[1080px] mx-auto px-7 pb-16">
-        <CommentSection projectIndex={Number(index)} />
-      </div>
+        <CommentSection projectIndex={index} />
+      </main>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../firebase';
+import { auth } from '../firebaseAuth';
 
 // Returns undefined while checking session, null when signed out,
 // or the Firebase user object when signed in.

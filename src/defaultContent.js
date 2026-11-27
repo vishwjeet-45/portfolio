@@ -4,27 +4,32 @@
 
 export const defaultContent = {
   // Bump when resume-driven text changes — see upgradeContent() in contentSync.js.
-  contentVersion: 2,
+  contentVersion: 3,
 
   header: {
-    brand: 'VK',
-    brandSuffix: '.dev',
+    brand: 'Vishwjeet',
+    brandSuffix: 'Full Stack Developer',
     links: [
-      { href: '#summary', label: 'summary' },
-      { href: '#skills', label: 'skills' },
-      { href: '#experience', label: 'experience' },
-      { href: '#projects', label: 'projects' },
-      { href: '#testimonials', label: 'testimonials' },
-      { href: '#certifications', label: 'certifications' },
-      { href: '#education', label: 'education' },
-      { href: '#contact', label: 'contact' },
+      { href: '#home', label: 'Home' },
+      { href: '#about', label: 'About' },
+      { href: '#skills', label: 'Skills' },
+      { href: '#projects', label: 'Projects' },
+      { href: '#experience', label: 'Experience' },
+      { href: '#services', label: 'Services' },
+      { href: '#contact', label: 'Contact' },
     ],
   },
 
   hero: {
-    headingBefore: 'Vishwjeet Kumar — building',
-    headingHighlight: 'scalable Laravel & AI-powered systems',
-    headingAfter: 'for product & SaaS teams.',
+    greeting: "Hello, I'm",
+    name: 'Vishwjeet Kumar',
+    titleBefore: 'Full Stack',
+    titleHighlight: 'Developer',
+    techLine: 'Laravel | Vue.js | PHP | MySQL | React Native | And More...',
+    intro:
+      'I build modern, scalable and user-friendly web and mobile applications — multi-tenant SaaS platforms, REST APIs and AI-enabled products — with a passion for clean code and great UX.',
+    // Banner photo — empty means the bundled cut-out photo is used. Upload a
+    // new one from Admin → Hero (transparent PNG/WebP looks best).
     photoUrl: '',
     resumeUrl: '/resume.pdf',
     githubUrl: 'https://github.com/vishwjeet-45',
@@ -33,12 +38,6 @@ export const defaultContent = {
     location: 'Aurangabad, Bihar, India (Open to Delhi NCR / Remote)',
     liveProjectLabel: 'Portfolio / Live Project',
     liveProjectUrl: 'https://hms.startupwebsupport.com/login',
-    terminalLines: [
-      { t: 'whoami', out: 'vishwjeet-kumar — full stack developer' },
-      { t: 'cat experience.txt', out: '3.5+ years · multi-tenant SaaS · REST APIs · React Native · AI' },
-      { t: 'php artisan stack:list', out: 'Laravel · Vue.js · React Native · PostgreSQL · MSSQL · Redis · AWS' },
-      { t: 'status', out: 'open to full stack / Laravel roles — Delhi NCR / remote' },
-    ],
   },
 
   summary: {
@@ -47,7 +46,10 @@ export const defaultContent = {
   },
 
   skills: {
-    heading: 'Technical Stack',
+    heading: 'My Skills',
+    subheading: 'Technologies I work with',
+    // Icon cards at the top of the Skills section (icons matched by name).
+    featured: ['Laravel', 'PHP', 'Vue.js', 'React Native', 'MySQL', 'PostgreSQL', 'JavaScript', 'Tailwind CSS', 'Redis', 'Docker', 'Git', 'AWS'],
     groups: [
       { title: 'Backend', items: ['PHP 8', 'Laravel', 'Laravel Octane (Swoole)', 'CodeIgniter', 'Livewire', 'REST API Design', 'Repository Pattern', 'Modular Architecture'] },
       { title: 'Frontend & Mobile', items: ['JavaScript', 'Vue.js 3', 'Inertia.js', 'Pinia', 'React.js', 'React Native', 'ECharts', 'Bootstrap'] },
@@ -57,6 +59,35 @@ export const defaultContent = {
       { title: 'Async & Integrations', items: ['Queues & Jobs', 'Events', 'Scheduled Commands', 'Notifications', 'Webhooks', 'Payment Gateways'] },
       { title: 'AI & LLM', items: ['OpenAI API', 'OpenRouter', 'Resume Parsing', 'Skill Extraction', 'Intent-based Chatbots'] },
       { title: 'Cloud & DevOps', items: ['AWS (EC2, S3, Lightsail)', 'Ubuntu Linux', 'Nginx', 'Apache', 'PHP-FPM', 'Supervisor', 'systemd', 'SSL/TLS', 'Docker', 'GitHub Actions CI/CD'] },
+    ],
+  },
+
+  about: {
+    heading: 'About Me',
+    // About photo — empty means the bundled photo is used.
+    photoUrl: '',
+    philosophy:
+      'I care about software that stays easy to change and fast in production: clear module boundaries, one well-defined API contract shared by web and mobile, and databases tuned for real data volumes.',
+    strengths: ['Clean, maintainable code', 'Problem solving', 'Performance tuning', 'Team player'],
+    // Real numbers from my resume — keep these factual.
+    stats: [
+      { value: '3.5+', label: 'Years of experience' },
+      { value: '277+', label: 'REST API endpoints shipped' },
+      { value: '3', label: 'React Native apps built' },
+      { value: '40M+', label: 'Rows in the largest table I tuned' },
+    ],
+  },
+
+  services: {
+    heading: 'My Services',
+    subheading: 'What I can build for you',
+    items: [
+      { icon: 'web', title: 'Web Application Development', desc: 'End-to-end web apps and SaaS platforms — database design, backend, frontend and production deployment.' },
+      { icon: 'laravel', title: 'Laravel Development', desc: 'Modular Laravel backends with multi-tenancy, queues, scheduled jobs, RBAC and performance tuning.' },
+      { icon: 'vue', title: 'Vue.js Development', desc: 'Responsive Vue 3 and Inertia.js interfaces, dashboards and admin panels with Pinia state.' },
+      { icon: 'api', title: 'API Development', desc: 'Secure REST APIs with Sanctum/JWT auth and third-party integrations, shared by web and mobile clients.' },
+      { icon: 'mobile', title: 'Mobile App Development', desc: 'React Native apps with real-time updates and live location tracking, backed by Laravel APIs.' },
+      { icon: 'ui', title: 'UI Implementation', desc: 'Accessible, responsive and pixel-accurate interfaces implemented from your designs.' },
     ],
   },
 

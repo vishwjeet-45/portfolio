@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { collection, onSnapshot, orderBy, query, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { Trash2, EyeOff, Eye, MessageSquare } from 'lucide-react';
-import { db } from '../../firebase';
+import { adminDb as db } from '../adminDb';
 import { useContent } from '../../context/ContentContext';
 import { StarRating } from '../../components/StarRatingWidgets';
 

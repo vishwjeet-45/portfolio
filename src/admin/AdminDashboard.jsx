@@ -3,14 +3,15 @@ import { getDoc, setDoc } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import { LayoutGrid, LogOut, Save, ExternalLink, Check, AlertTriangle, FileText } from 'lucide-react';
-import { auth } from '../firebase';
-import { contentDocRef } from '../context/ContentContext';
-import { defaultContent } from '../defaultContent';
-import { applyResumeContent, upgradeContent } from '../contentSync';
+import { auth } from '../firebaseAuth';
+import { contentDocRef } from './adminDb';
+import { applyResumeContent, resolveContent } from '../contentSync';
 
 import HeaderEditor from './sections/HeaderEditor';
 import HeroEditor from './sections/HeroEditor';
 import SummaryEditor from './sections/SummaryEditor';
+import AboutEditor from './sections/AboutEditor';
+import ServicesEditor from './sections/ServicesEditor';
 import SkillsEditor from './sections/SkillsEditor';
 import ExperienceEditor from './sections/ExperienceEditor';
 import ProjectsEditor from './sections/ProjectsEditor';
@@ -23,10 +24,12 @@ import CommentsAdmin from './sections/CommentsAdmin';
 const TABS = [
   { key: 'header', label: 'Header', Editor: HeaderEditor },
   { key: 'hero', label: 'Hero', Editor: HeroEditor },
-  { key: 'summary', label: 'Summary', Editor: SummaryEditor },
+  { key: 'summary', label: 'Summary (About intro)', Editor: SummaryEditor },
+  { key: 'about', label: 'About (photo & stats)', Editor: AboutEditor },
   { key: 'skills', label: 'Skills', Editor: SkillsEditor },
   { key: 'experience', label: 'Experience', Editor: ExperienceEditor },
   { key: 'projects', label: 'Projects', Editor: ProjectsEditor },
+  { key: 'services', label: 'Services', Editor: ServicesEditor },
   { key: 'testimonials', label: 'Testimonials', Editor: TestimonialsEditor },
   { key: 'certifications', label: 'Certifications', Editor: CertificationsEditor },
   { key: 'education', label: 'Education', Editor: EducationEditor },
@@ -43,7 +46,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     (async () => {
       const snap = await getDoc(contentDocRef());
-      setDraft(snap.exists() ? upgradeContent(snap.data(), { ...defaultContent, ...snap.data() }) : defaultContent);
+      setDraft(resolveContent(snap.exists() ? snap.data() : null));
     })();
   }, []);
 

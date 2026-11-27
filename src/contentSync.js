@@ -1,5 +1,25 @@
 import { defaultContent } from './defaultContent';
 
+function isPlainObject(v) {
+  return v && typeof v === 'object' && !Array.isArray(v);
+}
+
+// Merges saved (Firestore) data on top of defaults so missing fields never
+// break the site — e.g. sections added later (About, Services) fall back to
+// their defaults until the admin edits them.
+export function deepMerge(base, override) {
+  if (override === undefined || override === null) return base;
+  if (Array.isArray(base)) return Array.isArray(override) ? override : base;
+  if (isPlainObject(base) && isPlainObject(override)) {
+    const out = { ...base };
+    for (const key of Object.keys(override)) {
+      out[key] = key in base ? deepMerge(base[key], override[key]) : override[key];
+    }
+    return out;
+  }
+  return override;
+}
+
 // Projects that were renamed in defaultContent — old saved name → new name.
 const RENAMED_PROJECTS = {
   'Multi-Vendor eCommerce': 'Vedic Vaani — Multi-Vendor eCommerce Platform',
@@ -29,14 +49,15 @@ function syncProjects(items) {
   });
 }
 
-// Replaces resume-driven text (summary, skills, experience, projects, hero
-// text, footer subtext) with the latest defaults. Photos, resume file,
-// testimonials, header, certifications and education are left untouched.
+// Replaces resume-driven text (navigation, summary, skills, experience,
+// projects, hero text, footer subtext) with the latest defaults. Photos,
+// resume file, testimonials, certifications and education are left untouched.
 export function applyResumeContent(draft) {
   const { photoUrl, resumeUrl } = draft.hero;
   return {
     ...draft,
     contentVersion: defaultContent.contentVersion,
+    header: { ...draft.header, ...defaultContent.header },
     hero: { ...draft.hero, ...defaultContent.hero, photoUrl, resumeUrl },
     summary: defaultContent.summary,
     skills: defaultContent.skills,
@@ -52,4 +73,9 @@ export function applyResumeContent(draft) {
 // admin edits are kept as-is.
 export function upgradeContent(saved, merged) {
   return (saved.contentVersion || 1) < defaultContent.contentVersion ? applyResumeContent(merged) : merged;
+}
+
+// Saved Firestore document → content ready to render.
+export function resolveContent(saved) {
+  return saved ? upgradeContent(saved, deepMerge(defaultContent, saved)) : defaultContent;
 }

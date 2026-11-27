@@ -1,67 +1,102 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, ExternalLink, FolderGit2 } from 'lucide-react';
 import useReveal from '../hooks/useReveal';
-import { ExternalLink, ArrowUpRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
+import { SectionHeading, techIcon } from './ui';
+import { optimizedImage, projectPath } from '../seo';
+
+function ProjectCover({ project }) {
+  const shot = project.screenshots?.[0];
+  if (shot) {
+    return (
+      <img
+        src={optimizedImage(shot, 640)}
+        alt={`${project.name.split(' — ')[0]} screenshot`}
+        width={640}
+        height={360}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+      />
+    );
+  }
+  const { Icon, color } = techIcon(project.tech);
+  return (
+    <div className="w-full h-full flex items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.35),transparent_60%),radial-gradient(circle_at_80%_90%,rgba(139,92,246,0.35),transparent_55%)]">
+      <Icon size={54} color={color} aria-hidden="true" />
+    </div>
+  );
+}
 
 export default function Projects() {
   const ref = useReveal();
-  const navigate = useNavigate();
   const { content } = useContent();
   const { heading, items } = content.projects;
 
   return (
-    <section id="projects" className="relative z-10 py-16 border-b border-line">
-      <div className="max-w-[1080px] mx-auto px-7">
-        <div className="flex items-baseline gap-3.5 mb-9">
-          <span className="font-mono text-amber text-sm">04</span>
-          <span className="text-[clamp(24px,3vw,32px)] font-extrabold tracking-tight">{heading}</span>
-        </div>
+    <section id="projects" aria-labelledby="projects-title" className="relative py-12 md:py-16">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+        <SectionHeading id="projects-title" title={heading} sub="Some of my recent work — open a project for the full case study" />
 
-        <div ref={ref} className="grid gap-5.5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(310px,1fr))' }}>
-          {items.map((p, i) => (
-            <div
-              key={p.name}
-              role="button"
-              tabIndex={0}
-              onClick={() => navigate(`/projects/${i}`)}
-              onKeyDown={(e) => (e.key === 'Enter' ? navigate(`/projects/${i}`) : null)}
-              className={`reveal group cursor-pointer bg-bg-raised border rounded-xl p-6 flex flex-col gap-3 hover:-translate-y-1 transition-all ${
-                p.highlight ? 'border-teal/60 hover:border-teal' : 'border-line hover:border-amber'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-mono text-text-dim text-xs">{p.tag}</div>
-                <ArrowUpRight size={16} className="text-text-dim group-hover:text-amber transition-colors" />
-              </div>
-              <div className="text-lg font-bold">{p.name}</div>
-              <div className="text-text-dim text-sm grow">{p.desc}</div>
-              <div className="flex flex-wrap gap-1.5">
-                {(p.feats || []).map((f) => (
-                  <span key={f} className="font-mono text-[11px] text-teal border border-line px-2 py-1 rounded-md">
-                    {f}
-                  </span>
-                ))}
-              </div>
-              {p.links && p.links.length > 0 && (
-                <div className="flex flex-wrap gap-4 mt-1">
-                  {p.links.map(({ label, href }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 font-mono text-[12.5px] text-amber hover:underline"
-                    >
-                      <ExternalLink size={13} /> {label}
-                    </a>
-                  ))}
-                </div>
-              )}
-              <div className="font-mono text-[11.5px] text-text-dim border-t border-line pt-2.5 mt-1">{p.tech}</div>
-            </div>
-          ))}
-        </div>
+        <ul ref={ref} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((p) => {
+            const techs = (p.tech || '').split('·').map((t) => t.trim()).filter(Boolean);
+            return (
+              <li key={p.name} className="reveal">
+                <article
+                  className={`group relative h-full glass glass-hover rounded-2xl overflow-hidden flex flex-col ${
+                    p.highlight ? 'ring-1 ring-teal/50' : ''
+                  }`}
+                >
+                  <div className="aspect-[16/9] overflow-hidden border-b border-white/10 bg-bg-raised">
+                    <ProjectCover project={p} />
+                  </div>
+                  <div className="p-5 flex flex-col gap-3 grow">
+                    <p className="text-[12px] font-mono text-text-dim">{p.tag}</p>
+                    <h3 className="text-[18px] font-bold leading-snug">
+                      <Link to={projectPath(p)} className="after:absolute after:inset-0 after:content-[''] hover:text-teal transition-colors">
+                        {p.name}
+                      </Link>
+                    </h3>
+                    <p className="text-text-body text-[14px] leading-relaxed grow">{p.desc}</p>
+                    {p.role && (
+                      <p className="text-[13px] text-text-dim">
+                        <span className="text-amber font-semibold">My role:</span> {p.role}
+                      </p>
+                    )}
+                    {techs.length > 0 && (
+                      <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
+                        {techs.slice(0, 5).map((t) => (
+                          <li key={t} className="text-[11.5px] text-teal border border-teal/25 bg-teal/5 px-2 py-0.5 rounded-md">
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 mt-1 border-t border-white/10 text-[13.5px] font-semibold">
+                      <Link to={projectPath(p)} className="inline-flex items-center gap-1.5 text-teal hover:underline">
+                        Details<span className="sr-only"> — {p.name.split(' — ')[0]}</span> <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                      {(p.links || []).map(({ label, href }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-amber hover:underline"
+                        >
+                          {/github/i.test(label) ? <FolderGit2 size={14} aria-hidden="true" /> : <ExternalLink size={14} aria-hidden="true" />}
+                          {label}
+                          <span className="sr-only"> — {p.name.split(' — ')[0]} (opens in a new tab)</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

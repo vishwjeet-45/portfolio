@@ -1,51 +1,37 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { doc, onSnapshot } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore/lite';
 import { db } from '../firebase';
 import { defaultContent } from '../defaultContent';
-import { upgradeContent } from '../contentSync';
+import { resolveContent } from '../contentSync';
 
 export const contentDocRef = () => doc(db, 'site', 'content');
 
-const ContentContext = createContext({ content: defaultContent, loading: true });
+export const ContentContext = createContext({ content: defaultContent, loading: true });
 
-function isPlainObject(v) {
-  return v && typeof v === 'object' && !Array.isArray(v);
-}
-
-// Merges Firestore data on top of defaults so missing fields never break
-// the public site (e.g. if you only edited Hero, everything else still works).
-function deepMerge(base, override) {
-  if (override === undefined || override === null) return base;
-  if (Array.isArray(base)) return Array.isArray(override) ? override : base;
-  if (isPlainObject(base) && isPlainObject(override)) {
-    const out = { ...base };
-    for (const key of Object.keys(override)) {
-      out[key] = key in base ? deepMerge(base[key], override[key]) : override[key];
-    }
-    return out;
-  }
-  return override;
+// The prerendered HTML embeds the content it was built with, so the first
+// client render matches the static markup and nothing jumps while Firestore
+// loads the latest version.
+function initialContent() {
+  if (typeof window !== 'undefined' && window.__INITIAL_CONTENT__) return window.__INITIAL_CONTENT__;
+  return defaultContent;
 }
 
 export function ContentProvider({ children }) {
-  const [content, setContent] = useState(defaultContent);
+  const [content, setContent] = useState(initialContent);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsub = onSnapshot(
-      contentDocRef(),
-      (snap) => {
-        setContent(snap.exists() ? upgradeContent(snap.data(), deepMerge(defaultContent, snap.data())) : defaultContent);
-        setLoading(false);
-      },
-      () => {
-        // If Firestore isn't reachable/configured yet, fall back to defaults
-        // so the public site still renders correctly.
-        setContent(defaultContent);
-        setLoading(false);
-      }
-    );
-    return () => unsub();
+    let cancelled = false;
+    getDoc(contentDocRef())
+      .then((snap) => {
+        if (!cancelled) setContent(resolveContent(snap.exists() ? snap.data() : null));
+      })
+      // If Firestore isn't reachable/configured, keep what we already show.
+      .catch(() => {})
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return <ContentContext.Provider value={{ content, loading }}>{children}</ContentContext.Provider>;

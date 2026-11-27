@@ -1,170 +1,138 @@
-import { useEffect, useRef, useState } from 'react';
-import { Download, Phone, Mail, MapPin, Link as LinkIcon } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
+import { SiLaravel, SiVuedotjs, SiPhp } from 'react-icons/si';
 import { useContent } from '../context/ContentContext';
+import { SocialLinks } from './ui';
+import { optimizedImage } from '../seo';
 
-function useTypedTerminal(lines) {
-  const bodyRef = useRef(null);
+// Bundled cut-out photo (two widths). Admin → Hero → "Banner photo" overrides it.
+const DEFAULT_PHOTO = {
+  src: '/images/vishwjeet-kumar-full-stack-developer-622.webp',
+  srcSet: '/images/vishwjeet-kumar-full-stack-developer-440.webp 440w, /images/vishwjeet-kumar-full-stack-developer-622.webp 622w',
+  width: 622,
+  height: 1039,
+};
 
-  useEffect(() => {
-    const body = bodyRef.current;
-    if (!body || !lines || lines.length === 0) return;
-    body.innerHTML = '';
-    let cancelled = false;
-    let li = 0;
-
-    function typeLine() {
-      if (cancelled) return;
-      if (li >= lines.length) {
-        const c = document.createElement('div');
-        c.innerHTML = '<span class="text-teal">$ </span><span class="cursor-blink inline-block w-2 h-4 bg-amber align-middle"></span>';
-        body.appendChild(c);
-        return;
-      }
-      const entry = lines[li];
-      const lineEl = document.createElement('div');
-      lineEl.className = 'mb-1.5 whitespace-pre-wrap';
-      const promptSpan = document.createElement('span');
-      promptSpan.className = 'text-teal';
-      promptSpan.textContent = '$ ';
-      const typedSpan = document.createElement('span');
-      lineEl.appendChild(promptSpan);
-      lineEl.appendChild(typedSpan);
-      body.appendChild(lineEl);
-
-      let ci = 0;
-      const typer = setInterval(() => {
-        if (cancelled) { clearInterval(typer); return; }
-        typedSpan.textContent += entry.t[ci];
-        ci++;
-        if (ci >= entry.t.length) {
-          clearInterval(typer);
-          setTimeout(() => {
-            if (cancelled) return;
-            const outEl = document.createElement('div');
-            outEl.className = 'mb-1.5 whitespace-pre-wrap text-text';
-            outEl.textContent = entry.out;
-            body.appendChild(outEl);
-            li++;
-            setTimeout(typeLine, 380);
-          }, 220);
-        }
-      }, 32);
-    }
-
-    typeLine();
-    return () => { cancelled = true; };
-  }, [lines]);
-
-  return bodyRef;
+function HeroPhoto({ url, alt }) {
+  const sizes = '(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px';
+  if (url) {
+    return (
+      <img
+        src={optimizedImage(url, 640)}
+        srcSet={url.includes('res.cloudinary.com') ? `${optimizedImage(url, 420)} 420w, ${optimizedImage(url, 640)} 640w` : undefined}
+        sizes={sizes}
+        alt={alt}
+        width={622}
+        height={1039}
+        fetchPriority="high"
+        decoding="async"
+        className="relative w-full h-full object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+      />
+    );
+  }
+  return (
+    <img
+      src={DEFAULT_PHOTO.src}
+      srcSet={DEFAULT_PHOTO.srcSet}
+      sizes={sizes}
+      alt={alt}
+      width={DEFAULT_PHOTO.width}
+      height={DEFAULT_PHOTO.height}
+      fetchPriority="high"
+      decoding="async"
+      className="relative w-full h-full object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+    />
+  );
 }
 
 export default function Hero() {
   const { content } = useContent();
   const hero = content.hero;
-  const termBody = useTypedTerminal(hero.terminalLines);
-  const [statsError, setStatsError] = useState(false);
-
-  const githubUsername = (hero.githubUrl || '').replace(/\/$/, '').split('/').pop();
+  const socials = content.footer.socials || [];
 
   return (
-    <section className="relative z-10 pt-24 pb-16 border-b border-line">
-      <div className="max-w-[1080px] mx-auto px-7">
-        <div className="font-mono text-[13px] text-teal flex items-center gap-2 mb-5">
-          <span className="text-amber">$</span> whoami
-        </div>
+    <section id="home" aria-label="Introduction" className="relative overflow-hidden pt-[104px] md:pt-[120px]">
+      <div className="absolute inset-0 bg-aurora pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute left-6 top-28 w-24 h-20 opacity-40 pointer-events-none hidden md:block"
+        style={{ backgroundImage: 'radial-gradient(#3B82F6 1.2px, transparent 1.2px)', backgroundSize: '12px 12px' }}
+        aria-hidden="true"
+      />
 
-        <div className="flex flex-wrap items-start gap-6">
-          {hero.photoUrl && (
-            <img
-              src={hero.photoUrl}
-              alt="Profile"
-              className="w-24 h-24 md:w-28 md:h-28 rounded-2xl object-cover border border-line shrink-0"
-            />
-          )}
-          <h1 className="font-sans font-extrabold text-[clamp(32px,6vw,60px)] leading-[1.08] tracking-tight max-w-[820px]">
-            {hero.headingBefore}{' '}
-            <span className="text-amber">{hero.headingHighlight}</span>{' '}
-            {hero.headingAfter}
+      <div className="relative max-w-[1200px] mx-auto px-5 sm:px-7 grid lg:grid-cols-[1.08fr_0.92fr] items-center gap-6 lg:gap-4">
+        <div className="pb-6 lg:pb-24">
+          <p className="enter text-[clamp(20px,2.4vw,28px)] text-text font-medium" style={{ '--d': '0s' }}>
+            {hero.greeting} <span aria-hidden="true">👋</span>
+          </p>
+          <h1 className="mt-1">
+            <span
+              className="enter block font-extrabold tracking-tight leading-[1.02] text-[clamp(42px,5.6vw,76px)] bg-gradient-to-b from-white to-[#C9D6FF] bg-clip-text text-transparent"
+              style={{ '--d': '.08s' }}
+            >
+              {hero.name}
+            </span>{' '}
+            <span className="enter block font-extrabold tracking-tight text-[clamp(28px,4.2vw,48px)] mt-2" style={{ '--d': '.16s' }}>
+              {hero.titleBefore} <span className="text-amber">{hero.titleHighlight}</span>
+            </span>
           </h1>
-        </div>
+          <p className="enter mt-4 text-[clamp(15px,1.6vw,18px)] font-semibold text-text-body" style={{ '--d': '.24s' }}>
+            {hero.techLine}
+          </p>
+          <p className="enter mt-3 max-w-[540px] text-[16px] text-text-body leading-relaxed" style={{ '--d': '.3s' }}>
+            {hero.intro}
+          </p>
 
-        <div className="flex flex-wrap gap-4 mt-8">
-          <a
-            href={hero.resumeUrl}
-            download="Vishwjeet_Kumar_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-amber hover:bg-amber-hover text-bg font-mono font-bold text-[13.5px] px-6 py-3 rounded-lg transition-colors"
-          >
-            <Download size={16} strokeWidth={2.5} />
-            Download Resume
-          </a>
-          <a
-            href={hero.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-line hover:border-teal text-text font-mono text-[13.5px] px-6 py-3 rounded-lg transition-colors"
-          >
-            <LinkIcon size={15} />
-            View GitHub
-          </a>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-5 mt-9 max-w-[820px]">
-          <div className="bg-bg-raised border border-line rounded-[10px] overflow-hidden shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]">
-            <div className="flex items-center gap-2 px-3.5 py-2.5 border-b border-line bg-[#0D1626]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#e15c5c]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#e2b23b]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#3fbf6f]" />
-              <span className="ml-2 font-mono text-[11px] text-text-dim">vishwjeet@dev — laravel-stack</span>
-            </div>
-            <div ref={termBody} className="px-5 py-4.5 font-mono text-[13.5px] text-text-dim min-h-[150px]" />
+          <div className="enter flex flex-wrap gap-3.5 mt-8" style={{ '--d': '.38s' }}>
+            <a href="#projects" className="btn-primary">
+              View My Work <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a href="#contact" className="btn-outline">
+              <Mail size={17} aria-hidden="true" /> Contact Me
+            </a>
           </div>
 
-          {!statsError && githubUsername ? (
-            <a
-              href={hero.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-bg-raised border border-line rounded-[10px] overflow-hidden flex items-center justify-center p-3 hover:border-teal transition-colors"
-            >
-              <img
-                src={`https://github-readme-stats.vercel.app/api?username=${githubUsername}&show_icons=true&theme=transparent&hide_border=true&title_color=F2A93B&icon_color=3FD3C6&text_color=CBD4E6&bg_color=00000000`}
-                alt="GitHub stats"
-                className="w-full h-auto"
-                onError={() => setStatsError(true)}
-              />
-            </a>
-          ) : (
-            <div className="bg-bg-raised border border-line rounded-[10px] p-6 flex flex-col justify-center gap-2 font-mono text-[13px] text-text-dim">
-              <span className="text-teal">GitHub stats unavailable offline —</span>
-              <a href={hero.githubUrl} className="text-amber hover:underline" target="_blank" rel="noopener noreferrer">
-                {hero.githubUrl} ↗
-              </a>
-            </div>
-          )}
+          <div className="enter mt-8" style={{ '--d': '.46s' }}>
+            <SocialLinks socials={socials} />
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-x-7 gap-y-3.5 mt-8 font-mono text-[13px] text-text-dim">
-          <a href={`tel:${hero.phone}`} className="hover:text-amber flex items-center gap-1.5">
-            <Phone size={14} /> {hero.phone}
-          </a>
-          <a href={`mailto:${hero.email}`} className="hover:text-amber flex items-center gap-1.5">
-            <Mail size={14} /> {hero.email}
-          </a>
-          <span className="flex items-center gap-1.5">
-            <MapPin size={14} /> {hero.location}
+        {/* Photo with glow, animated gradient ring and floating tech elements */}
+        <div className="relative mx-auto w-[280px] sm:w-[360px] lg:w-[440px] aspect-[440/560] self-end">
+          <div className="absolute left-1/2 bottom-[6%] -translate-x-1/2 w-[96%] aspect-square rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.55),rgba(139,92,246,0.25)_45%,transparent_70%)] blur-2xl" aria-hidden="true" />
+          <div className="absolute left-1/2 bottom-[8%] -translate-x-1/2 w-[88%] aspect-square rounded-full bg-gradient-to-b from-[#1B2A6B] to-[#0C1430] border border-white/10" aria-hidden="true" />
+          <div className="absolute left-1/2 bottom-[8%] -translate-x-1/2 w-[88%] aspect-square" aria-hidden="true">
+            <div className="ring-spin absolute inset-0 rounded-full opacity-90" />
+          </div>
+
+          <div className="enter-image absolute inset-x-0 bottom-0 h-full flex justify-center overflow-hidden rounded-b-[999px]">
+            <HeroPhoto url={hero.photoUrl} alt={`${hero.name} — ${hero.titleBefore} ${hero.titleHighlight}`} />
+          </div>
+
+          <span className="float absolute -left-2 top-[18%] w-12 h-12 rounded-xl glass flex items-center justify-center" style={{ '--d': '0s', '--r': '-8deg' }} aria-hidden="true">
+            <SiLaravel size={22} color="#FF2D20" />
           </span>
-          <a
-            href={hero.liveProjectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber flex items-center gap-1.5"
-          >
-            <LinkIcon size={14} /> {hero.liveProjectLabel}
-          </a>
+          <span className="float absolute -right-1 top-[30%] w-12 h-12 rounded-xl glass flex items-center justify-center" style={{ '--d': '1.2s', '--r': '6deg' }} aria-hidden="true">
+            <SiVuedotjs size={22} color="#42B883" />
+          </span>
+          <span className="float absolute left-[2%] bottom-[22%] w-11 h-11 rounded-xl glass hidden sm:flex items-center justify-center" style={{ '--d': '2.1s', '--r': '4deg' }} aria-hidden="true">
+            <SiPhp size={24} color="#8892BF" />
+          </span>
+          <span className="float absolute right-[8%] top-[6%] font-mono text-[13px] text-teal glass rounded-lg px-2.5 py-1" style={{ '--d': '.6s' }} aria-hidden="true">
+            &lt;/&gt;
+          </span>
         </div>
       </div>
+
+      <svg className="absolute bottom-0 left-0 w-full h-16 md:h-24 pointer-events-none" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hero-wave" x1="0" x2="1">
+            <stop offset="0" stopColor="#3B82F6" stopOpacity=".55" />
+            <stop offset=".6" stopColor="#8B5CF6" stopOpacity=".35" />
+            <stop offset="1" stopColor="#38D5F0" stopOpacity=".5" />
+          </linearGradient>
+        </defs>
+        <path d="M0 80 C 360 20, 720 130, 1080 60 S 1440 40, 1440 40 V120 H0Z" fill="url(#hero-wave)" opacity=".35" />
+        <path d="M0 96 C 420 50, 760 140, 1120 80 S 1440 70, 1440 70 V120 H0Z" fill="#060B1D" />
+      </svg>
     </section>
   );
 }

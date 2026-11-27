@@ -1,27 +1,131 @@
+import { useEffect, useState } from 'react';
+import { Download, Menu, X } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+
+function Logo() {
+  return (
+    <svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true">
+      <defs>
+        <linearGradient id="vk-logo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3B82F6" />
+          <stop offset="1" stopColor="#38D5F0" />
+        </linearGradient>
+      </defs>
+      <path d="M1 2h7l7 17 7-17h7L18 28h-6z" fill="url(#vk-logo)" />
+      <path d="M26 15h11l-6 13h-7z" fill="#FF9F2E" opacity=".9" />
+    </svg>
+  );
+}
 
 export default function Header() {
   const { content } = useContent();
   const { brand, brandSuffix, links } = content.header;
+  const resumeUrl = content.hero.resumeUrl;
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('#home');
+  const [scrolled, setScrolled] = useState(false);
+
+  // Highlight the link of the section currently in view.
+  useEffect(() => {
+    const ids = links.map((l) => l.href).filter((h) => h.startsWith('#'));
+    const sections = ids.map((h) => document.querySelector(h)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((s) => io.observe(s));
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [links]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-bg/85 backdrop-blur-md border-b border-line">
-      <div className="max-w-[1080px] mx-auto px-7">
-        <nav className="flex items-center justify-between py-4">
-          <div className="font-mono font-bold text-[15px] flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-teal inline-block shadow-[0_0_8px_var(--color-teal)]" />
-            {brand}
-            <span className="text-text-dim font-normal">{brandSuffix}</span>
-          </div>
-          <div className="hidden md:flex gap-7 font-mono text-[13px] text-text-dim">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-amber transition-colors">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+        scrolled || open ? 'bg-bg/85 backdrop-blur-md border-b border-line' : 'bg-transparent'
+      }`}
+    >
+      <nav aria-label="Main" className="max-w-[1200px] mx-auto px-5 sm:px-7 h-[72px] flex items-center justify-between gap-4">
+        <a href="#home" className="flex items-center gap-2.5 shrink-0" aria-label={`${brand} — home`}>
+          <Logo />
+          <span className="leading-tight">
+            <span className="block font-extrabold text-[17px] text-text">{brand}</span>
+            <span className="block text-[11px] text-text-dim">{brandSuffix}</span>
+          </span>
+        </a>
+
+        <ul className="hidden lg:flex items-center gap-1 text-[14px]">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                aria-current={active === l.href ? 'true' : undefined}
+                className={`px-3.5 py-2 rounded-lg transition-colors ${
+                  active === l.href ? 'bg-blue text-white font-semibold' : 'text-text-body hover:text-teal'
+                }`}
+              >
                 {l.label}
               </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={resumeUrl}
+            download="Vishwjeet_Kumar_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex btn-outline !min-h-[42px] !px-4 text-[13.5px]"
+          >
+            <Download size={16} aria-hidden="true" /> Download CV
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="lg:hidden w-11 h-11 rounded-lg glass flex items-center justify-center text-text"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="lg:hidden border-t border-line bg-bg/95 backdrop-blur-md">
+          <ul className="max-w-[1200px] mx-auto px-5 py-3 flex flex-col">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className={`block px-3 py-3 rounded-lg text-[15px] ${active === l.href ? 'text-teal font-semibold' : 'text-text-body'}`}
+                >
+                  {l.label}
+                </a>
+              </li>
             ))}
-          </div>
-        </nav>
-      </div>
+            <li className="pt-2 pb-1 sm:hidden">
+              <a href={resumeUrl} download="Vishwjeet_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
+                <Download size={16} aria-hidden="true" /> Download CV
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

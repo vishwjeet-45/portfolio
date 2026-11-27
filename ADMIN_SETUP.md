@@ -164,3 +164,25 @@ karna zaroori hai — warna comments submit/manage nahi ho payenge.
   aur Projects ka text replace karta hai — photos, screenshots, links,
   testimonials aur projects ka order safe rehta hai (deleted projects wapas
   nahi aate).
+
+### Redesign (2026-11) — naye admin options
+
+- **Hero → Banner photo:** right side wali photo yaha se badlo. Transparent
+  background wali PNG/WebP sabse achhi lagti hai. Khaali chhodoge to bundled
+  photo (`public/images/vishwjeet-kumar-full-stack-developer-*.webp`) dikhegi.
+- **About (photo & stats):** about photo, philosophy, strengths aur stats.
+  Stats hamesha real numbers rakho.
+- **Services:** "My Services" cards (icon: web / laravel / vue / api / mobile
+  / ui / cloud / database).
+- **Skills → Icon cards:** top row ke technology cards.
+
+### SEO — kaise kaam karta hai
+
+- `npm run build` ke baad `scripts/prerender.mjs` home, har project page aur
+  404 page ko static HTML me render karta hai (Firestore content build time pe
+  fetch hota hai), aur `sitemap.xml` + `robots.txt` banata hai.
+- Admin se content badalne par live site turant update hoti hai, lekin
+  Google ko jo static HTML milta hai wo **agle deploy** pe update hota hai.
+  Bada content change karne ke baad Vercel pe ek redeploy kar dena.
+- Project URLs ab `/projects/<slug>` hain (jaise `/projects/support-on-wheels`).
+  Purane `/projects/0` links naye URL pe redirect ho jaate hain.

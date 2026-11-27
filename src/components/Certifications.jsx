@@ -1,6 +1,7 @@
 import useReveal from '../hooks/useReveal';
 import { Award } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { SectionHeading } from './ui';
 
 export default function Certifications() {
   const ref = useReveal();
@@ -8,28 +9,22 @@ export default function Certifications() {
   const { heading, items } = content.certifications;
 
   return (
-    <section id="certifications" className="relative z-10 py-16 border-b border-line">
-      <div className="max-w-[1080px] mx-auto px-7">
-        <div className="flex items-baseline gap-3.5 mb-9">
-          <span className="font-mono text-amber text-sm">05</span>
-          <span className="text-[clamp(24px,3vw,32px)] font-extrabold tracking-tight">{heading}</span>
-        </div>
-        <div ref={ref} className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px,1fr))' }}>
+    <section id="certifications" aria-labelledby="certifications-title" className="relative py-12 md:py-16">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+        <SectionHeading id="certifications-title" title={heading} sub="Areas I've studied and keep learning" />
+        <ul ref={ref} className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px,1fr))' }}>
           {items.map(({ label, sub }) => (
-            <div
-              key={label}
-              className="reveal bg-bg-raised border border-line rounded-[10px] p-5 flex items-center gap-3.5 hover:border-teal transition-colors"
-            >
-              <div className="shrink-0 w-10 h-10 rounded-lg bg-[#16213A] flex items-center justify-center text-amber">
-                <Award size={19} />
-              </div>
-              <div>
-                <div className="text-[14.5px] font-bold text-text">{label}</div>
-                <div className="font-mono text-[11.5px] text-text-dim">{sub}</div>
-              </div>
-            </div>
+            <li key={label} className="reveal glass glass-hover rounded-2xl p-5 flex items-center gap-3.5">
+              <span className="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-amber/25 to-violet/20 border border-white/10 flex items-center justify-center text-amber" aria-hidden="true">
+                <Award size={20} />
+              </span>
+              <span>
+                <span className="block text-[15px] font-bold text-text">{label}</span>
+                <span className="block text-[12.5px] text-text-dim">{sub}</span>
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

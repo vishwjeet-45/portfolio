@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { collection, addDoc, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, where, serverTimestamp } from 'firebase/firestore/lite';
 import { ChevronLeft, ChevronRight, MessageSquare, User } from 'lucide-react';
 import { db } from '../firebase';
 import { StarRating, StarPicker } from './StarRatingWidgets';
@@ -17,18 +17,26 @@ export default function CommentSection({ projectIndex }) {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
-    const q = query(collection(db, 'comments'), orderBy('createdAt', 'desc'));
-    const unsub = onSnapshot(
-      q,
-      (snap) => {
+    let cancelled = false;
+    // Security rules only let visitors read approved comments, so the query
+    // must filter on `approved` — an unfiltered query is rejected outright.
+    // Two equality filters need no composite index; sorting happens here.
+    const q = query(collection(db, 'comments'), where('approved', '==', true), where('projectIndex', '==', projectIndex));
+    getDocs(q)
+      .then((snap) => {
+        if (cancelled) return;
         const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        setComments(all.filter((c) => c.projectIndex === projectIndex));
-      },
-      () => setComments([])
-    );
-    return () => unsub();
-  }, [projectIndex]);
+        all.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        setComments(all);
+      })
+      .catch(() => !cancelled && setComments([]));
+    return () => {
+      cancelled = true;
+    };
+  }, [projectIndex, reloadKey]);
 
   useEffect(() => setActive(0), [comments.length]);
 
@@ -57,6 +65,7 @@ export default function CommentSection({ projectIndex }) {
       setRating(0);
       setText('');
       setSuccess(true);
+      setReloadKey((k) => k + 1);
       setTimeout(() => setSuccess(false), 4000);
     } catch (err) {
       setError('Comment submit nahi ho paya. Dobara try karo.');

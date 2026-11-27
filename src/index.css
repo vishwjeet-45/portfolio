@@ -1,25 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+/* Fonts are loaded from index.html (preconnect + stylesheet link) so they
+   don't block CSS parsing through a nested @import. */
+
 @theme {
-  --color-bg: #0B1220;
-  --color-bg-raised: #101A2E;
-  --color-bg-raised-hover: #16213A;
-  --color-line: #233049;
-  --color-text: #E7ECF6;
-  --color-text-dim: #8C9AB5;
-  --color-text-body: #CBD4E6;
-  --color-amber: #F2A93B;
-  --color-amber-hover: #ffba55;
-  --color-teal: #3FD3C6;
+  --color-bg: #060B1D;
+  --color-bg-raised: #0C1430;
+  --color-bg-raised-hover: #121C3E;
+  --color-line: #1E2A4D;
+  --color-text: #EEF2FF;
+  --color-text-dim: #97A6C8;
+  --color-text-body: #C9D3EE;
+  /* "amber" = orange accent, "teal" = cyan accent (names kept for the admin) */
+  --color-amber: #FF9F2E;
+  --color-amber-hover: #FFB65C;
+  --color-teal: #38D5F0;
+  --color-blue: #3B82F6;
+  --color-violet: #8B5CF6;
 
   --font-mono: 'Space Mono', monospace;
-  --font-sans: 'Manrope', sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
   }
   body {
     background-color: var(--color-bg);
@@ -32,6 +38,72 @@
     background: var(--color-amber);
     color: var(--color-bg);
   }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    background: linear-gradient(160deg, rgba(30, 44, 92, 0.42), rgba(12, 20, 48, 0.55));
+    border: 1px solid rgba(120, 150, 255, 0.14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .glass-hover {
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .glass-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 40px -16px rgba(59, 130, 246, 0.55);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #3B82F6, #38D5F0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: 0 1.6rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #fff;
+    background: linear-gradient(90deg, #2563EB, #06B6D4 55%, #8B5CF6);
+    background-size: 160% 100%;
+    box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.8);
+    transition: background-position .4s ease, transform .15s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover { background-position: 100% 0; box-shadow: 0 12px 34px -8px rgba(139, 92, 246, 0.8); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--color-text);
+    border: 1px solid rgba(140, 160, 255, 0.45);
+    transition: border-color .2s ease, background-color .2s ease, transform .15s ease;
+  }
+  .btn-outline:hover { border-color: var(--color-teal); background-color: rgba(56, 213, 240, 0.08); }
+  .btn-outline:active { transform: scale(0.97); }
 }
 
 @layer utilities {
@@ -43,13 +115,14 @@
     opacity: 0.12;
   }
 
-  .cursor-blink {
-    animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
+  .bg-aurora {
+    background:
+      radial-gradient(60% 50% at 85% 10%, rgba(59, 130, 246, 0.22), transparent 70%),
+      radial-gradient(45% 40% at 10% 30%, rgba(139, 92, 246, 0.14), transparent 70%),
+      radial-gradient(50% 40% at 50% 100%, rgba(6, 182, 212, 0.10), transparent 70%);
   }
 
+  /* Scroll reveal (see hooks/useReveal.js) */
   .reveal {
     opacity: 0;
     transform: translateY(18px);
@@ -60,14 +133,52 @@
     transform: translateY(0);
   }
 
+  /* Hero entrance — staggered with --d */
+  .enter {
+    opacity: 0;
+    animation: enter-up .7s cubic-bezier(.2, .7, .2, 1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes enter-up {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  .enter-image {
+    opacity: 0;
+    animation: enter-image 1s cubic-bezier(.2, .7, .2, 1) .25s forwards;
+  }
+  @keyframes enter-image {
+    from { opacity: 0; transform: translateY(30px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Animated gradient ring behind the hero photo */
+  .ring-spin {
+    background: conic-gradient(from 0deg, #3B82F6, #38D5F0, #8B5CF6, #FF9F2E, #3B82F6);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    animation: spin 14s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .float { animation: float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+  }
+
+  .cursor-blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
   @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    html { scroll-behavior: auto; }
+    .reveal, .enter, .enter-image {
       opacity: 1;
       transform: none;
       transition: none;
-    }
-    .cursor-blink {
       animation: none;
     }
+    .ring-spin, .float, .cursor-blink { animation: none; }
+    .glass-hover:hover { transform: none; }
   }
 }

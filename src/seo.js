@@ -1,0 +1,105 @@
+// Shared SEO helpers — used by the client (useSeo) and by the build-time
+// prerender script (scripts/prerender.mjs), so both emit the same metadata.
+
+// vishwjeet.in permanently redirects to www.vishwjeet.in, so the www host is
+// the canonical one (a canonical URL must never point at a redirect).
+export const SITE_URL = 'https://www.vishwjeet.in';
+export const SITE_NAME = 'Vishwjeet Kumar';
+export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+
+export const HOME_TITLE = 'Vishwjeet Kumar | Full Stack Laravel & Vue.js Developer';
+export const HOME_DESCRIPTION =
+  'Vishwjeet Kumar – Full Stack Developer (Laravel, PHP, Vue.js) with 3.5+ years building SaaS platforms, REST APIs and React Native apps. Projects & contact.';
+
+export function slugify(text) {
+  return (text || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+// Project URLs use a readable slug (/projects/support-on-wheels-...) built
+// from the project name — only the part before " — " to keep URLs short.
+export function projectSlug(project) {
+  return slugify((project?.name || '').split(' — ')[0]) || 'project';
+}
+
+export function projectPath(project) {
+  return `/projects/${projectSlug(project)}`;
+}
+
+function truncate(text, max) {
+  const t = (text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  return t.slice(0, t.lastIndexOf(' ', max - 1)) + '…';
+}
+
+export function projectMeta(project) {
+  const shortName = (project.name || '').split(' — ')[0];
+  return {
+    title: `${shortName} — Project by Vishwjeet Kumar, Full Stack Developer`,
+    description: truncate(`${project.desc || ''} Built with ${project.tech || 'Laravel'}.`, 158),
+    path: projectPath(project),
+    image: project.screenshots?.[0] || OG_IMAGE,
+  };
+}
+
+export const homeMeta = () => ({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: '/', image: OG_IMAGE });
+
+// Cloudinary delivers WebP/AVIF at the requested width when the URL carries
+// f_auto,q_auto,w_<n> — much smaller than the original uploads.
+export function optimizedImage(url, width) {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) return url;
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width}/`);
+}
+
+// JSON-LD for the home page: Person + WebSite + ProfilePage. Only facts that
+// are on the site itself — no ratings, reviews or invented credentials.
+export function homeJsonLd(content) {
+  const hero = content.hero || {};
+  const socials = (content.footer?.socials || []).map((s) => s.href).filter((h) => /^https:\/\/(github\.com|packagist\.org)/.test(h));
+  const person = {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
+    name: 'Vishwjeet Kumar',
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/images/vishwjeet-kumar-about.webp`,
+    jobTitle: 'Full Stack Developer',
+    description: content.summary?.text,
+    email: hero.email ? `mailto:${hero.email}` : undefined,
+    address: { '@type': 'PostalAddress', addressLocality: 'Aurangabad', addressRegion: 'Bihar', addressCountry: 'IN' },
+    worksFor: { '@type': 'Organization', name: 'DDT Software & Ecommerce Pvt Ltd' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Suresh Gyan Vihar University' },
+    knowsAbout: ['Laravel', 'PHP', 'Vue.js', 'React Native', 'MySQL', 'PostgreSQL', 'Microsoft SQL Server', 'Redis', 'REST APIs', 'Multi-tenant SaaS', 'AWS'],
+    sameAs: [...new Set(socials)],
+  };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      person,
+      { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, inLanguage: 'en', publisher: { '@id': `${SITE_URL}/#person` } },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${SITE_URL}/#profile`,
+        url: `${SITE_URL}/`,
+        name: HOME_TITLE,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        mainEntity: { '@id': `${SITE_URL}/#person` },
+      },
+    ],
+  };
+}
+
+export function projectJsonLd(project) {
+  const meta = projectMeta(project);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/#projects` },
+      { '@type': 'ListItem', position: 3, name: (project.name || '').split(' — ')[0], item: `${SITE_URL}${meta.path}` },
+    ],
+  };
+}

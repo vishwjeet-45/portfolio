@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { uploadToCloudinary } from '../cloudinary';
 
-export default function ImageUpload({ label, value, onChange, helpText }) {
+export default function ImageUpload({ label, value, onChange, helpText, emptyText = 'No image — text-only dikhega jaisa abhi hai.' }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
 
@@ -28,13 +28,13 @@ export default function ImageUpload({ label, value, onChange, helpText }) {
 
       {value ? (
         <div className="flex items-center gap-3 mb-2">
-          <img src={value} alt="" className="w-16 h-16 object-cover rounded-lg border border-line" />
+          <img src={value} alt="" className="w-16 h-16 object-contain bg-bg rounded-lg border border-line" />
           <button type="button" onClick={() => onChange('')} className="text-xs text-red-400 hover:underline font-mono">
             Remove image
           </button>
         </div>
       ) : (
-        <div className="text-[11px] text-text-dim mb-2 font-mono">No image — text-only dikhega jaisa abhi hai.</div>
+        <div className="text-[11px] text-text-dim mb-2 font-mono">{emptyText}</div>
       )}
 
       <input

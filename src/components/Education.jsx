@@ -1,5 +1,7 @@
 import useReveal from '../hooks/useReveal';
+import { GraduationCap, Sparkles } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { SectionHeading } from './ui';
 
 export default function Education() {
   const ref = useReveal();
@@ -8,35 +10,42 @@ export default function Education() {
   const { heading, items, highlightsHeading, highlights } = content.education;
 
   return (
-    <section id="education" className="relative z-10 py-16 border-b border-line">
-      <div className="max-w-[1080px] mx-auto px-7">
-        <div className="flex items-baseline gap-3.5 mb-9">
-          <span className="font-mono text-amber text-sm">06</span>
-          <span className="text-[clamp(24px,3vw,32px)] font-extrabold tracking-tight">{heading}</span>
+    <>
+      <section id="education" aria-labelledby="education-title" className="relative py-12 md:py-16">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+          <SectionHeading id="education-title" title={heading} />
+          <ul ref={ref} className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px,1fr))' }}>
+            {items.map((e) => (
+              <li key={e.title} className="reveal glass glass-hover rounded-2xl p-6 flex gap-4">
+                <span className="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-blue/30 to-teal/20 border border-white/10 flex items-center justify-center text-teal" aria-hidden="true">
+                  <GraduationCap size={22} />
+                </span>
+                <span>
+                  <h3 className="text-[16px] font-bold">{e.title}</h3>
+                  <span className="block text-teal text-[14px] mt-0.5">{e.school}</span>
+                  <span className="block text-text-dim text-[13px] mt-0.5">{e.meta}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div ref={ref} className="grid gap-4.5 mb-9" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px,1fr))' }}>
-          {items.map((e) => (
-            <div key={e.title} className="reveal bg-bg-raised border border-line rounded-[10px] p-5">
-              <h3 className="text-base font-bold mb-1">{e.title}</h3>
-              <div className="text-teal font-mono text-[13px] mb-1">{e.school}</div>
-              <div className="text-text-dim font-mono text-xs">{e.meta}</div>
-            </div>
-          ))}
-        </div>
+      </section>
 
-        <div className="flex items-baseline gap-3.5 mb-8">
-          <span className="font-mono text-amber text-sm">07</span>
-          <span className="text-[clamp(24px,3vw,32px)] font-extrabold tracking-tight">{highlightsHeading}</span>
-        </div>
-        <div ref={highlightsRef} className="flex flex-wrap gap-3.5">
-          {highlights.map((h) => (
-            <div key={h} className="reveal font-mono text-[13px] text-text bg-bg-raised border border-line px-4 py-2.5 rounded-full">
-              <span className="text-teal">✓ </span>
-              {h}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      {highlights?.length > 0 && (
+        <section id="highlights" aria-labelledby="highlights-title" className="relative py-12 md:py-16">
+          <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+            <SectionHeading id="highlights-title" title={highlightsHeading} />
+            <ul ref={highlightsRef} className="flex flex-wrap gap-3">
+              {highlights.map((h) => (
+                <li key={h} className="reveal inline-flex items-center gap-2 glass rounded-full px-4 py-2.5 text-[14px] text-text">
+                  <Sparkles size={15} className="text-amber" aria-hidden="true" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+    </>
   );
 }
