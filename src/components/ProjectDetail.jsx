@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, ImageOff, Check, ChevronRight } from 'lucide-r
 import { useContent } from '../context/ContentContext';
 import CommentSection from './CommentSection';
 import NotFound from './NotFound';
+import ShareButton from './ShareButton';
 import useSeo from '../hooks/useSeo';
 import { optimizedImage, projectMeta, projectPath, projectSlug } from '../seo';
 
@@ -77,7 +78,16 @@ export default function ProjectDetail() {
         </nav>
 
         <p className="font-mono text-text-dim text-xs mb-2">{project.tag}</p>
-        <h1 className="text-[clamp(28px,5vw,46px)] font-extrabold tracking-tight leading-tight mb-4">{project.name}</h1>
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <h1 className="text-[clamp(28px,5vw,46px)] font-extrabold tracking-tight leading-tight">{project.name}</h1>
+          <ShareButton
+            path={projectPath(project)}
+            title={`${shortName} — Vishwjeet Kumar`}
+            text={`${shortName} — a project by Vishwjeet Kumar, Full Stack Developer`}
+            label="Share this project"
+            className="shrink-0 mt-1"
+          />
+        </div>
         <p className="max-w-[760px] text-[17px] text-text-body leading-relaxed mb-6">{project.desc}</p>
 
         {project.feats?.length > 0 && (

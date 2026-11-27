@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import ShareButton from './ShareButton';
 
 function Logo() {
   return (
@@ -82,6 +83,7 @@ export default function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ShareButton label="Share portfolio" />
           <a
             href={resumeUrl}
             download="Vishwjeet_Kumar_Resume.pdf"

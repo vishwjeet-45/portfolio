@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, Send, Download } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading, SocialLinks } from './ui';
+import ShareButton from './ShareButton';
 
 export default function Contact() {
   const { content } = useContent();
@@ -30,6 +31,7 @@ export default function Contact() {
                 <a href={hero.resumeUrl} download="Vishwjeet_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">
                   <Download size={16} aria-hidden="true" /> Download CV
                 </a>
+                <ShareButton variant="button" label="Share Portfolio" />
               </div>
             </div>
 
