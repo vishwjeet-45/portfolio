@@ -3,13 +3,13 @@ import { Share2, X, Link as LinkIcon, Check, Download, Smartphone, ImageIcon } f
 import { FaWhatsapp, FaFacebook, FaLinkedin, FaXTwitter, FaInstagram } from 'react-icons/fa6';
 import { SITE_URL } from '../seo';
 
-// Vertical 9:16 image made for WhatsApp Status / Instagram Story — those
-// apps can't post a link from the web, only a picture (add the link as a
-// sticker/caption there).
+// Vertical 9:16 banner for Instagram Story — Instagram can't build a link
+// preview, so it gets a picture (add the link with Instagram's link sticker).
 const STATUS_IMAGE = '/share-status.jpg';
 
-// Share dialog: the phone's own share sheet (WhatsApp, Instagram, Facebook…),
-// a status/story image, direct share links for desktop, and copy link.
+// Share dialog. Sharing the link (not an image) is what makes WhatsApp chats,
+// WhatsApp Status and Facebook show the banner card from the page's og:image,
+// and tapping that card opens the portfolio.
 export default function ShareButton({
   path = '/',
   title = 'Vishwjeet Kumar — Full Stack Developer',
@@ -69,10 +69,10 @@ export default function ShareButton({
     }
   }
 
-  async function shareStatus() {
+  async function shareStory() {
     if (statusFile) {
       try {
-        await navigator.share({ files: [statusFile], title, text: message });
+        await navigator.share({ files: [statusFile], title });
         return;
       } catch (err) {
         if (err?.name === 'AbortError') return;
@@ -152,26 +152,12 @@ export default function ShareButton({
                   <button type="button" onClick={nativeShare} className={itemClass}>
                     <Smartphone size={20} className="text-teal" aria-hidden="true" />
                     <span>
-                      <span className="block font-semibold">Share via apps</span>
-                      <span className="block text-[12.5px] text-text-dim">WhatsApp, Instagram, Facebook, Telegram…</span>
+                      <span className="block font-semibold">WhatsApp Status, chat & other apps</span>
+                      <span className="block text-[12.5px] text-text-dim">Shares the link — shows the banner card, tap opens the portfolio</span>
                     </span>
                   </button>
                 </li>
               )}
-              <li>
-                <button type="button" onClick={shareStatus} className={itemClass}>
-                  <span className="flex -space-x-1.5" aria-hidden="true">
-                    <FaWhatsapp size={20} color="#25D366" />
-                    <FaInstagram size={20} color="#E4405F" />
-                  </span>
-                  <span>
-                    <span className="block font-semibold">WhatsApp Status / Instagram Story</span>
-                    <span className="block text-[12.5px] text-text-dim">
-                      {statusFile ? 'Shares a status image with the link' : 'Downloads a status image — upload it with the link'}
-                    </span>
-                  </span>
-                </button>
-              </li>
               {links.map(({ label: name, Icon, color, href }) => (
                 <li key={name}>
                   <a href={href} target="_blank" rel="noopener noreferrer" onClick={close} className={itemClass}>
@@ -181,9 +167,20 @@ export default function ShareButton({
                 </li>
               ))}
               <li>
+                <button type="button" onClick={shareStory} className={itemClass}>
+                  <FaInstagram size={20} color="#E4405F" aria-hidden="true" />
+                  <span>
+                    <span className="block font-semibold">Instagram Story</span>
+                    <span className="block text-[12.5px] text-text-dim">
+                      {statusFile ? 'Shares the story banner — add the link sticker in Instagram' : 'Downloads the story banner — add the link sticker in Instagram'}
+                    </span>
+                  </span>
+                </button>
+              </li>
+              <li>
                 <a href={STATUS_IMAGE} download="vishwjeet-kumar-portfolio.jpg" className={itemClass}>
                   <ImageIcon size={20} className="text-amber" aria-hidden="true" />
-                  <span className="font-semibold">Download status image</span>
+                  <span className="font-semibold">Download banner image</span>
                   <Download size={15} className="ml-auto text-text-dim" aria-hidden="true" />
                 </a>
               </li>

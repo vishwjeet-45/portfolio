@@ -5,7 +5,9 @@
 // the canonical one (a canonical URL must never point at a redirect).
 export const SITE_URL = 'https://www.vishwjeet.in';
 export const SITE_NAME = 'Vishwjeet Kumar';
-export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+// Link-preview banner (WhatsApp, Facebook, LinkedIn…). Bump ?v= whenever the
+// image changes — those apps cache previews by image URL.
+export const OG_IMAGE = `${SITE_URL}/og-image.jpg?v=2`;
 
 export const HOME_TITLE = 'Vishwjeet Kumar | Full Stack Laravel & Vue.js Developer';
 export const HOME_DESCRIPTION =
@@ -41,8 +43,15 @@ export function projectMeta(project) {
     title: `${shortName} — Project by Vishwjeet Kumar, Full Stack Developer`,
     description: truncate(`${project.desc || ''} Built with ${project.tech || 'Laravel'}.`, 158),
     path: projectPath(project),
-    image: project.screenshots?.[0] || OG_IMAGE,
+    image: ogImage(project.screenshots?.[0]),
   };
+}
+
+// A project's first screenshot as a 1200x630 JPEG banner (Cloudinary crops
+// it); falls back to the site banner.
+export function ogImage(url) {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) return OG_IMAGE;
+  return url.replace('/image/upload/', '/image/upload/c_fill,g_north,w_1200,h_630,f_jpg,q_80/');
 }
 
 export const homeMeta = () => ({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: '/', image: OG_IMAGE });
