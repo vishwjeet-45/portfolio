@@ -1,3 +1,28 @@
+import { ChevronUp, ChevronDown } from 'lucide-react';
+
+// Swap item i with its neighbour (dir -1 = up, +1 = down) in a list field.
+function moveItem(list, i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= list.length) return list;
+  const next = [...list];
+  [next[i], next[j]] = [next[j], next[i]];
+  return next;
+}
+
+function MoveButtons({ i, count, onMove }) {
+  const cls = 'text-text-dim hover:text-amber disabled:opacity-25 disabled:pointer-events-none';
+  return (
+    <span className="flex flex-col shrink-0">
+      <button type="button" onClick={() => onMove(i, -1)} disabled={i === 0} className={cls} title="Move up" aria-label="Move up">
+        <ChevronUp size={14} />
+      </button>
+      <button type="button" onClick={() => onMove(i, 1)} disabled={i === count - 1} className={cls} title="Move down" aria-label="Move down">
+        <ChevronDown size={14} />
+      </button>
+    </span>
+  );
+}
+
 export function TextField({ label, value, onChange, placeholder }) {
   return (
     <div className="mb-4">
@@ -74,6 +99,7 @@ export function StringListField({ label, value = [], onChange, placeholder }) {
   function add() {
     onChange([...value, '']);
   }
+  const move = (i, dir) => onChange(moveItem(value, i, dir));
   return (
     <div className="mb-4">
       <label className="block text-xs text-text-dim mb-1 font-mono">{label}</label>
@@ -86,6 +112,7 @@ export function StringListField({ label, value = [], onChange, placeholder }) {
               onChange={(e) => update(i, e.target.value)}
               className="flex-1 px-3 py-1.5 rounded-lg bg-bg border border-line text-text text-sm outline-none focus:border-teal"
             />
+            <MoveButtons i={i} count={value.length} onMove={move} />
             <button type="button" onClick={() => remove(i)} className="text-red-400 text-xs shrink-0">✕</button>
           </div>
         ))}
@@ -107,6 +134,7 @@ export function PairListField({ label, value = [], onChange, keyA, keyB, placeho
   function add() {
     onChange([...value, { [keyA]: '', [keyB]: '' }]);
   }
+  const move = (i, dir) => onChange(moveItem(value, i, dir));
   return (
     <div className="mb-4">
       <label className="block text-xs text-text-dim mb-1 font-mono">{label}</label>
@@ -125,6 +153,7 @@ export function PairListField({ label, value = [], onChange, keyA, keyB, placeho
               onChange={(e) => update(i, keyB, e.target.value)}
               className="flex-1 px-3 py-1.5 rounded-lg bg-bg border border-line text-text text-sm outline-none focus:border-teal"
             />
+            <MoveButtons i={i} count={value.length} onMove={move} />
             <button type="button" onClick={() => remove(i)} className="text-red-400 text-xs shrink-0">✕</button>
           </div>
         ))}
