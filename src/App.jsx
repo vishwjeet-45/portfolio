@@ -17,6 +17,7 @@ import NotFound from './components/NotFound';
 import BlogList from './components/blog/BlogList';
 import BlogPost from './components/blog/BlogPost';
 import useSeo from './hooks/useSeo';
+import usePageView from './hooks/usePageView';
 import { homeMeta } from './seo';
 
 // The admin panel (Firebase Auth, editors, uploads) is loaded only on /admin,
@@ -27,6 +28,7 @@ const ProtectedRoute = lazy(() => import('./admin/ProtectedRoute'));
 
 function Portfolio() {
   useSeo(homeMeta());
+  usePageView('home', 'home');
   return (
     <div className="relative">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn-primary">

@@ -160,5 +160,40 @@ write(
 );
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${seo.SITE_URL}/sitemap.xml\n`);
 
+// llms.txt (llmstxt.org) — a plain-Markdown summary for AI assistants and
+// their crawlers, built from the same content as the pages above.
+const line = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const llms = [
+  `# ${seo.SITE_NAME}`,
+  '',
+  `> ${line(content.summary?.text || seo.HOME_DESCRIPTION)}`,
+  '',
+  `${seo.SITE_NAME} is a Full Stack Developer (Laravel, PHP, Vue.js, React Native) based in India and available for Laravel and full stack development work.`,
+  content.hero?.email ? `Contact: ${content.hero.email} · ${seo.SITE_URL}/#contact` : `Contact: ${seo.SITE_URL}/#contact`,
+  '',
+  '## Skills',
+  '',
+  ...(content.skills?.groups || content.skills?.items || [])
+    .filter((g) => g?.title && Array.isArray(g.items))
+    .map((g) => `- ${line(g.title)}: ${g.items.map(line).join(', ')}`),
+  '',
+  '## Services',
+  '',
+  ...(content.services?.items || []).filter((s) => s?.title).map((s) => `- ${line(s.title)}: ${line(s.desc)}`),
+  '',
+  '## Projects',
+  '',
+  ...items.map((p) => `- [${line((p.name || '').split(' — ')[0])}](${seo.SITE_URL}${seo.projectPath(p)}): ${line(p.desc)}${p.tech ? ` (${line(p.tech)})` : ''}`),
+  '',
+  '## Pages',
+  '',
+  `- [Home](${seo.SITE_URL}/): profile, skills, experience, projects and contact`,
+  `- [Blog](${seo.SITE_URL}/blog): ${seo.BLOG_DESCRIPTION}`,
+  ...posts.map((p) => `- [${line(p.title)}](${seo.SITE_URL}${seo.blogPath(p.slug)})${p.excerpt ? `: ${line(p.excerpt)}` : ''}`),
+  `- [Resume (PDF)](${seo.SITE_URL}/resume.pdf)`,
+  '',
+].join('\n');
+write('llms.txt', llms);
+
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`[prerender] ${urls.length} pages (${postPages.length} blog posts) + 404, sitemap.xml, robots.txt`);
+console.log(`[prerender] ${urls.length} pages (${postPages.length} blog posts) + 404, sitemap.xml, robots.txt, llms.txt`);

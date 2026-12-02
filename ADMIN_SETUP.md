@@ -220,3 +220,24 @@ publish date and the article (Markdown: `## heading`, `**bold**`, `- list`,
 Admin → Projects → each project has a **Show on website** switch. OFF hides it
 from the slider, its detail page and the sitemap (data is kept). Press
 **Save changes** afterwards.
+
+## Analytics (page views)
+
+Admin → **Analytics** shows how many people opened the site, the home page,
+each project and each blog post, plus the totals.
+
+- **Views** — how many times a page was opened. Counted once per page per
+  browser session, so a refresh doesn't add a view.
+- **Visitors** — how many different browsers opened it.
+- Not counted: localhost/dev, bots and headless browsers, and your own
+  browser (switched off automatically when you open the admin panel; the
+  checkbox in the Analytics tab turns it back on). On another device, open
+  the admin panel there once to stop it counting too.
+- Counters are stored in the Firestore `pageViews` collection; visitors can
+  only add 1, only the signed-in admin can read or reset them.
+
+### One-time setup (required)
+
+Firebase Console → Firestore → Rules → paste the whole `firestore.rules` file
+from this repo → **Publish**. Until then nothing is counted and the
+Analytics tab shows a load error.

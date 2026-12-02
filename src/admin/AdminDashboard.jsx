@@ -21,8 +21,12 @@ import EducationEditor from './sections/EducationEditor';
 import FooterEditor from './sections/FooterEditor';
 import CommentsAdmin from './sections/CommentsAdmin';
 import BlogAdmin from './sections/BlogAdmin';
+import AnalyticsAdmin from './sections/AnalyticsAdmin';
+import { IGNORE_KEY } from '../hooks/usePageView';
 
 const TABS = [
+  // Read-only page view counters — nothing to save.
+  { key: 'analytics', label: 'Analytics', Editor: AnalyticsAdmin, standalone: true },
   { key: 'header', label: 'Header', Editor: HeaderEditor },
   { key: 'hero', label: 'Hero', Editor: HeroEditor },
   { key: 'summary', label: 'Summary (About intro)', Editor: SummaryEditor },
@@ -47,6 +51,13 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // The admin's own browser isn't counted in Analytics, unless they
+    // switched that back on in the Analytics tab.
+    try {
+      if (localStorage.getItem(IGNORE_KEY) === null) localStorage.setItem(IGNORE_KEY, '1');
+    } catch {
+      // storage blocked — nothing to remember
+    }
     (async () => {
       const snap = await getDoc(contentDocRef());
       setDraft(resolveContent(snap.exists() ? snap.data() : null));

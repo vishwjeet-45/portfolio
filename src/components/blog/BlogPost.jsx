@@ -8,6 +8,7 @@ import ShareButton from '../ShareButton';
 import Markdown from './Markdown';
 import { PostMeta } from './BlogList';
 import useSeo from '../../hooks/useSeo';
+import usePageView from '../../hooks/usePageView';
 import { useInitialBlog } from '../../context/BlogContext';
 import { fetchPost } from '../../blog';
 import { blogPath, blogPostMeta, optimizedImage } from '../../seo';
@@ -36,6 +37,9 @@ export default function BlogPost() {
       cancelled = true;
     };
   }, [slug]);
+
+  // Counted once the post has loaded (drafts and missing slugs never load).
+  usePageView('blog', post?.slug ?? null);
 
   if (post === null) return <NotFound />;
 

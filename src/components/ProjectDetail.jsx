@@ -6,6 +6,7 @@ import CommentSection from './CommentSection';
 import NotFound from './NotFound';
 import ShareButton from './ShareButton';
 import useSeo from '../hooks/useSeo';
+import usePageView from '../hooks/usePageView';
 import { optimizedImage, projectMeta, projectPath, projectSlug } from '../seo';
 
 // Comments are stored against the project's position (projectIndex), so the
@@ -29,6 +30,8 @@ export default function ProjectDetail() {
   const items = content.projects.items || [];
   const { project, index, legacy } = findProject(items, slug);
   const [activeImg, setActiveImg] = useState(0);
+  // Counted only once the project is known to exist and is visible.
+  usePageView('project', project && !project.hidden && !legacy ? projectSlug(project) : null);
 
   // The router keeps the previous scroll position, so without this the page
   // opens scrolled down at the comments section. Always start at the top.

@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, ChevronRight, Clock, FileText } from 'lucide-
 import Header from '../Header';
 import Footer from '../Footer';
 import useSeo from '../../hooks/useSeo';
+import usePageView from '../../hooks/usePageView';
 import { useInitialBlog } from '../../context/BlogContext';
 import { fetchPostSummaries, formatDate } from '../../blog';
 import { blogListMeta, blogPath, optimizedImage } from '../../seo';
@@ -71,6 +72,7 @@ function PostCard({ post }) {
 
 export default function BlogList() {
   useSeo(blogListMeta());
+  usePageView('blogList', 'blog');
   const initial = useInitialBlog();
   const [posts, setPosts] = useState(initial.posts ?? null);
   const [tag, setTag] = useState('');
