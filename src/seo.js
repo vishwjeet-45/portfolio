@@ -63,11 +63,24 @@ export function optimizedImage(url, width) {
   return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width}/`);
 }
 
+export const PROFILE_LINKS = [
+  'https://linkedin.com/in/vishwjeet45',
+  'https://github.com/vishwjeet-45',
+  'https://packagist.org/packages/ddt/jobbot',
+  'https://www.fiverr.com/vishwjeettech',
+];
+
 // JSON-LD for the home page: Person + WebSite + ProfilePage. Only facts that
 // are on the site itself — no ratings, reviews or invented credentials.
 export function homeJsonLd(content) {
   const hero = content.hero || {};
-  const socials = (content.footer?.socials || []).map((s) => s.href).filter((h) => /^https:\/\/(github\.com|packagist\.org)/.test(h));
+  // Profiles that identify the same person (Google / AI assistants use these
+  // to connect the site with LinkedIn, GitHub, Packagist and Fiverr), plus any
+  // matching links added later in Admin → Footer.
+  const socials = [
+    ...PROFILE_LINKS,
+    ...(content.footer?.socials || []).map((s) => s.href).filter((h) => /^https:\/\/(www\.)?(github\.com|linkedin\.com|packagist\.org|fiverr\.com)\//.test(h || '')),
+  ];
   const person = {
     '@type': 'Person',
     '@id': `${SITE_URL}/#person`,
