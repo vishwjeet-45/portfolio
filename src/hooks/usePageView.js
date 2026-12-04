@@ -1,6 +1,4 @@
 import { useEffect } from 'react';
-import { doc, setDoc, increment, serverTimestamp } from 'firebase/firestore/lite';
-import { db } from '../firebase';
 
 // Page view counter, shown in the admin panel's Analytics tab.
 //
@@ -11,6 +9,9 @@ import { db } from '../firebase';
 //              localStorage, so a cleared browser counts again)
 // plus pageViews/site__site for the whole site: views = visits (sessions),
 // visitors = unique browsers.
+//
+// The Firestore SDK is loaded only when a view is actually counted, after the
+// page is idle — so it never competes with the first render.
 //
 // Not counted: local dev, bots/headless browsers, and browsers where the admin
 // turned counting off (Analytics tab → "Is browser ko count mat karo").
@@ -39,23 +40,34 @@ function firstTime(storage, key) {
   }
 }
 
+const loadFirestore = () => Promise.all([import('firebase/firestore/lite'), import('../firebase')]);
+
 function bump(type, slug) {
   const id = `${type}__${slug}`;
   if (!firstTime(sessionStorage, id)) return;
   const newVisitor = firstTime(localStorage, id);
-  setDoc(
-    doc(db, 'pageViews', id),
-    { type, slug, views: increment(1), visitors: increment(newVisitor ? 1 : 0), lastViewedAt: serverTimestamp() },
-    { merge: true }
-  ).catch(() => {}); // counting must never break the page
+  loadFirestore()
+    .then(([{ doc, setDoc, increment, serverTimestamp }, { db }]) =>
+      setDoc(
+        doc(db, 'pageViews', id),
+        { type, slug, views: increment(1), visitors: increment(newVisitor ? 1 : 0), lastViewedAt: serverTimestamp() },
+        { merge: true }
+      )
+    )
+    .catch(() => {}); // counting must never break the page
 }
+
+const whenIdle = (fn) =>
+  typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2000);
 
 // type: 'home' | 'blogList' | 'project' | 'blog'. Pass no slug until the page
 // is known to exist, so missing URLs don't create counters.
 export default function usePageView(type, slug) {
   useEffect(() => {
     if (!slug || shouldSkip()) return;
-    bump('site', 'site');
-    bump(type, slug);
+    whenIdle(() => {
+      bump('site', 'site');
+      bump(type, slug);
+    });
   }, [type, slug]);
 }

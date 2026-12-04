@@ -1,10 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { doc, getDoc } from 'firebase/firestore/lite';
-import { db } from '../firebase';
 import { defaultContent } from '../defaultContent';
 import { resolveContent } from '../contentSync';
-
-export const contentDocRef = () => doc(db, 'site', 'content');
+import { getDocument } from '../firestoreRest';
 
 export const ContentContext = createContext({ content: defaultContent, loading: true });
 
@@ -22,9 +19,10 @@ export function ContentProvider({ children }) {
 
   useEffect(() => {
     let cancelled = false;
-    getDoc(contentDocRef())
-      .then((snap) => {
-        if (!cancelled) setContent(resolveContent(snap.exists() ? snap.data() : null));
+    // REST read instead of the Firestore SDK — keeps the SDK off the first load.
+    getDocument('site/content')
+      .then((saved) => {
+        if (!cancelled) setContent(resolveContent(saved));
       })
       // If Firestore isn't reachable/configured, keep what we already show.
       .catch(() => {})

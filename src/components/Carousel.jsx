@@ -92,7 +92,11 @@ export default function Carousel({ label, itemLabel = 'Item', interval = 4000, s
     >
       <ul
         ref={trackRef}
-        className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-1 px-1"
+        // scroll-px-1 matches px-1, so the first slide's snap point is 0. Without
+        // it the browser snapped the track 4px on load, and Chrome treats that
+        // as a scroll — which stops Largest Contentful Paint (mobile
+        // Lighthouse reported NO_LCP).
+        className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-1 scroll-smooth pb-2 -mx-1 px-1"
       >
         {slides.map((slide, i) => (
           <li

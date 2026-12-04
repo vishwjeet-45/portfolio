@@ -2,23 +2,15 @@ import { ArrowRight, Mail } from 'lucide-react';
 import { SiLaravel, SiVuedotjs, SiPhp } from 'react-icons/si';
 import { useContent } from '../context/ContentContext';
 import { SocialLinks } from './ui';
-import { optimizedImage } from '../seo';
-
-// Bundled cut-out photo (two widths). Admin → Hero → "Banner photo" overrides it.
-const DEFAULT_PHOTO = {
-  src: '/images/vishwjeet-kumar-full-stack-developer-banner-720.webp',
-  srcSet: '/images/vishwjeet-kumar-full-stack-developer-banner-480.webp 480w, /images/vishwjeet-kumar-full-stack-developer-banner-720.webp 720w',
-  width: 720,
-  height: 995,
-};
+import { HERO_PHOTO as DEFAULT_PHOTO, HERO_SIZES, optimizedImage } from '../seo';
 
 function HeroPhoto({ url, alt }) {
-  const sizes = '(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px';
+  const sizes = HERO_SIZES;
   if (url) {
     return (
       <img
-        src={optimizedImage(url, 640)}
-        srcSet={url.includes('res.cloudinary.com') ? `${optimizedImage(url, 420)} 420w, ${optimizedImage(url, 640)} 640w` : undefined}
+        src={optimizedImage(url, 720)}
+        srcSet={url.includes('res.cloudinary.com') ? [400, 560, 720].map((w) => `${optimizedImage(url, w)} ${w}w`).join(', ') : undefined}
         sizes={sizes}
         alt={alt}
         width={622}

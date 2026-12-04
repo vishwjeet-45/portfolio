@@ -60,8 +60,10 @@ export default function Experience() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
         <SectionHeading id="experience-title" title={heading} sub="My journey so far" />
 
+        {/* Timeline line sits outside the <ol> — lists may only contain <li>. */}
+        <div className="relative">
+        <span className="absolute left-[9px] md:left-[13px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue via-violet to-transparent" aria-hidden="true" />
         <ol ref={ref} className="relative pl-8 md:pl-12">
-          <span className="absolute left-[9px] md:left-[13px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue via-violet to-transparent" aria-hidden="true" />
           {jobs.map((job) => (
             <li key={`${job.company}-${job.date}`} className="reveal relative mb-6 last:mb-0">
               <span
@@ -109,6 +111,7 @@ export default function Experience() {
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );

@@ -9,6 +9,17 @@ export const SITE_NAME = 'Vishwjeet Kumar';
 // image changes — those apps cache previews by image URL.
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg?v=2`;
 
+// Bundled hero cut-out photo (Admin → Hero → "Banner photo" overrides it).
+// Phones get the 400/560 versions; the prerender preloads the same srcset.
+export const HERO_PHOTO = {
+  src: '/images/vishwjeet-kumar-full-stack-developer-banner-720.webp',
+  srcSet: [400, 560, 720].map((w) => `/images/vishwjeet-kumar-full-stack-developer-banner-${w}.webp ${w}w`).join(', '),
+  width: 720,
+  height: 995,
+};
+// Matches the photo box in Hero.jsx: w-[280px] sm:w-[360px] lg:w-[440px]
+export const HERO_SIZES = '(min-width: 1024px) 440px, (min-width: 640px) 360px, 280px';
+
 export const HOME_TITLE = 'Vishwjeet Kumar | Full Stack Laravel & Vue.js Developer';
 export const HOME_DESCRIPTION =
   'Vishwjeet Kumar – Full Stack Developer (Laravel, PHP, Vue.js) with 3.5+ years building SaaS platforms, REST APIs and React Native apps. Projects & contact.';

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Fonts are loaded from index.html (preconnect + stylesheet link) so they
-   don't block CSS parsing through a nested @import. */
+/* Fonts are self-hosted via @fontsource (imported in main.jsx); the latin
+   Manrope file is preloaded by scripts/prerender.mjs. */
 
 @theme {
   --color-bg: #060B1D;
@@ -19,7 +19,7 @@
   --color-violet: #8B5CF6;
 
   --font-mono: 'Space Mono', monospace;
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
@@ -159,23 +159,24 @@
     transform: translateY(0);
   }
 
-  /* Hero entrance — staggered with --d */
+  /* Hero entrance — staggered with --d. Movement only, no fade from
+     opacity 0: Chrome doesn't count invisible elements as the Largest
+     Contentful Paint, so a fade-in hero left mobile Lighthouse with NO_LCP.
+     The hero is visible from the very first paint. */
   .enter {
-    opacity: 0;
-    animation: enter-up .7s cubic-bezier(.2, .7, .2, 1) forwards;
+    animation: enter-up .7s cubic-bezier(.2, .7, .2, 1) both;
     animation-delay: var(--d, 0s);
   }
   @keyframes enter-up {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(16px); }
+    to { transform: none; }
   }
   .enter-image {
-    opacity: 0;
-    animation: enter-image 1s cubic-bezier(.2, .7, .2, 1) .25s forwards;
+    animation: enter-image 1s cubic-bezier(.2, .7, .2, 1) .1s both;
   }
   @keyframes enter-image {
-    from { opacity: 0; transform: translateY(30px) scale(.96); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(24px) scale(.97); }
+    to { transform: none; }
   }
 
   /* Animated gradient ring behind the hero photo */

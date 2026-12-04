@@ -71,12 +71,14 @@ export default function ProjectDetail() {
             <li>
               <Link to="/" className="hover:text-teal">Home</Link>
             </li>
-            <ChevronRight size={14} aria-hidden="true" />
-            <li>
+            <li className="flex items-center gap-1.5">
+              <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
               <a href="/#projects" className="hover:text-teal">Projects</a>
             </li>
-            <ChevronRight size={14} aria-hidden="true" />
-            <li aria-current="page" className="text-text">{shortName}</li>
+            <li className="flex items-center gap-1.5 min-w-0 text-text" aria-current="page">
+              <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
+              <span className="truncate">{shortName}</span>
+            </li>
           </ol>
         </nav>
 

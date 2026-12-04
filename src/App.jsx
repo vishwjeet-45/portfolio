@@ -12,10 +12,7 @@ import Certifications from './components/Certifications';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ProjectDetail from './components/ProjectDetail';
 import NotFound from './components/NotFound';
-import BlogList from './components/blog/BlogList';
-import BlogPost from './components/blog/BlogPost';
 import useSeo from './hooks/useSeo';
 import usePageView from './hooks/usePageView';
 import { homeMeta } from './seo';
@@ -25,6 +22,15 @@ import { homeMeta } from './seo';
 const AdminLogin = lazy(() => import('./admin/AdminLogin'));
 const AdminDashboard = lazy(() => import('./admin/AdminDashboard'));
 const ProtectedRoute = lazy(() => import('./admin/ProtectedRoute'));
+
+// Project and blog pages are separate chunks too, so the home page doesn't
+// download them (or the comments' Firestore SDK). The build waits for them
+// when prerendering, and the browser keeps that HTML until the chunk loads.
+const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
+const BlogList = lazy(() => import('./components/blog/BlogList'));
+const BlogPost = lazy(() => import('./components/blog/BlogPost'));
+const pageFallback = <div className="min-h-screen" />;
+const page = (el) => <Suspense fallback={pageFallback}>{el}</Suspense>;
 
 function Portfolio() {
   useSeo(homeMeta());
@@ -58,9 +64,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Portfolio />} />
-      <Route path="/projects/:slug" element={<ProjectDetail />} />
-      <Route path="/blog" element={<BlogList />} />
-      <Route path="/blog/:slug" element={<BlogPost />} />
+      <Route path="/projects/:slug" element={page(<ProjectDetail />)} />
+      <Route path="/blog" element={page(<BlogList />)} />
+      <Route path="/blog/:slug" element={page(<BlogPost />)} />
       <Route
         path="/admin/login"
         element={

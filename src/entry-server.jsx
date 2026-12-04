@@ -1,7 +1,7 @@
 // Build-time renderer used by scripts/prerender.mjs to turn routes into
 // static HTML, so search engines and social previews get real content
 // without running JavaScript. The browser then renders the live app on top.
-import { renderToString } from 'react-dom/server';
+import { prerenderToNodeStream } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import { ContentContext } from './context/ContentContext';
@@ -12,8 +12,9 @@ export * as seo from './seo';
 export { fetchPostSummaries, fetchPost } from './blog';
 
 // blog: { posts } for /blog, { post } for /blog/<slug>
-export function render(url, content, blog = {}) {
-  return renderToString(
+// prerender (unlike renderToString) waits for lazy-loaded pages to resolve.
+export async function render(url, content, blog = {}) {
+  const { prelude } = await prerenderToNodeStream(
     <StaticRouter location={url}>
       <ContentContext.Provider value={{ content, loading: false }}>
         <BlogContext.Provider value={blog}>
@@ -22,4 +23,7 @@ export function render(url, content, blog = {}) {
       </ContentContext.Provider>
     </StaticRouter>
   );
+  let html = '';
+  for await (const chunk of prelude) html += chunk;
+  return html;
 }

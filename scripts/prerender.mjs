@@ -76,13 +76,20 @@ function headFor({ title, description, path: pagePath, image, noindex, ogType = 
     .join('\n    ');
 }
 
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Preload the self-hosted latin Manrope font (bundled by Vite with a hashed
+// name) so text renders in the right font without waiting for the CSS.
+const fontFile = fs.readdirSync(path.join(dist, 'assets')).find((f) => /^manrope-latin-wght-normal.*\.woff2$/.test(f));
+const fontPreload = fontFile ? `<link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />` : '';
+if (!fontFile) console.warn('[prerender] Manrope font file not found — no font preload.');
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('<!--font-preload-->', fontPreload);
 // Untouched SPA shell — the fallback for admin and for projects added after
 // the last deploy (see vercel.json rewrites).
 fs.writeFileSync(path.join(dist, 'spa.html'), template.replace('<!--app-html-->', '').replace('<!--initial-content-->', ''));
 
-function page(url, content, head, blog) {
-  const html = render(url, content, blog);
+async function page(url, content, head, blog) {
+  // React 19 adds its own preload for the high-priority hero image at the
+  // start of the markup; the <head> already preloads it, so drop the duplicate.
+  const html = (await render(url, content, blog)).replace(/^(?:<link rel="preload"[^>]*\/>)+/, '');
   const initialBlog = blog ? `<script>window.__INITIAL_BLOG__=${jsonForHtml(blog)}</script>` : '';
   return template
     .replace(/<!-- seo:start[\s\S]*?<!-- seo:end -->/, head)
@@ -102,10 +109,12 @@ const items = (content.projects.items || []).filter((p) => !p.hidden);
 
 // Hero photo preload (LCP) — matches the srcset rendered by Hero.jsx.
 const heroPreload = content.hero.photoUrl
-  ? `<link rel="preload" as="image" href="${esc(seo.optimizedImage(content.hero.photoUrl, 640))}" fetchpriority="high" />`
-  : '<link rel="preload" as="image" href="/images/vishwjeet-kumar-full-stack-developer-banner-720.webp" imagesrcset="/images/vishwjeet-kumar-full-stack-developer-banner-480.webp 480w, /images/vishwjeet-kumar-full-stack-developer-banner-720.webp 720w" imagesizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px" fetchpriority="high" />';
+  ? content.hero.photoUrl.includes('res.cloudinary.com')
+    ? `<link rel="preload" as="image" href="${esc(seo.optimizedImage(content.hero.photoUrl, 720))}" imagesrcset="${esc([400, 560, 720].map((w) => `${seo.optimizedImage(content.hero.photoUrl, w)} ${w}w`).join(', '))}" imagesizes="${seo.HERO_SIZES}" fetchpriority="high" />`
+    : `<link rel="preload" as="image" href="${esc(content.hero.photoUrl)}" fetchpriority="high" />`
+  : `<link rel="preload" as="image" href="${seo.HERO_PHOTO.src}" imagesrcset="${seo.HERO_PHOTO.srcSet}" imagesizes="${seo.HERO_SIZES}" fetchpriority="high" />`;
 
-write('index.html', page('/', content, headFor({ ...seo.homeMeta(), ogType: 'profile', jsonLd: seo.homeJsonLd(content), preload: heroPreload })));
+write('index.html', await page('/', content, headFor({ ...seo.homeMeta(), ogType: 'profile', jsonLd: seo.homeJsonLd(content), preload: heroPreload })));
 
 const seen = new Set();
 for (const project of items) {
@@ -113,7 +122,7 @@ for (const project of items) {
   if (seen.has(meta.path)) continue;
   seen.add(meta.path);
   // /projects/<slug>.html is served at /projects/<slug> (cleanUrls in vercel.json)
-  write(`${meta.path.slice(1)}.html`, page(meta.path, content, headFor({ ...meta, ogType: 'article', jsonLd: seo.projectJsonLd(project) })));
+  write(`${meta.path.slice(1)}.html`, await page(meta.path, content, headFor({ ...meta, ogType: 'article', jsonLd: seo.projectJsonLd(project) })));
 }
 
 // ---- Blog ----
@@ -123,7 +132,7 @@ try {
 } catch (err) {
   console.warn(`[prerender] Blog posts unavailable (${err.message}) — /blog renders without posts.`);
 }
-write('blog.html', page('/blog', content, headFor({ ...seo.blogListMeta(), jsonLd: seo.blogListJsonLd(posts) }), { posts }));
+write('blog.html', await page('/blog', content, headFor({ ...seo.blogListMeta(), jsonLd: seo.blogListJsonLd(posts) }), { posts }));
 
 const postPages = [];
 for (const summary of posts) {
@@ -132,7 +141,7 @@ for (const summary of posts) {
     if (!post) continue;
     const meta = seo.blogPostMeta(post);
     // /blog/<slug>.html is served at /blog/<slug> (cleanUrls in vercel.json)
-    write(`${meta.path.slice(1)}.html`, page(meta.path, content, headFor({ ...meta, ogType: 'article', jsonLd: seo.blogPostJsonLd(post) }), { post }));
+    write(`${meta.path.slice(1)}.html`, await page(meta.path, content, headFor({ ...meta, ogType: 'article', jsonLd: seo.blogPostJsonLd(post) }), { post }));
     postPages.push({ path: meta.path, lastmod: (post.updatedAt || post.publishedAt || '').slice(0, 10) });
   } catch (err) {
     console.warn(`[prerender] Blog post "${summary.slug}" skipped (${err.message}).`);
@@ -141,7 +150,7 @@ for (const summary of posts) {
 
 write(
   '404.html',
-  page('/404', content, headFor({ title: 'Page not found | Vishwjeet Kumar', description: 'This page does not exist.', path: '/404', image: seo.OG_IMAGE, noindex: true }))
+  await page('/404', content, headFor({ title: 'Page not found | Vishwjeet Kumar', description: 'This page does not exist.', path: '/404', image: seo.OG_IMAGE, noindex: true }))
 );
 
 const today = new Date().toISOString().slice(0, 10);

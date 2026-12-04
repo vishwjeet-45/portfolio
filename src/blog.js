@@ -7,27 +7,13 @@
 // needs no extra Firestore SDK code. Security rules only let visitors read
 // posts with `published: true`.
 
-const PROJECT_ID = import.meta.env.VITE_FIREBASE_PROJECT_ID;
-const base = (projectId) => `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+import { PROJECT_ID, documentsUrl as base, fieldsToObject } from './firestoreRest';
 
 // Fields shown on blog cards — everything except the article body.
 export const SUMMARY_FIELDS = ['slug', 'title', 'excerpt', 'coverImage', 'tags', 'publishedAt', 'updatedAt', 'readMinutes'];
 
-// Firestore REST value → plain JS
-export function fromFirestore(v) {
-  if (!v) return null;
-  if ('mapValue' in v) return Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, fromFirestore(x)]));
-  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fromFirestore);
-  if ('integerValue' in v) return Number(v.integerValue);
-  if ('doubleValue' in v) return v.doubleValue;
-  if ('booleanValue' in v) return v.booleanValue;
-  if ('nullValue' in v) return null;
-  if ('timestampValue' in v) return v.timestampValue;
-  return v.stringValue ?? null;
-}
-
 function docToPost(doc) {
-  const data = fromFirestore({ mapValue: { fields: doc.fields || {} } });
+  const data = fieldsToObject(doc.fields);
   return { ...data, slug: data.slug || doc.name.split('/').pop() };
 }
 

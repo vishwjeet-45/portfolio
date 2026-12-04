@@ -22,6 +22,8 @@ export default function About() {
             <div className="rounded-[23px] overflow-hidden bg-gradient-to-b from-[#1B2A6B] to-[#0C1430] aspect-[4/5] flex items-end justify-center">
               <img
                 src={photo}
+                srcSet={about.photoUrl ? undefined : '/images/vishwjeet-kumar-about-400.webp 400w, /images/vishwjeet-kumar-about.webp 600w'}
+                sizes="(min-width: 768px) 340px, min(340px, 90vw)"
                 alt="Vishwjeet Kumar, Full Stack Laravel and Vue.js developer"
                 width={600}
                 height={750}
@@ -59,15 +61,16 @@ export default function About() {
             {about.stats.map((s, i) => {
               const Icon = STAT_ICONS[i % STAT_ICONS.length];
               return (
-                <div key={s.label} className="flex items-center gap-4">
-                  <span className="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-blue/30 to-violet/30 border border-white/10 flex items-center justify-center text-teal" aria-hidden="true">
-                    <Icon size={22} />
-                  </span>
-                  <div>
-                    <dt className="sr-only">{s.label}</dt>
-                    <dd className="text-[28px] font-extrabold leading-none text-text">{s.value}</dd>
-                    <dd className="text-[13px] text-text-dim mt-1">{s.label}</dd>
-                  </div>
+                // <dl> groups may hold only <dt>/<dd>: label (dt) comes first in
+                // the markup and is shown under the number with flex-col-reverse.
+                <div key={s.label} className="relative pl-16 min-h-12 flex flex-col-reverse justify-center">
+                  <dt className="text-[13px] text-text-dim mt-1">{s.label}</dt>
+                  <dd className="text-[28px] font-extrabold leading-none text-text">
+                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-xl bg-gradient-to-br from-blue/30 to-violet/30 border border-white/10 flex items-center justify-center text-teal" aria-hidden="true">
+                      <Icon size={22} />
+                    </span>
+                    {s.value}
+                  </dd>
                 </div>
               );
             })}
