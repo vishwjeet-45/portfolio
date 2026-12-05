@@ -1,6 +1,5 @@
 import { AppWindow, Webhook, Smartphone, Palette, Cloud, Database, Code2 } from 'lucide-react';
 import { SiLaravel, SiVuedotjs } from 'react-icons/si';
-import useReveal from '../hooks/useReveal';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading } from './ui';
 
@@ -16,7 +15,6 @@ const ICONS = {
 };
 
 export default function Services() {
-  const ref = useReveal();
   const { content } = useContent();
   const { heading, subheading, items = [] } = content.services || {};
   if (items.length === 0) return null;
@@ -25,11 +23,11 @@ export default function Services() {
     <section id="services" aria-labelledby="services-title" className="relative py-12 md:py-16">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
         <SectionHeading id="services-title" title={heading} sub={subheading} />
-        <ul ref={ref} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((s) => {
             const [Icon, color] = ICONS[(s.icon || '').toLowerCase()] || [Code2, '#38D5F0'];
             return (
-              <li key={s.title} className="reveal glass glass-hover rounded-2xl p-6">
+              <li key={s.title} className="glass glass-hover rounded-2xl p-6">
                 <span className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-4" aria-hidden="true">
                   <Icon size={24} color={color} />
                 </span>

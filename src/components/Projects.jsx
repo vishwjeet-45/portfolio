@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, FolderGit2 } from 'lucide-react';
-import useReveal from '../hooks/useReveal';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading, techIcon } from './ui';
 import Carousel from './Carousel';
@@ -37,17 +36,14 @@ export default function Projects() {
   return <ProjectsSection heading={content.projects.heading} items={items} />;
 }
 
-// Separate component so the reveal observer mounts together with the section
-// (it would never attach if the section first rendered as null).
 function ProjectsSection({ heading, items }) {
-  const ref = useReveal();
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative py-12 md:py-16">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
         <SectionHeading id="projects-title" title={heading} sub="Some of my recent work — open a project for the full case study" />
 
-        <div ref={ref} className="reveal">
+        <div>
         <Carousel
           label="Projects"
           itemLabel="Project"

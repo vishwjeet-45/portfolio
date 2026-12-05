@@ -148,17 +148,6 @@
       radial-gradient(50% 40% at 50% 100%, rgba(6, 182, 212, 0.10), transparent 70%);
   }
 
-  /* Scroll reveal (see hooks/useReveal.js) */
-  .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity .6s ease, transform .6s ease;
-  }
-  .reveal.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   /* Hero entrance — staggered with --d. Movement only, no fade from
      opacity 0: Chrome doesn't count invisible elements as the Largest
      Contentful Paint, so a fade-in hero left mobile Lighthouse with NO_LCP.
@@ -199,7 +188,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal, .enter, .enter-image {
+    .enter, .enter-image {
       opacity: 1;
       transform: none;
       transition: none;

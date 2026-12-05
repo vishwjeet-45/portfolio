@@ -1,11 +1,8 @@
-import useReveal from '../hooks/useReveal';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading, techIcon } from './ui';
 import Carousel from './Carousel';
 
 export default function Skills() {
-  const cardsRef = useReveal();
-  const groupsRef = useReveal();
   const { content } = useContent();
   const { heading, subheading, featured = [], groups } = content.skills;
 
@@ -14,11 +11,11 @@ export default function Skills() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
         <SectionHeading id="skills-title" title={heading} sub={subheading} />
 
-        <ul ref={cardsRef} className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+        <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
           {featured.map((name) => {
             const { Icon, color } = techIcon(name);
             return (
-              <li key={name} className="reveal glass glass-hover rounded-2xl py-5 px-2 flex flex-col items-center gap-3 text-center">
+              <li key={name} className="glass glass-hover rounded-2xl py-5 px-2 flex flex-col items-center gap-3 text-center">
                 <Icon size={38} color={color} aria-hidden="true" />
                 <span className="text-[14px] font-bold text-text">{name}</span>
               </li>
@@ -26,7 +23,7 @@ export default function Skills() {
           })}
         </ul>
 
-        <div ref={groupsRef} className="reveal mt-8">
+        <div className="mt-8">
           <Carousel
             label="Skill groups"
             itemLabel="Skill group"

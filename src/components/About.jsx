@@ -1,5 +1,4 @@
 import { ArrowRight, Briefcase, Code2, Smartphone, Database, CheckCircle2 } from 'lucide-react';
-import useReveal from '../hooks/useReveal';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading } from './ui';
 import { optimizedImage } from '../seo';
@@ -7,7 +6,6 @@ import { optimizedImage } from '../seo';
 const STAT_ICONS = [Briefcase, Code2, Smartphone, Database];
 
 export default function About() {
-  const ref = useReveal();
   const { content } = useContent();
   const about = content.about;
   const intro = content.summary.text;
@@ -15,8 +13,8 @@ export default function About() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-12 md:py-16">
-      <div ref={ref} className="max-w-[1200px] mx-auto px-5 sm:px-7 grid gap-10 lg:gap-12 md:grid-cols-[0.85fr_1.15fr] lg:grid-cols-[0.8fr_1.3fr_0.75fr] items-center">
-        <div className="reveal relative mx-auto w-full max-w-[340px]">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-7 grid gap-10 lg:gap-12 md:grid-cols-[0.85fr_1.15fr] lg:grid-cols-[0.8fr_1.3fr_0.75fr] items-center">
+        <div className="relative mx-auto w-full max-w-[340px]">
           <div className="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-blue via-violet to-teal opacity-70 blur-xl" aria-hidden="true" />
           <div className="relative rounded-[26px] p-[3px] bg-gradient-to-br from-blue via-violet to-teal">
             <div className="rounded-[23px] overflow-hidden bg-gradient-to-b from-[#1B2A6B] to-[#0C1430] aspect-[4/5] flex items-end justify-center">
@@ -38,7 +36,7 @@ export default function About() {
           </span>
         </div>
 
-        <div className="reveal">
+        <div>
           <SectionHeading id="about-title" title={about.heading} />
           <p className="-mt-4 text-[16px] text-text-body leading-relaxed">{intro}</p>
           {about.philosophy && <p className="mt-4 text-[15.5px] text-text-dim leading-relaxed">{about.philosophy}</p>}
@@ -57,7 +55,7 @@ export default function About() {
         </div>
 
         {about.stats?.length > 0 && (
-          <dl className="reveal glass rounded-3xl p-6 grid grid-cols-2 lg:grid-cols-1 gap-5 md:col-span-2 lg:col-span-1">
+          <dl className="glass rounded-3xl p-6 grid grid-cols-2 lg:grid-cols-1 gap-5 md:col-span-2 lg:col-span-1">
             {about.stats.map((s, i) => {
               const Icon = STAT_ICONS[i % STAT_ICONS.length];
               return (

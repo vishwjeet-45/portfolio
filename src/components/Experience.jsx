@@ -1,4 +1,3 @@
-import useReveal from '../hooks/useReveal';
 import { Briefcase } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading } from './ui';
@@ -51,7 +50,6 @@ function CompanyLogo({ job }) {
 }
 
 export default function Experience() {
-  const ref = useReveal();
   const { content } = useContent();
   const { heading, jobs } = content.experience;
 
@@ -63,9 +61,9 @@ export default function Experience() {
         {/* Timeline line sits outside the <ol> — lists may only contain <li>. */}
         <div className="relative">
         <span className="absolute left-[9px] md:left-[13px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue via-violet to-transparent" aria-hidden="true" />
-        <ol ref={ref} className="relative pl-8 md:pl-12">
+        <ol className="relative pl-8 md:pl-12">
           {jobs.map((job) => (
-            <li key={`${job.company}-${job.date}`} className="reveal relative mb-6 last:mb-0">
+            <li key={`${job.company}-${job.date}`} className="relative mb-6 last:mb-0">
               <span
                 className={`absolute -left-8 md:-left-12 top-6 w-5 h-5 md:w-7 md:h-7 rounded-full flex items-center justify-center ${
                   job.current ? 'bg-gradient-to-br from-blue to-teal shadow-[0_0_0_6px_rgba(59,130,246,0.18)]' : 'bg-bg-raised border-2 border-blue/60'
