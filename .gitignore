@@ -1,3 +1,7 @@
 node_modules/.vite/
 dist/
 dist-ssr/
+
+# Firebase service account keys — NEVER commit (repo is public)
+*firebase-adminsdk*.json
+service-account*.json
