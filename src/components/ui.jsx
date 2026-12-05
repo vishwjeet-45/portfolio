@@ -103,3 +103,11 @@ export function navLinks(links = [], isHome = true) {
   }
   return list.map((l) => ({ ...l, to: !isHome && l.href.startsWith('#') ? `/${l.href}` : l.href }));
 }
+
+// wa.me chat link for the WhatsApp number in Admin → Hero (falls back to the
+// phone number). Returns null when no number is set.
+export function whatsappLink(hero, text = "Hi Vishwjeet, I saw your portfolio and would like to talk about a project.") {
+  const digits = String(hero?.whatsapp || hero?.phone || '').replace(/\D/g, '');
+  if (digits.length < 8) return null;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}

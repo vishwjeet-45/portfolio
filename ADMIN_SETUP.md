@@ -241,3 +241,38 @@ each project and each blog post, plus the totals.
 Firebase Console → Firestore → Rules → paste the whole `firestore.rules` file
 from this repo → **Publish**. Until then nothing is counted and the
 Analytics tab shows a load error.
+
+## Contact form, WhatsApp button & SMTP
+
+- **Query form** (Contact section) → `POST /api/contact` (Vercel serverless
+  function in `api/contact.js`). Each query is saved in Firestore
+  (`private/q-…`, admin-only) and emailed with Reply-To = the visitor, so you
+  can answer by simply replying. Spam protection: hidden honeypot field + max
+  5 queries per IP per 10 minutes.
+- **Admin → Queries**: inbox of all queries (new/read, reply by email or
+  WhatsApp, delete). Shows "email failed" with the error if SMTP failed.
+- **Admin → Email / SMTP**: server, port, login, SMTP key, from/to email and a
+  **Send test email** button. Stored in Firestore `private/smtp` (only the
+  signed-in admin and the server can read it; the key is never shown again).
+  Brevo values: server `smtp-relay.brevo.com`, port `587`, login from Brevo →
+  SMTP & API, key from "Generate SMTP key". The from address must be on a
+  domain verified in Brevo (vishwjeet.in is: DKIM + SPF records are set).
+- **WhatsApp**: floating "Chat on WhatsApp" button on every public page + in
+  Contact. Number = Admin → Hero → *WhatsApp number* (falls back to Phone).
+
+### One-time setup (required for the form to send)
+
+The server function reads the admin-only SMTP settings with a Firebase
+service account. The repo is public, so the key goes in Vercel, not in code:
+
+1. Firebase Console → ⚙ Project settings → **Service accounts** →
+   **Generate new private key** → a `.json` file downloads.
+2. Vercel → project → Settings → **Environment Variables** → add
+   `FIREBASE_SERVICE_ACCOUNT` = the **entire contents** of that JSON file
+   (Production + Preview) → Save.
+3. Vercel → Deployments → latest → **Redeploy**.
+4. Admin → Email / SMTP → **Send test email**.
+
+If Brevo rejects the test with an "unauthorized IP" error: Brevo → Security →
+**Authorized IPs** → deactivate IP blocking (Vercel's server IPs change, so
+they can't be whitelisted).

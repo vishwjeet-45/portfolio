@@ -34,6 +34,7 @@ export default function HeroEditor({ value, onChange }) {
       <TextField label="Resume URL (ya manually link paste karo)" value={value.resumeUrl} onChange={set('resumeUrl')} />
       <TextField label="GitHub URL" value={value.githubUrl} onChange={set('githubUrl')} />
       <TextField label="Phone" value={value.phone} onChange={set('phone')} />
+      <TextField label="WhatsApp number (country code ke saath, e.g. +91 9546977391) — WhatsApp button isi pe chat kholega" value={value.whatsapp} onChange={set('whatsapp')} />
       <TextField label="Email" value={value.email} onChange={set('email')} />
       <TextField label="Location" value={value.location} onChange={set('location')} />
     </div>

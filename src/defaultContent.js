@@ -34,7 +34,9 @@ export const defaultContent = {
     resumeUrl: '/resume.pdf',
     githubUrl: 'https://github.com/vishwjeet-45',
     phone: '+91 9546977391',
-    email: 'bishwjitkumaraur@gmail.com',
+    // WhatsApp chat button (floating + Contact). Digits with country code.
+    whatsapp: '+91 9546977391',
+    email: 'info@vishwjeet.in',
     location: 'Aurangabad, Bihar, India (Open to Delhi NCR / Remote)',
     liveProjectLabel: 'Portfolio / Live Project',
     liveProjectUrl: 'https://hms.startupwebsupport.com/login',
@@ -477,14 +479,14 @@ export const defaultContent = {
   footer: {
     heading: "Let's build something scalable.",
     subtext: 'Open to Full Stack / Laravel Developer roles — product-based, SaaS and remote-first teams, or on-site in Delhi NCR.',
-    ctaEmail: 'bishwjitkumaraur@gmail.com',
+    ctaEmail: 'info@vishwjeet.in',
     ctaPhone: '+91 9546977391',
     ctaProjectLabel: 'View live HMS project',
     ctaProjectUrl: 'https://hms.startupwebsupport.com/login',
     socials: [
       { label: 'GitHub', href: 'https://github.com/vishwjeet-45' },
       { label: 'LinkedIn', href: 'https://linkedin.com/in/vishwjeet-kumar' },
-      { label: 'Email', href: 'mailto:bishwjitkumaraur@gmail.com' },
+      { label: 'Email', href: 'mailto:info@vishwjeet.in' },
       { label: 'LeetCode', href: 'https://leetcode.com/vishwjeet-45' },
       { label: 'Packagist', href: 'https://packagist.org/packages/ddt/jobbot' },
     ],

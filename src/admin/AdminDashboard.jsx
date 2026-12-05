@@ -22,11 +22,16 @@ import FooterEditor from './sections/FooterEditor';
 import CommentsAdmin from './sections/CommentsAdmin';
 import BlogAdmin from './sections/BlogAdmin';
 import AnalyticsAdmin from './sections/AnalyticsAdmin';
+import QueriesAdmin from './sections/QueriesAdmin';
+import SmtpAdmin from './sections/SmtpAdmin';
 import { IGNORE_KEY } from '../hooks/usePageView';
 
 const TABS = [
   // Read-only page view counters — nothing to save.
   { key: 'analytics', label: 'Analytics', Editor: AnalyticsAdmin, standalone: true },
+  // Contact form inbox and its SMTP settings — save their own documents.
+  { key: 'queries', label: 'Queries', Editor: QueriesAdmin, standalone: true },
+  { key: 'smtp', label: 'Email / SMTP', Editor: SmtpAdmin, standalone: true },
   { key: 'header', label: 'Header', Editor: HeaderEditor },
   { key: 'hero', label: 'Hero', Editor: HeroEditor },
   { key: 'summary', label: 'Summary (About intro)', Editor: SummaryEditor },
