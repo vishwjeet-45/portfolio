@@ -1,6 +1,5 @@
 import { TextField, TextAreaField } from '../fields';
 import ImageUpload from '../ImageUpload';
-import FileUpload from '../FileUpload';
 
 export default function HeroEditor({ value, onChange }) {
   const set = (key) => (v) => onChange({ ...value, [key]: v });
@@ -24,14 +23,9 @@ export default function HeroEditor({ value, onChange }) {
       <TextField label="Technologies line" value={value.techLine} onChange={set('techLine')} />
       <TextAreaField label="Short intro" value={value.intro} onChange={set('intro')} rows={3} />
 
-      <FileUpload
-        label="Resume (PDF upload)"
-        value={value.resumeUrl}
-        onChange={set('resumeUrl')}
-        accept=".pdf"
-        helpText="Nayi PDF upload karo — 'Download CV' button isi file ko dega. Upload ke baad 'Save changes' dabana mat bhoolna."
-      />
-      <TextField label="Resume URL (ya manually link paste karo)" value={value.resumeUrl} onChange={set('resumeUrl')} />
+      <p className="mb-4 rounded-lg border border-line bg-bg px-3 py-2 text-xs text-text-dim">
+        <b className="text-text">Resume:</b> ab <b className="text-amber">Resume (PDF)</b> tab se edit / upload hota hai. "Download CV" button hamesha <span className="font-mono">/resume.pdf</span> deta hai, jo wahan ka live version hai.
+      </p>
       <TextField label="GitHub URL" value={value.githubUrl} onChange={set('githubUrl')} />
       <TextField label="Phone" value={value.phone} onChange={set('phone')} />
       <TextField label="WhatsApp number (country code ke saath, e.g. +91 9546977391) — WhatsApp button isi pe chat kholega" value={value.whatsapp} onChange={set('whatsapp')} />

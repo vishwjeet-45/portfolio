@@ -276,3 +276,14 @@ service account. The repo is public, so the key goes in Vercel, not in code:
 If Brevo rejects the test with an "unauthorized IP" error: Brevo → Security →
 **Authorized IPs** → deactivate IP blocking (Vercel's server IPs change, so
 they can't be whitelisted).
+
+## Resume (PDF) — edit, add, upload
+
+Admin → **Resume (PDF)**:
+
+- Every part of the resume is editable: header, sections, items (jobs / projects / education) and bullets — each can be **added**, edited, deleted, moved up/down, and a section can be hidden from the PDF (eye icon). **+ Add section** adds new sections (Certifications, Achievements, …).
+- **Save draft** stores the edits without changing the live resume. **Preview PDF** shows the exact PDF (and its page count). **Publish** makes it live.
+- **Upload PDF** makes a ready-made PDF live instead (max ~975 KB). The editor content stays saved — Publish again any time to switch back.
+- **Published versions** keeps the last 10; any of them can be opened or made live again.
+
+How it works: content and PDFs are stored in Firestore `private/resume` and `private/resumefile-…` (admin-only, no rule changes needed). `/resume.pdf` is served by `api/resume.js` (needs the same `FIREBASE_SERVICE_ACCOUNT` as the contact form) with a 1-minute cache, so a publish shows up within about a minute. Until something is published — or if Firestore can't be reached — it serves `public/resume-default.pdf`.

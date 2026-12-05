@@ -53,7 +53,7 @@ src/
   App.jsx
   index.css             — Tailwind v4 theme (dark navy / amber / teal palette, matches original design)
 public/
-  resume.pdf           — downloadable resume
+  resume-default.pdf   — fallback resume (live one is edited in Admin → Resume (PDF), served at /resume.pdf)
 ```
 
 ## Tech

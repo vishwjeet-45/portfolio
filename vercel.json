@@ -9,6 +9,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/resume.pdf", "destination": "/api/resume" },
     { "source": "/admin", "destination": "/spa" },
     { "source": "/admin/:path*", "destination": "/spa" },
     { "source": "/projects/:slug", "destination": "/spa" },

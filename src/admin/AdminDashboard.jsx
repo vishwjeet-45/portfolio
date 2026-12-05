@@ -24,6 +24,7 @@ import BlogAdmin from './sections/BlogAdmin';
 import AnalyticsAdmin from './sections/AnalyticsAdmin';
 import QueriesAdmin from './sections/QueriesAdmin';
 import SmtpAdmin from './sections/SmtpAdmin';
+import ResumeAdmin from './sections/ResumeAdmin';
 import { IGNORE_KEY } from '../hooks/usePageView';
 
 const TABS = [
@@ -32,6 +33,8 @@ const TABS = [
   // Contact form inbox and its SMTP settings — save their own documents.
   { key: 'queries', label: 'Queries', Editor: QueriesAdmin, standalone: true },
   { key: 'smtp', label: 'Email / SMTP', Editor: SmtpAdmin, standalone: true },
+  // Resume editor + PDF versions — saves its own documents.
+  { key: 'resume', label: 'Resume (PDF)', Editor: ResumeAdmin, standalone: true },
   { key: 'header', label: 'Header', Editor: HeaderEditor },
   { key: 'hero', label: 'Hero', Editor: HeroEditor },
   { key: 'summary', label: 'Summary (About intro)', Editor: SummaryEditor },
