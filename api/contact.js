@@ -7,9 +7,15 @@
 //
 // POST /api/contact { test: true } with the admin's Firebase ID token
 // (Authorization: Bearer …) sends a test email to check the SMTP settings.
-import nodemailer from 'nodemailer';
-import { FieldValue } from 'firebase-admin/firestore';
-import { auth, db, isConfigured } from './_lib/firebaseAdmin.js';
+// Heavy server libraries are loaded on first use, so a load failure returns
+// a readable error instead of crashing the function.
+let nodemailer, FieldValue, auth, db, isConfigured;
+async function loadLibs() {
+  if (db) return;
+  ({ default: nodemailer } = await import('nodemailer'));
+  ({ FieldValue } = await import('firebase-admin/firestore'));
+  ({ auth, db, isConfigured } = await import('./_lib/firebaseAdmin.js'));
+}
 
 const LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
 const hits = new Map(); // ip → timestamps (per warm instance; a light spam brake)
@@ -99,6 +105,12 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'method-not-allowed' });
+  }
+  try {
+    await loadLibs();
+  } catch (err) {
+    console.error('contact: library load failed', err);
+    return res.status(500).json({ ok: false, error: 'server-error', detail: String(err.message || err).slice(0, 300) });
   }
   if (!isConfigured()) return res.status(503).json({ ok: false, error: 'not-configured' });
 
