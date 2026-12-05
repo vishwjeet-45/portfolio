@@ -41,7 +41,7 @@ export default function ProjectsEditor({ value, onChange }) {
             offText: 'HIDDEN',
             helpText: "OFF karoge to ye project website ke slider, detail page aur sitemap se hat jayega (data delete nahi hoga). 'Save changes' dabana mat bhoolna.",
           },
-          { key: 'tag', label: 'Tag (e.g. 01 / Open Source)', type: 'text' },
+          { key: 'tag', label: 'Category (e.g. Open Source) — number (01, 02…) website khud lagati hai', type: 'text' },
           { key: 'name', label: 'Project name', type: 'text' },
           { key: 'desc', label: 'Short description (shown on card)', type: 'textarea' },
           { key: 'role', label: 'My role (detail page)', type: 'text' },

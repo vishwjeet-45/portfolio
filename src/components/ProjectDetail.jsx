@@ -7,7 +7,7 @@ import NotFound from './NotFound';
 import ShareButton from './ShareButton';
 import useSeo from '../hooks/useSeo';
 import usePageView from '../hooks/usePageView';
-import { optimizedImage, projectMeta, projectPath, projectSlug } from '../seo';
+import { optimizedImage, projectMeta, projectPath, projectSlug, projectTag } from '../seo';
 
 // Comments are stored against the project's position (projectIndex), so the
 // slug is resolved back to that index.
@@ -82,7 +82,7 @@ export default function ProjectDetail() {
           </ol>
         </nav>
 
-        <p className="font-mono text-text-dim text-xs mb-2">{project.tag}</p>
+        <p className="font-mono text-text-dim text-xs mb-2">{projectTag(project.tag, items.filter((p) => !p.hidden).indexOf(project) + 1)}</p>
         <div className="flex items-start justify-between gap-4 mb-4">
           <h1 className="text-[clamp(28px,5vw,46px)] font-extrabold tracking-tight leading-tight">{project.name}</h1>
           <ShareButton

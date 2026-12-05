@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink, FolderGit2 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading, techIcon } from './ui';
 import Carousel from './Carousel';
-import { optimizedImage, projectPath } from '../seo';
+import { optimizedImage, projectPath, projectTag } from '../seo';
 
 function ProjectCover({ project }) {
   const shot = project.screenshots?.[0];
@@ -50,7 +50,7 @@ function ProjectsSection({ heading, items }) {
           interval={5000}
           slideClass="w-[88%] sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]"
         >
-          {items.map((p) => {
+          {items.map((p, i) => {
             const techs = (p.tech || '').split('·').map((t) => t.trim()).filter(Boolean);
             return (
                 <article
@@ -63,7 +63,7 @@ function ProjectsSection({ heading, items }) {
                     <ProjectCover project={p} />
                   </div>
                   <div className="p-5 flex flex-col gap-3 grow">
-                    <p className="text-[12px] font-mono text-text-dim">{p.tag}</p>
+                    <p className="text-[12px] font-mono text-text-dim">{projectTag(p.tag, i + 1)}</p>
                     <h3 className="text-[18px] font-bold leading-snug">
                       <Link to={projectPath(p)} className="after:absolute after:inset-0 after:content-[''] hover:text-teal transition-colors">
                         {p.name}

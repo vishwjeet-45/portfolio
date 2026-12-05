@@ -61,7 +61,8 @@ export default function Hero() {
               style={{ '--d': '.08s' }}
             >
               {hero.name}
-            </span>{' '}
+            </span>
+            <span className="sr-only"> — </span>
             <span className="enter block font-extrabold tracking-tight text-[clamp(28px,4.2vw,48px)] mt-2" style={{ '--d': '.16s' }}>
               {hero.titleBefore} <span className="text-amber">{hero.titleHighlight}</span>
             </span>

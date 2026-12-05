@@ -44,7 +44,7 @@ export default function CommentSection({ projectIndex }) {
     e.preventDefault();
     setError('');
     if (!name.trim() || !text.trim() || rating === 0) {
-      setError('Naam, comment aur rating zaroori hai.');
+      setError('Please add your name, a comment and a rating.');
       return;
     }
     setSubmitting(true);
@@ -68,7 +68,7 @@ export default function CommentSection({ projectIndex }) {
       setReloadKey((k) => k + 1);
       setTimeout(() => setSuccess(false), 4000);
     } catch (err) {
-      setError('Comment submit nahi ho paya. Dobara try karo.');
+      setError('Your comment could not be posted. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -132,15 +132,15 @@ export default function CommentSection({ projectIndex }) {
           )}
         </div>
       ) : (
-        <p className="text-text-dim text-sm font-mono mb-10">Abhi tak koi comment nahi — pehla comment aap kar sakte ho.</p>
+        <p className="text-text-dim text-sm font-mono mb-10">No comments yet. Be the first!</p>
       )}
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="bg-bg-raised border border-line rounded-xl p-6 max-w-[560px]">
-        <h3 className="text-sm font-bold text-text mb-4 font-mono">Apna comment likho</h3>
+        <h3 className="text-sm font-bold text-text mb-4 font-mono">Leave a comment</h3>
 
         {error && <div className="mb-3 text-sm text-red-400">{error}</div>}
-        {success && <div className="mb-3 text-sm text-teal">Comment post ho gaya, dhanyavaad!</div>}
+        {success && <div className="mb-3 text-sm text-teal">Thanks — your comment has been posted!</div>}
 
         <div className="mb-3">
           <label className="block text-xs text-text-dim mb-1">Rating</label>
@@ -149,7 +149,7 @@ export default function CommentSection({ projectIndex }) {
 
         <div className="grid sm:grid-cols-2 gap-3 mb-3">
           <div>
-            <label className="block text-xs text-text-dim mb-1">Naam *</label>
+            <label className="block text-xs text-text-dim mb-1">Name *</label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -197,7 +197,7 @@ export default function CommentSection({ projectIndex }) {
         </button>
 
         <p className="text-[10.5px] text-text-dim mt-3">
-          Phone/email sirf record ke liye hai — publicly kabhi nahi dikhaya jayega.
+          Your phone and email are kept private and never shown publicly.
         </p>
       </form>
     </div>

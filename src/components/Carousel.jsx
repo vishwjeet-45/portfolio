@@ -113,10 +113,12 @@ export default function Carousel({ label, itemLabel = 'Item', interval = 4000, s
 
       <div className="flex items-center justify-between gap-4 mt-6">
         <p data-carousel-count className="font-mono text-[14px] text-text-dim" aria-live={playing ? 'off' : 'polite'}>
-          <span className="text-text font-bold text-[18px]">{visible > 1 && to > from ? `${pad(from)}–${pad(to)}` : pad(from)}</span>
-          <span className="mx-1.5">/</span>
-          {pad(total)}
-          <span className="sr-only"> {itemLabel.toLowerCase()}s shown</span>
+          <span aria-hidden="true">
+            <span className="text-text font-bold text-[18px]">{visible > 1 && to > from ? `${pad(from)}–${pad(to)}` : pad(from)}</span>
+            <span className="mx-1.5">/</span>
+            {pad(total)}
+          </span>
+          <span className="sr-only">{`Showing ${itemLabel.toLowerCase()}${visible > 1 && to > from ? `s ${from}–${to}` : ` ${from}`} of ${total}`}</span>
         </p>
 
         {canSlide && (

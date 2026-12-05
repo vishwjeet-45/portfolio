@@ -149,7 +149,7 @@ export const defaultContent = {
     // so new projects are appended at the end to keep existing comments intact.
     items: [
       {
-        tag: '01 / Open Source',
+        tag: 'Open Source',
         name: 'JobBot — Laravel AI Chatbot Package',
         desc: 'Open-source Laravel package powering AI chatbots for recruitment platforms — resume parsing, candidate search, and voice input, distributed via Packagist.',
         feats: ['AI Chatbot', 'Resume Parser', 'Voice Input', 'Custom Intents'],
@@ -183,7 +183,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '02 / Boilerplate',
+        tag: 'Boilerplate',
         name: 'Laravel API Boilerplate',
         desc: 'Production-ready Laravel starter kit with authentication, RBAC, and a standardized REST API response layer — reused as the foundation across client projects.',
         feats: ['Sanctum Auth', 'RBAC', 'API Responses', 'Rate Limiting'],
@@ -210,7 +210,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '03 / AI Integration',
+        tag: 'AI Integration',
         name: 'AI Chatbot Engine',
         desc: 'Reusable AI chatbot engine integrating OpenRouter / OpenAI models into Laravel apps, with intent detection and conversational context handling.',
         feats: ['Intent Detection', 'Context Memory', 'OpenRouter API'],
@@ -236,10 +236,10 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '04 / Multi-Tenant SaaS',
+        tag: 'Multi-Tenant SaaS',
         name: 'Multi-Tenant Hospital Management System',
         desc: 'Super-admin controlled, subdomain-based multi-tenant HMS with isolated tenant data, dynamic theming, and role-based access control.',
-        feats: ['Tenant Isolation', 'Custom Domains', 'Dynamic Theming'],
+        feats: ['Tenant Isolation', 'Subdomain Tenancy', 'Dynamic Theming'],
         tech: 'Laravel · Vue.js · MySQL · Multi-Tenancy',
         links: [{ label: 'View project', href: 'https://hms.startupwebsupport.com/login' }],
         highlight: false,
@@ -267,7 +267,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '05 / Recruitment',
+        tag: 'Recruitment',
         name: 'AI Job Portal',
         desc: 'Full recruitment platform with an AI-powered chatbot for candidate assistance, resume parsing, skill extraction, and job recommendations.',
         feats: ['Job Recommendations', 'Resume Parsing', 'Employer Dashboard'],
@@ -294,7 +294,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '06 / Food-Tech',
+        tag: 'Food-Tech',
         name: 'MealBoy — Restaurant Ordering System',
         desc: 'Complete food ordering platform with cart, checkout, order lifecycle, user roles, and admin order tracking.',
         feats: ['Cart & Checkout', 'Order Tracking', 'Admin Dashboard'],
@@ -322,7 +322,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '07 / Marketplace',
+        tag: 'Marketplace',
         name: 'Vedic Vaani — Multi-Vendor eCommerce Platform',
         desc: 'Backend APIs for a React multi-vendor store: vendor management, product catalogue, order workflows and role-based authentication.',
         feats: ['Vendor Mgmt', 'Product APIs', 'React Integration'],
@@ -349,7 +349,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '08 / Booking System',
+        tag: 'Booking System',
         name: 'AutoInspectPro',
         desc: 'Appointment booking platform with calendar integration, real-time notifications, and role-based access.',
         feats: ['Calendar Booking', 'Notifications', 'RBAC'],
@@ -374,7 +374,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '09 / NDIS Platform',
+        tag: 'NDIS Platform',
         name: 'Support on Wheels — NDIS Workforce Platform',
         desc: 'Multi-tenant NDIS workforce platform — database-per-tenant Laravel backend with 277+ REST endpoints across 8 modules, OTP-verified shifts, real-time WebSockets and three React Native apps.',
         feats: ['DB-per-Tenant', '277+ APIs', 'OTP Check-in/out', 'Reverb WebSockets', '3 React Native Apps'],
@@ -409,7 +409,7 @@ export const defaultContent = {
         screenshots: [],
       },
       {
-        tag: '10 / Enterprise',
+        tag: 'Enterprise',
         name: 'Tenon ClientSphere — Attendance & Compliance Platform',
         desc: 'Enterprise attendance and compliance platform — ECharts dashboard, compliance document tracking, payroll export and scheduled notifications on a 40M-row Microsoft SQL Server database.',
         feats: ['Attendance Dashboard', 'Compliance Tracking', 'Payroll Export', '40M-row MSSQL'],
@@ -465,7 +465,6 @@ export const defaultContent = {
     heading: 'Education',
     items: [
       { title: 'Diploma in Computer Science', school: 'Suresh Gyan Vihar University', meta: '2024 · 7.5 CGPA' },
-      { title: '10th Standard', school: 'Bihar School Examination Board (BSEB)', meta: '2021 · 63.4%' },
     ],
     highlightsHeading: 'Additional Highlights',
     highlights: [
@@ -490,6 +489,6 @@ export const defaultContent = {
       { label: 'LeetCode', href: 'https://leetcode.com/vishwjeet-45' },
       { label: 'Packagist', href: 'https://packagist.org/packages/ddt/jobbot' },
     ],
-    copyright: '© 2026 Vishwjeet Kumar · Aurangabad, Bihar, India · Built with Laravel-grade attention to detail.',
+    copyright: '© 2026 Vishwjeet Kumar · Aurangabad, Bihar, India · Built with React & Firebase.',
   },
 };

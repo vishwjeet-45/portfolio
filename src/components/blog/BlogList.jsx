@@ -57,7 +57,7 @@ function PostCard({ post }) {
         {post.excerpt && <p className="text-text-body text-[14.5px] leading-relaxed line-clamp-3">{post.excerpt}</p>}
         {post.tags?.length > 0 && (
           <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
-            {post.tags.slice(0, 4).map((t) => (
+            {post.tags.map((t) => (
               <li key={t} className="text-[11.5px] text-teal border border-teal/25 bg-teal/5 px-2 py-0.5 rounded-md">{t}</li>
             ))}
           </ul>

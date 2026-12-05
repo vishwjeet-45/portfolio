@@ -123,7 +123,6 @@ export const resumeSeed = {
       title: 'Education',
       items: [
         { title: 'Diploma in Computer Science', subtitle: 'Suresh Gyan Vihar University | CGPA: 7.5', date: '2024', bullets: [] },
-        { title: '10th Standard', subtitle: 'Bihar School Examination Board (BSEB) | 63.4%', date: '2021', bullets: [] },
       ],
     },
   ],

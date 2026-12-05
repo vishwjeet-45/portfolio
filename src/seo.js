@@ -34,6 +34,17 @@ export function slugify(text) {
 
 // Project URLs use a readable slug (/projects/support-on-wheels-...) built
 // from the project name — only the part before " — " to keep URLs short.
+// Project tag shown above a card, e.g. "03 / Recruitment". The number is the
+// project's position among the visible projects, so hiding one never leaves
+// gaps; any number typed into the tag in the admin is ignored.
+export const projectCategory = (tag) => String(tag || '').replace(/^\s*\d+\s*\/\s*/, '').trim();
+export function projectTag(tag, position) {
+  const category = projectCategory(tag);
+  if (!position) return category;
+  const num = String(position).padStart(2, '0');
+  return category ? `${num} / ${category}` : num;
+}
+
 export function projectSlug(project) {
   return slugify((project?.name || '').split(' — ')[0]) || 'project';
 }
