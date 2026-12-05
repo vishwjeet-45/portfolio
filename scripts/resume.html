@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  Source of public/resume.pdf. ATS-friendly on purpose: one column, real text
+  (no images, icons, tables or text boxes), standard section headings, plain
+  bullets and full links. Rebuild the PDF with: npm run resume
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vishwjeet Kumar - Full Stack Developer Resume</title>
+<meta name="author" content="Vishwjeet Kumar">
+<meta name="keywords" content="Full Stack Developer, Laravel, PHP, Vue.js, React, React Native, REST API, PostgreSQL, MySQL, AWS">
+<style>
+  @page { size: A4; margin: 13mm 15mm 13mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.38; color: #111; }
+  a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-size: 21pt; letter-spacing: 0.5px; text-align: center; }
+  .headline { margin: 2px 0 5px; text-align: center; font-size: 11pt; font-weight: bold; color: #1d4ed8; }
+  .contact { margin: 0; text-align: center; font-size: 9.5pt; }
+  h2 { margin: 11px 0 5px; padding-bottom: 2px; font-size: 11pt; letter-spacing: 0.6px; text-transform: uppercase; color: #1d4ed8; border-bottom: 1.2px solid #1d4ed8; }
+  p { margin: 0; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 0 0 2px; }
+  .item { margin-top: 7px; break-inside: avoid; }
+  .role { font-size: 10.5pt; }
+  .nw { white-space: nowrap; }
+  .sub { font-style: italic; }
+  .skills p { margin-bottom: 2px; }
+  .tech { font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<h1>VISHWJEET KUMAR</h1>
+<p class="headline">Full Stack Developer | PHP, Laravel, Vue.js, React, React Native, AWS</p>
+<p class="contact">Aurangabad, Bihar, India (Open to Delhi NCR / Remote) | +91 9546977391 | <a href="mailto:info@vishwjeet.in">info@vishwjeet.in</a></p>
+<p class="contact">Portfolio: <a href="https://vishwjeet.in">vishwjeet.in</a> | LinkedIn: <a href="https://linkedin.com/in/vishwjeet45">linkedin.com/in/vishwjeet45</a> | GitHub: <a href="https://github.com/vishwjeet-45">github.com/vishwjeet-45</a></p>
+
+<h2>Professional Summary</h2>
+<p>Full Stack Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP, Laravel, Vue.js, React.js and React Native. Built the backend of a database-per-tenant NDIS workforce platform with 277+ API endpoints across 8 modules, real-time WebSockets and three React Native apps. Experienced in performance tuning on PostgreSQL, MySQL, Microsoft SQL Server and Redis, including tables with 40M+ rows, and in AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of JobBot, an open-source Laravel AI chatbot package on Packagist.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> PHP 8, JavaScript (ES6+), SQL, HTML5, CSS3</p>
+  <p><b>Backend:</b> Laravel, Laravel Octane (Swoole), CodeIgniter, Livewire, RESTful API Design, Repository Pattern, Modular Architecture, Queues, Jobs, Events, Scheduled Commands, Webhooks</p>
+  <p><b>Frontend and Mobile:</b> Vue.js 3, Inertia.js, Pinia, React.js, React Native, Tailwind CSS, Bootstrap, ECharts</p>
+  <p><b>Databases and Caching:</b> PostgreSQL, MySQL, Microsoft SQL Server (MSSQL), Redis, Eloquent ORM, Indexing, Query Optimization</p>
+  <p><b>Authentication and Security:</b> Laravel Sanctum, JWT, OTP Authentication, Role-Based Access Control (Spatie Permissions)</p>
+  <p><b>Multi-Tenancy and Real-Time:</b> stancl/tenancy (Database-per-Tenant), Subdomain Tenancy, Laravel Reverb, WebSockets, Live Location Tracking</p>
+  <p><b>AI and LLM:</b> OpenAI API, OpenRouter, LLM Integration, Resume Parsing, Skill Extraction, Intent-Based Chatbots</p>
+  <p><b>Cloud and DevOps:</b> AWS (EC2, S3, Lightsail), Ubuntu Linux, Nginx, Apache, PHP-FPM, Supervisor, systemd, SSL/TLS, Docker, Git, GitHub Actions CI/CD, Vercel, Firebase</p>
+  <p><b>Tools:</b> Git, GitHub, Postman, Composer, npm, VS Code</p>
+</div>
+
+<h2>Professional Experience</h2>
+
+<div class="item">
+  <p><b class="role">Full Stack Developer</b></p>
+  <p class="sub">DDT Software &amp; Ecommerce Pvt Ltd, New Delhi | Sep 2025 – Present</p>
+  <ul>
+    <li>Built the backend of Support on Wheels, a multi-tenant NDIS workforce platform, using modular Laravel with database-per-tenant isolation (stancl/tenancy), UUID keys and 277+ REST API endpoints across 8 modules.</li>
+    <li>Implemented the booking and shift lifecycle with OTP-verified check-in and check-out, Laravel Sanctum authentication, Spatie role-based permissions, claims and dispute handling, and NDIS rate-band pricing.</li>
+    <li>Built 3 React Native apps (Worker, Participant, Provider) with live location tracking and real-time updates over Laravel Reverb WebSockets, sharing one API contract with the Vue.js web app.</li>
+    <li>Set up production on AWS Lightsail: Nginx, wildcard SSL via DNS-01 challenge, Supervisor queue workers, Reverb as a systemd service and GitHub Actions CI/CD.</li>
+    <li>Diagnosed sync performance on a 40M-row Microsoft SQL Server attendance table and fixed PHP-FPM pool exhaustion for an enterprise attendance and compliance platform; planned its upgrade from PHP 8.2 to 8.5 and move to Laravel Octane (Swoole).</li>
+    <li>Built and maintain JobBot, an open-source Laravel AI chatbot package on Packagist with resume parsing, candidate and job search, voice input and configurable intents.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <p><b class="role">Laravel / PHP Developer</b></p>
+  <p class="sub">Ipistis Technologies | Aug 2024 – Sep 2025</p>
+  <ul>
+    <li>Developed Laravel applications and REST APIs for eCommerce, service-booking and business workflow platforms.</li>
+    <li>Implemented authentication, roles and permissions using middleware, policies and API security patterns.</li>
+    <li>Built dynamic modules with Laravel Livewire and defined API contracts with frontend developers.</li>
+    <li>Improved database performance with eager loading, pagination, Redis caching and SQL query optimization across MySQL, PostgreSQL and MSSQL.</li>
+    <li>Integrated third-party services and handled deployments, code reviews and production issue resolution.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <p><b class="role">Laravel / PHP Developer</b></p>
+  <p class="sub">Hilt Web Solutions | Mar 2023 – Aug 2024</p>
+  <ul>
+    <li>Built web application features and reusable backend modules using Laravel and CodeIgniter.</li>
+    <li>Implemented authentication, form validation, CRUD workflows and database-backed business logic.</li>
+    <li>Integrated payment gateways and third-party APIs; optimized SQL queries and maintained production applications.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="item">
+  <p><b class="role">JobBot – Open-Source Laravel AI Chatbot Package</b></p>
+  <p class="tech"><b>Tech:</b> PHP, Laravel, OpenRouter, OpenAI API | packagist.org/packages/ddt/jobbot</p>
+  <ul><li>Installable Laravel package (composer require) that adds an AI recruitment assistant to any Laravel app: intent detection, resume parsing, candidate and job search over the host app's own data, and voice input.</li></ul>
+</div>
+
+<div class="item">
+  <p><b class="role">Tenon ClientSphere – Attendance and Compliance Platform</b></p>
+  <p class="tech"><b>Tech:</b> Laravel, Inertia.js, Vue 3, Microsoft SQL Server, ECharts, Laravel Octane</p>
+  <ul><li>Built an attendance dashboard with ECharts, compliance document tracking, payroll and salary export, and a notification system driven by 11 scheduled commands; moved permissions to role-ID based access control and added dark/light theming.</li></ul>
+</div>
+
+<div class="item">
+  <p><b class="role">Multi-Tenant Hospital Management System</b></p>
+  <p class="tech"><b>Tech:</b> Laravel, Vue.js, MySQL, Multi-Tenancy, RBAC | Live: hms.startupwebsupport.com</p>
+  <ul><li>Built subdomain-based tenant management with per-tenant data isolation, dynamic branding, role-based access, tenant-aware asset handling and REST APIs.</li></ul>
+</div>
+
+<div class="item">
+  <p><b class="role">AI Job Portal</b></p>
+  <p class="tech"><b>Tech:</b> Laravel, Livewire, MySQL, LLM Integration</p>
+  <ul><li>Built candidate and employer workflows with job posting, applications, search and dashboards, plus an AI chatbot assistant, LLM resume parsing and skill extraction for job recommendations.</li></ul>
+</div>
+
+<div class="item">
+  <p><b class="role">Vedic Vaani – Multi-Vendor eCommerce Platform</b></p>
+  <p class="tech"><b>Tech:</b> Laravel, PHP, MySQL, REST APIs, React</p>
+  <ul><li>Developed backend APIs for a React multi-vendor store: vendor management, product catalogue, order workflows and role-based authentication.</li></ul>
+</div>
+
+<div class="item">
+  <p><b class="role">Personal Portfolio and CMS – vishwjeet.in</b></p>
+  <p class="tech"><b>Tech:</b> React 19, Vite, Tailwind CSS, Firebase (Firestore, Auth), Vercel Serverless Functions, Cloudinary</p>
+  <ul><li>Built a prerendered, SEO-optimized portfolio with an admin panel to manage content, projects and a blog, and a contact form that emails queries over SMTP and stores them in an admin inbox.</li></ul>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <p><b class="role">Diploma in Computer Science</b></p>
+  <p>Suresh Gyan Vihar University | CGPA: 7.5 | 2024</p>
+</div>
+<div class="item">
+  <p><b class="role">10th Standard</b></p>
+  <p>Bihar School Examination Board (BSEB) | 63.4% | 2021</p>
+</div>
+
+<script>
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) if (/\S-\S/.test(walk.currentNode.nodeValue)) nodes.push(walk.currentNode);
+  for (const n of nodes) {
+    const span = document.createElement('span');
+    span.innerHTML = n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(\S*\w-\w\S*)/g, '<span class="nw">$1</span>');
+    n.replaceWith(...span.childNodes);
+  }
+</script>
+</body>
+</html>

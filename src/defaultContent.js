@@ -485,7 +485,7 @@ export const defaultContent = {
     ctaProjectUrl: 'https://hms.startupwebsupport.com/login',
     socials: [
       { label: 'GitHub', href: 'https://github.com/vishwjeet-45' },
-      { label: 'LinkedIn', href: 'https://linkedin.com/in/vishwjeet-kumar' },
+      { label: 'LinkedIn', href: 'https://linkedin.com/in/vishwjeet45' },
       { label: 'Email', href: 'mailto:info@vishwjeet.in' },
       { label: 'LeetCode', href: 'https://leetcode.com/vishwjeet-45' },
       { label: 'Packagist', href: 'https://packagist.org/packages/ddt/jobbot' },
