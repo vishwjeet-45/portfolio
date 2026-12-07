@@ -6,9 +6,9 @@ import { StarPicker } from '../components/StarRatingWidgets';
 
 /**
  * fields: [{ key, label, type }]
- * type: 'text' | 'textarea' | 'checkbox' | 'toggle' | 'stringlist' | 'image' | 'imagelist' | 'linklist' | 'rating'
+ * type: 'text' | 'textarea' | 'checkbox' | 'toggle' | 'stringlist' | 'image' | 'imagelist' | 'linklist' | 'rating' | 'month'
  * itemTitle: optional (item) => string shown next to "Project #1"
- * itemBadge: optional (item) => { text, tone: 'off' | 'on' } | null
+ * itemBadge: optional (item) => { text, tone: 'off' | 'on' | 'info' } | null
  */
 export default function RepeaterEditor({ items = [], onChange, fields, emptyItem, itemLabel = 'Item', folder, itemTitle, itemBadge }) {
   function update(idx, key, val) {
@@ -39,7 +39,7 @@ export default function RepeaterEditor({ items = [], onChange, fields, emptyItem
               {itemBadge?.(item) && (
                 <span
                   className={`shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                    itemBadge(item).tone === 'off' ? 'bg-red-500/15 text-red-400' : 'bg-teal/15 text-teal'
+                    { off: 'bg-red-500/15 text-red-400', info: 'bg-white/10 text-text-dim' }[itemBadge(item).tone] || 'bg-teal/15 text-teal'
                   }`}
                 >
                   {itemBadge(item).text}
@@ -64,6 +64,49 @@ export default function RepeaterEditor({ items = [], onChange, fields, emptyItem
             if (f.type === 'textarea') {
               return (
                 <TextAreaField key={f.key} label={f.label} value={val} onChange={(v) => update(idx, f.key, v)} helpText={f.helpText} />
+              );
+            }
+            if (f.type === 'select') {
+              // f.options: [{ value, label }]; f.current(item) gives the value
+              // shown when the item has none saved yet.
+              const current = val || f.current?.(item) || f.options[0].value;
+              return (
+                <div key={f.key} className="mb-4">
+                  <label className="block text-xs text-text-dim mb-1 font-mono">{f.label}</label>
+                  <select
+                    value={current}
+                    onChange={(e) => update(idx, f.key, e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg bg-bg border border-line text-text text-sm outline-none focus:border-teal [color-scheme:dark]"
+                  >
+                    {f.options.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                  {f.helpText && <p className="text-[11px] text-text-dim mt-1">{f.helpText}</p>}
+                </div>
+              );
+            }
+            if (f.type === 'month') {
+              return (
+                <div key={f.key} className="mb-4">
+                  <label className="block text-xs text-text-dim mb-1 font-mono">{f.label}</label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="month"
+                      value={val || ''}
+                      onChange={(e) => update(idx, f.key, e.target.value)}
+                      className="px-3 py-2 rounded-lg bg-bg border border-line text-text text-sm outline-none focus:border-teal [color-scheme:dark]"
+                    />
+                    {val && (
+                      <button type="button" onClick={() => update(idx, f.key, '')} className="text-xs text-red-400 font-mono">
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                  {f.helpText && <p className="text-[11px] text-text-dim mt-1">{f.helpText}</p>}
+                </div>
               );
             }
             if (f.type === 'checkbox') {

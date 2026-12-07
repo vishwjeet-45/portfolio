@@ -1,6 +1,7 @@
 import { GraduationCap, Sparkles } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading } from './ui';
+import { CertificationsRow } from './Certifications';
 
 export default function Education() {
   const { content } = useContent();
@@ -25,6 +26,7 @@ export default function Education() {
               </li>
             ))}
           </ul>
+          <CertificationsRow />
         </div>
       </section>
 
