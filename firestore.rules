@@ -14,6 +14,15 @@ service cloud.firestore {
       allow write: if request.auth != null;
     }
 
+    // Testimonials. Visitors submit them on /review through /api/testimonial
+    // (server-side, saved as "pending"), so there is no public create here.
+    // Visitors can read approved ones only; the admin manages all of them.
+    // Submitters' emails are kept in private/tcontact-<id>, not here.
+    match /testimonials/{id} {
+      allow read: if resource.data.status == 'approved' || request.auth != null;
+      allow write: if request.auth != null;
+    }
+
     // Admin-only settings (Vercel deploy hook URL) — never public.
     match /private/{docId} {
       allow read, write: if request.auth != null;

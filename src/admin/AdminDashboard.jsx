@@ -15,7 +15,7 @@ import ServicesEditor from './sections/ServicesEditor';
 import SkillsEditor from './sections/SkillsEditor';
 import ExperienceEditor from './sections/ExperienceEditor';
 import ProjectsEditor from './sections/ProjectsEditor';
-import TestimonialsEditor from './sections/TestimonialsEditor';
+import TestimonialsAdmin from './sections/TestimonialsAdmin';
 import CertificationsEditor from './sections/CertificationsEditor';
 import EducationEditor from './sections/EducationEditor';
 import FooterEditor from './sections/FooterEditor';
@@ -45,7 +45,8 @@ const TABS = [
   // Saves its own documents — the "Save changes" button doesn't apply.
   { key: 'blog', label: 'Blog', Editor: BlogAdmin, standalone: true },
   { key: 'services', label: 'Services', Editor: ServicesEditor },
-  { key: 'testimonials', label: 'Testimonials', Editor: TestimonialsEditor },
+  // Testimonials save themselves; only the section heading uses "Save changes".
+  { key: 'testimonials', label: 'Testimonials', Editor: TestimonialsAdmin },
   { key: 'certifications', label: 'Certifications', Editor: CertificationsEditor },
   { key: 'education', label: 'Education', Editor: EducationEditor },
   { key: 'footer', label: 'Footer', Editor: FooterEditor },

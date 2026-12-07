@@ -30,6 +30,7 @@ const ProtectedRoute = lazy(() => import('./admin/ProtectedRoute'));
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 const BlogList = lazy(() => import('./components/blog/BlogList'));
 const BlogPost = lazy(() => import('./components/blog/BlogPost'));
+const ReviewPage = lazy(() => import('./components/ReviewPage'));
 const pageFallback = <div className="min-h-screen" />;
 const page = (el) => <Suspense fallback={pageFallback}>{el}</Suspense>;
 
@@ -70,6 +71,7 @@ export default function App() {
       <Route path="/projects/:slug" element={page(<ProjectDetail />)} />
       <Route path="/blog" element={page(<BlogList />)} />
       <Route path="/blog/:slug" element={page(<BlogPost />)} />
+      <Route path="/review" element={page(<ReviewPage />)} />
       <Route
         path="/admin/login"
         element={

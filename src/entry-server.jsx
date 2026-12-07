@@ -10,6 +10,7 @@ import { BlogContext } from './context/BlogContext';
 export { resolveContent } from './contentSync';
 export * as seo from './seo';
 export { fetchPostSummaries, fetchPost } from './blog';
+export { fetchApprovedTestimonials, withTestimonials } from './testimonials';
 
 // blog: { posts } for /blog, { post } for /blog/<slug>
 // prerender (unlike renderToString) waits for lazy-loaded pages to resolve.

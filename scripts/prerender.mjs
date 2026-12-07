@@ -15,7 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const env = { ...loadEnv('production', root, ''), ...process.env };
 
-const { render, resolveContent, seo, fetchPostSummaries, fetchPost } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
+const { render, resolveContent, seo, fetchPostSummaries, fetchPost, fetchApprovedTestimonials, withTestimonials } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
 
 // Firestore REST value → plain JS
 function fromFirestore(v) {
@@ -103,7 +103,14 @@ function write(file, html) {
   fs.writeFileSync(out, html);
 }
 
-const content = resolveContent(await loadSavedContent());
+// Approved testimonials (their own collection) replace the old list in site/content.
+let testimonials = [];
+try {
+  testimonials = await fetchApprovedTestimonials(env.VITE_FIREBASE_PROJECT_ID);
+} catch (err) {
+  console.warn(`[prerender] Testimonials unavailable (${err.message}) — section renders without them.`);
+}
+const content = withTestimonials(resolveContent(await loadSavedContent()), testimonials);
 // Projects switched off in the admin get no page and no sitemap entry.
 const items = (content.projects.items || []).filter((p) => !p.hidden);
 
@@ -147,6 +154,10 @@ for (const summary of posts) {
     console.warn(`[prerender] Blog post "${summary.slug}" skipped (${err.message}).`);
   }
 }
+
+// /review — the testimonial form shared with clients. Not linked in the menu,
+// kept out of the sitemap and search results.
+write('review.html', await page('/review', content, headFor({ ...seo.reviewMeta(), noindex: true })));
 
 write(
   '404.html',

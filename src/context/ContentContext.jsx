@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { defaultContent } from '../defaultContent';
 import { resolveContent } from '../contentSync';
 import { getDocument } from '../firestoreRest';
+import { fetchApprovedTestimonials, withTestimonials } from '../testimonials';
 
 export const ContentContext = createContext({ content: defaultContent, loading: true });
 
@@ -20,12 +21,18 @@ export function ContentProvider({ children }) {
   useEffect(() => {
     let cancelled = false;
     // REST read instead of the Firestore SDK — keeps the SDK off the first load.
-    getDocument('site/content')
-      .then((saved) => {
-        if (!cancelled) setContent(resolveContent(saved));
+    // Approved testimonials come from their own collection (see testimonials.js).
+    Promise.allSettled([getDocument('site/content'), fetchApprovedTestimonials()])
+      .then(([saved, testimonials]) => {
+        if (cancelled) return;
+        // If Firestore isn't reachable/configured, keep what we already show.
+        setContent((prev) =>
+          withTestimonials(
+            saved.status === 'fulfilled' ? resolveContent(saved.value) : prev,
+            testimonials.status === 'fulfilled' ? testimonials.value : prev.testimonials?.items || []
+          )
+        );
       })
-      // If Firestore isn't reachable/configured, keep what we already show.
-      .catch(() => {})
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;

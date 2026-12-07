@@ -287,3 +287,10 @@ Admin → **Resume (PDF)**:
 - **Published versions** keeps the last 10; any of them can be opened or made live again.
 
 How it works: content and PDFs are stored in Firestore `private/resume` and `private/resumefile-…` (admin-only, no rule changes needed). `/resume.pdf` is served by `api/resume.js` (needs the same `FIREBASE_SERVICE_ACCOUNT` as the contact form) with a 1-minute cache, so a publish shows up within about a minute. Until something is published — or if Firestore can't be reached — it serves `public/resume-default.pdf`.
+
+## Testimonials (client reviews)
+
+- Share **vishwjeet.in/review** with clients (it's not in the menu, sitemap or search results). Their review is saved as **Pending** and you get an email (if Email / SMTP is set up).
+- Admin → **Testimonials**: Approve (shows on the site), Reject / Hide, Edit, Delete, **Feature** (always first) and move up/down. **+ Add manually** adds a review you received on LinkedIn, email or WhatsApp — only with the person's permission.
+- Data: Firestore `testimonials` (public can read approved ones only); the submitter's email is in `private/tcontact-<id>`, never public. The form posts to `api/testimonial.js` (needs `FIREBASE_SERVICE_ACCOUNT`).
+- **Firestore rules:** the `match /testimonials/{id}` block in `firestore.rules` must be published (Firebase Console → Firestore → Rules → paste the whole file → Publish). Until then the admin tab can't load testimonials and the site shows none.

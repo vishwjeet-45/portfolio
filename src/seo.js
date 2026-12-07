@@ -158,6 +158,15 @@ export const blogPath = (slug) => `/blog/${slug}`;
 
 export const blogListMeta = () => ({ title: BLOG_TITLE, description: BLOG_DESCRIPTION, path: '/blog', image: OG_IMAGE });
 
+// /review — testimonial form for clients (noindex, not in the menu or sitemap).
+export const reviewMeta = () => ({
+  title: 'Share your experience | Vishwjeet Kumar',
+  description: 'Worked with me? Leave a short review of the project — it appears on my portfolio after approval.',
+  path: '/review',
+  image: OG_IMAGE,
+  noindex: true,
+});
+
 export function blogPostMeta(post) {
   return {
     title: `${post.title} | Vishwjeet Kumar`,
