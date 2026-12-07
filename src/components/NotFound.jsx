@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import useSeo from '../hooks/useSeo';
+import { ROLE } from '../seo';
 
 export default function NotFound() {
   useSeo({
     title: 'Page not found | Vishwjeet Kumar',
-    description: 'This page does not exist. Visit the portfolio of Vishwjeet Kumar, Full Stack Laravel & Vue.js Developer.',
+    description: `This page does not exist. Visit the portfolio of Vishwjeet Kumar, ${ROLE}.`,
     path: '/404',
     noindex: true,
   });

@@ -8,7 +8,7 @@ export const defaultContent = {
 
   header: {
     brand: 'Vishwjeet',
-    brandSuffix: 'Full Stack Developer',
+    brandSuffix: 'Full Stack Laravel & Vue.js Developer',
     links: [
       { href: '#home', label: 'Home' },
       { href: '#about', label: 'About' },
@@ -23,7 +23,7 @@ export const defaultContent = {
   hero: {
     greeting: "Hello, I'm",
     name: 'Vishwjeet Kumar',
-    titleBefore: 'Full Stack',
+    titleBefore: 'Full Stack Laravel & Vue.js',
     titleHighlight: 'Developer',
     techLine: 'Laravel | Vue.js | PHP | MySQL | React Native | And More...',
     intro:
@@ -44,7 +44,7 @@ export const defaultContent = {
 
   summary: {
     heading: 'Summary',
-    text: 'Full Stack Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP/Laravel, Vue.js, React.js and React Native. Designed and shipped a database-per-tenant NDIS workforce platform with 277+ API endpoints across 8 modules, real-time WebSockets and three React Native apps. Experienced in PostgreSQL, MySQL, Microsoft SQL Server and Redis performance tuning, including large tables of 40M+ rows, plus AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of JobBot, an open-source Laravel AI chatbot package on Packagist.',
+    text: 'Full Stack Laravel & Vue.js Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP/Laravel, Vue.js, React.js and React Native. Designed and shipped a database-per-tenant NDIS workforce platform with 277+ API endpoints across 8 modules, real-time WebSockets and three React Native apps. Experienced in PostgreSQL, MySQL, Microsoft SQL Server and Redis performance tuning, including large tables of 40M+ rows, plus AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of JobBot, an open-source Laravel AI chatbot package on Packagist.',
   },
 
   skills: {
@@ -451,7 +451,7 @@ export const defaultContent = {
   // Note: each testimonial item shape: { name, role, quote, imageUrl, rating (1-5) }
 
   certifications: {
-    heading: 'Certifications & Learning',
+    heading: 'Learning & Courses', // not shown — headings are automatic (src/certifications.js)
     items: [
       { label: 'AWS', sub: 'Cloud fundamentals' },
       { label: 'Docker', sub: 'Containerization' },
@@ -489,6 +489,6 @@ export const defaultContent = {
       { label: 'LeetCode', href: 'https://leetcode.com/vishwjeet-45' },
       { label: 'Packagist', href: 'https://packagist.org/packages/ddt/jobbot' },
     ],
-    copyright: '© 2026 Vishwjeet Kumar · Aurangabad, Bihar, India · Built with React & Firebase.',
+    copyright: '© 2026 Vishwjeet Kumar · Aurangabad, Bihar, India',
   },
 };

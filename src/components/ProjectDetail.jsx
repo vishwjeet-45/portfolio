@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, ImageOff, Check, ChevronRight } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
-import CommentSection from './CommentSection';
 import NotFound from './NotFound';
 import ShareButton from './ShareButton';
 import useSeo from '../hooks/useSeo';
 import usePageView from '../hooks/usePageView';
-import { optimizedImage, projectMeta, projectPath, projectSlug, projectTag } from '../seo';
+import { optimizedImage, projectMeta, projectPath, projectSlug, projectTag, ROLE } from '../seo';
 
 // Comments are stored against the project's position (projectIndex), so the
 // slug is resolved back to that index.
@@ -28,13 +27,13 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const { content, loading } = useContent();
   const items = content.projects.items || [];
-  const { project, index, legacy } = findProject(items, slug);
+  const { project, legacy } = findProject(items, slug);
   const [activeImg, setActiveImg] = useState(0);
   // Counted only once the project is known to exist and is visible.
   usePageView('project', project && !project.hidden && !legacy ? projectSlug(project) : null);
 
   // The router keeps the previous scroll position, so without this the page
-  // opens scrolled down at the comments section. Always start at the top.
+  // could open scrolled down. Always start at the top.
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setActiveImg(0);
@@ -88,7 +87,7 @@ export default function ProjectDetail() {
           <ShareButton
             path={projectPath(project)}
             title={`${shortName} — Vishwjeet Kumar`}
-            text={`${shortName} — a project by Vishwjeet Kumar, Full Stack Developer`}
+            text={`${shortName} — a project by Vishwjeet Kumar, ${ROLE}`}
             label="Share this project"
             className="shrink-0 mt-1"
           />
@@ -128,7 +127,7 @@ export default function ProjectDetail() {
                       activeImg === i ? 'border-amber' : 'border-line hover:border-teal'
                     }`}
                   >
-                    <img src={optimizedImage(url, 160)} alt="" loading="lazy" className="w-full h-full object-cover" />
+                    <img src={optimizedImage(url, 160)} alt={`${shortName} — screenshot ${i + 1}`} loading="lazy" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -210,7 +209,6 @@ export default function ProjectDetail() {
           <ArrowLeft size={16} aria-hidden="true" /> Back to all projects
         </a>
 
-        <CommentSection projectIndex={index} />
       </main>
     </div>
   );

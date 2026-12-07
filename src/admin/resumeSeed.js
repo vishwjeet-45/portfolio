@@ -8,7 +8,7 @@
 //   list    — plain bullet list                 { items: [string] }
 export const resumeSeed = {
   name: 'VISHWJEET KUMAR',
-  headline: 'Full Stack Developer | PHP, Laravel, Vue.js, React, React Native, AWS',
+  headline: 'Full Stack Laravel & Vue.js Developer | PHP, React, React Native, AWS',
   contact: [
     'Aurangabad, Bihar, India (Open to Delhi NCR / Remote) | +91 9546977391 | info@vishwjeet.in',
     'Portfolio: vishwjeet.in | LinkedIn: linkedin.com/in/vishwjeet45 | GitHub: github.com/vishwjeet-45',
@@ -18,7 +18,7 @@ export const resumeSeed = {
     {
       type: 'text',
       title: 'Professional Summary',
-      text: 'Full Stack Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP, Laravel, Vue.js, React.js and React Native. Built the backend of a database-per-tenant NDIS workforce platform with 277+ API endpoints across 8 modules, real-time WebSockets and three React Native apps. Experienced in performance tuning on PostgreSQL, MySQL, Microsoft SQL Server and Redis, including tables with 40M+ rows, and in AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of JobBot, an open-source Laravel AI chatbot package on Packagist.',
+      text: 'Full Stack Laravel & Vue.js Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP, Laravel, Vue.js, React.js and React Native. Built the backend of a database-per-tenant NDIS workforce platform with 277+ API endpoints across 8 modules, real-time WebSockets and three React Native apps. Experienced in performance tuning on PostgreSQL, MySQL, Microsoft SQL Server and Redis, including tables with 40M+ rows, and in AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of JobBot, an open-source Laravel AI chatbot package on Packagist.',
     },
     {
       type: 'skills',

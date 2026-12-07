@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { getDoc, setDoc } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
-import { LayoutGrid, LogOut, Save, ExternalLink, Check, AlertTriangle, FileText } from 'lucide-react';
+import { LayoutGrid, LogOut, Save, ExternalLink, Check, AlertTriangle, FileText, Menu, X } from 'lucide-react';
 import { auth } from '../firebaseAuth';
 import { contentDocRef } from './adminDb';
 import { applyResumeContent, resolveContent } from '../contentSync';
@@ -19,11 +19,11 @@ import TestimonialsAdmin from './sections/TestimonialsAdmin';
 import CertificationsEditor from './sections/CertificationsEditor';
 import EducationEditor from './sections/EducationEditor';
 import FooterEditor from './sections/FooterEditor';
-import CommentsAdmin from './sections/CommentsAdmin';
 import BlogAdmin from './sections/BlogAdmin';
 import AnalyticsAdmin from './sections/AnalyticsAdmin';
 import QueriesAdmin from './sections/QueriesAdmin';
 import SmtpAdmin from './sections/SmtpAdmin';
+import ComposeAdmin from './sections/ComposeAdmin';
 import ResumeAdmin from './sections/ResumeAdmin';
 import { IGNORE_KEY } from '../hooks/usePageView';
 
@@ -33,6 +33,7 @@ const TABS = [
   // Contact form inbox and its SMTP settings — save their own documents.
   { key: 'queries', label: 'Queries', Editor: QueriesAdmin, standalone: true },
   { key: 'smtp', label: 'Email / SMTP', Editor: SmtpAdmin, standalone: true },
+  { key: 'compose', label: 'Compose email', Editor: ComposeAdmin, standalone: true },
   // Resume editor + PDF versions — saves its own documents.
   { key: 'resume', label: 'Resume (PDF)', Editor: ResumeAdmin, standalone: true },
   { key: 'header', label: 'Header', Editor: HeaderEditor },
@@ -50,12 +51,12 @@ const TABS = [
   { key: 'certifications', label: 'Certifications', Editor: CertificationsEditor },
   { key: 'education', label: 'Education', Editor: EducationEditor },
   { key: 'footer', label: 'Footer', Editor: FooterEditor },
-  { key: 'comments', label: 'Comments', Editor: CommentsAdmin },
 ];
 
 export default function AdminDashboard() {
   const [draft, setDraft] = useState(null);
   const [activeTab, setActiveTab] = useState('hero');
+  const [menuOpen, setMenuOpen] = useState(false); // sidebar drawer on phones
   const [status, setStatus] = useState({ state: 'idle', message: '' }); // idle | saving | saved | error
   const navigate = useNavigate();
 
@@ -107,18 +108,30 @@ export default function AdminDashboard() {
   const ActiveEditor = activeDef?.Editor;
 
   return (
-    <div className="min-h-screen bg-bg text-text flex">
-      {/* Sidebar */}
-      <aside className="w-60 shrink-0 border-r border-line bg-bg-raised flex flex-col">
+    <div className="min-h-screen bg-bg text-text md:flex">
+      {/* Sidebar — fixed column on desktop, slide-in drawer on phones */}
+      {menuOpen && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-64 max-w-[80vw] border-r border-line bg-bg-raised flex flex-col transition-transform md:sticky md:top-0 md:h-screen md:w-60 md:translate-x-0 ${
+          menuOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
         <div className="px-5 py-5 border-b border-line flex items-center gap-2">
           <LayoutGrid size={17} className="text-amber" />
           <span className="font-mono font-bold text-sm">Admin Panel</span>
+          <button type="button" onClick={() => setMenuOpen(false)} className="ml-auto md:hidden text-text-dim hover:text-text" aria-label="Close menu">
+            <X size={18} />
+          </button>
         </div>
         <nav className="flex-1 overflow-y-auto py-3">
           {TABS.map((t) => (
             <button
               key={t.key}
-              onClick={() => setActiveTab(t.key)}
+              onClick={() => {
+                setActiveTab(t.key);
+                setMenuOpen(false);
+                window.scrollTo({ top: 0 });
+              }}
               className={`w-full text-left px-5 py-2.5 text-sm font-mono transition-colors ${
                 activeTab === t.key ? 'bg-bg text-amber border-r-2 border-amber' : 'text-text-dim hover:text-text'
               }`}
@@ -143,10 +156,18 @@ export default function AdminDashboard() {
       </aside>
 
       {/* Main panel */}
-      <main className="flex-1 overflow-y-auto">
-        <div className="sticky top-0 z-10 bg-bg/90 backdrop-blur-md border-b border-line px-8 py-4 flex items-center justify-between">
-          <span className="font-mono text-xs text-text-dim">Editing: {TABS.find((t) => t.key === activeTab)?.label}</span>
-          <div className={`flex items-center gap-3 ${activeDef?.standalone ? 'hidden' : ''}`}>
+      <main className="flex-1 min-w-0">
+        <div className="sticky top-0 z-20 bg-bg/90 backdrop-blur-md border-b border-line px-4 md:px-8 py-3 md:py-4 flex flex-wrap items-center justify-between gap-2">
+          <span className="flex items-center gap-3 min-w-0">
+            <button type="button" onClick={() => setMenuOpen(true)} className="md:hidden p-1.5 -ml-1.5 rounded-lg border border-line text-text" aria-label="Open menu">
+              <Menu size={18} />
+            </button>
+            <span className="font-mono text-xs text-text-dim truncate">
+              <span className="hidden sm:inline">Editing: </span>
+              {TABS.find((t) => t.key === activeTab)?.label}
+            </span>
+          </span>
+          <div className={`flex flex-wrap items-center gap-2 md:gap-3 ${activeDef?.standalone ? 'hidden' : ''}`}>
             {status.state === 'saved' && (
               <span className="inline-flex items-center gap-1.5 text-xs text-teal font-mono">
                 <Check size={14} /> {status.message}
@@ -161,7 +182,7 @@ export default function AdminDashboard() {
               onClick={handleApplyResume}
               className="inline-flex items-center gap-1.5 border border-line hover:border-teal text-text font-mono text-xs px-4 py-2 rounded-lg transition-colors"
             >
-              <FileText size={14} /> Apply latest resume content
+              <FileText size={14} /> <span className="hidden sm:inline">Apply latest resume content</span><span className="sm:hidden">Resume content</span>
             </button>
             <button
               onClick={handleSave}
@@ -173,7 +194,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className={`${activeDef?.standalone ? 'max-w-[900px]' : 'max-w-[720px]'} px-8 py-8`}>
+        <div className={`${activeDef?.standalone ? 'max-w-[900px]' : 'max-w-[720px]'} px-4 md:px-8 py-6 md:py-8`}>
           {ActiveEditor && (
             <ActiveEditor value={draft[activeTab]} onChange={(v) => setDraft((d) => ({ ...d, [activeTab]: v }))} />
           )}

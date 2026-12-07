@@ -85,7 +85,7 @@ export default function BlogPost() {
               {post.excerpt && <p className="mt-4 text-[18px] text-text-body leading-relaxed">{post.excerpt}</p>}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
                 <div className="flex items-center gap-3">
-                  <img src="/images/vishwjeet-kumar-about.webp" alt="" width={44} height={44} className="w-11 h-11 rounded-full object-cover object-top border border-white/15" />
+                  <img src="/images/vishwjeet-kumar-about.webp" alt="Vishwjeet Kumar" width={44} height={44} className="w-11 h-11 rounded-full object-cover object-top border border-white/15" />
                   <div>
                     <p className="text-[14.5px] font-semibold text-text">Vishwjeet Kumar</p>
                     <PostMeta post={post} />

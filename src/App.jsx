@@ -25,7 +25,7 @@ const AdminDashboard = lazy(() => import('./admin/AdminDashboard'));
 const ProtectedRoute = lazy(() => import('./admin/ProtectedRoute'));
 
 // Project and blog pages are separate chunks too, so the home page doesn't
-// download them (or the comments' Firestore SDK). The build waits for them
+// download them. The build waits for them
 // when prerendering, and the browser keeps that HTML until the chunk loads.
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 const BlogList = lazy(() => import('./components/blog/BlogList'));

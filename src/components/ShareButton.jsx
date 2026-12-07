@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Share2, X, Link as LinkIcon, Check, Download, Smartphone, ImageIcon } from 'lucide-react';
 import { FaWhatsapp, FaFacebook, FaLinkedin, FaXTwitter, FaInstagram } from 'react-icons/fa6';
-import { SITE_URL } from '../seo';
+import { ROLE, SITE_URL } from '../seo';
 
 // Vertical 9:16 banner for Instagram Story — Instagram can't build a link
 // preview, so it gets a picture (add the link with Instagram's link sticker).
@@ -12,8 +12,8 @@ const STATUS_IMAGE = '/share-status.jpg';
 // and tapping that card opens the portfolio.
 export default function ShareButton({
   path = '/',
-  title = 'Vishwjeet Kumar — Full Stack Developer',
-  text = 'Check out the portfolio of Vishwjeet Kumar — Full Stack Laravel & Vue.js Developer',
+  title = `Vishwjeet Kumar — ${ROLE}`,
+  text = `Check out the portfolio of Vishwjeet Kumar — ${ROLE}`,
   variant = 'icon',
   label = 'Share',
   heading = 'Share portfolio',

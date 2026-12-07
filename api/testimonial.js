@@ -5,8 +5,11 @@
 //    site only after the admin approves it in Admin → Testimonials. The
 //    submitter's email goes to private/tcontact-<id> (admin-only), because
 //    approved testimonial documents are publicly readable.
-// 3. Emails the admin about it through the SMTP settings (Admin → Email /
-//    SMTP), if they are set. A failed email never fails the submission.
+// 3. Emails the admin about it and sends the reviewer a thank-you note, through
+//    the SMTP settings (Admin → Email / SMTP), if they are set. A failed email
+//    never fails the submission.
+import { createTransport, esc, fromAddress, smtpSettings } from './_lib/mail.js';
+
 const LIMIT = { max: 3, windowMs: 60 * 60 * 1000 };
 const hits = new Map(); // ip → timestamps (per warm instance; a light spam brake)
 
@@ -23,14 +26,13 @@ const oneLine = (v, max) => clean(v, max).replace(/\s+/g, ' ');
 const isEmail = (v) => /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/.test(v);
 const isLinkedIn = (v) => /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/[^\s<>"]+$/i.test(v);
 const isCloudinaryImage = (v) => /^https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/[^\s<>"]+$/.test(v);
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-async function notifyAdmin(db, t, email) {
-  const snap = await db.doc('private/smtp').get();
-  const s = snap.exists ? snap.data() : {};
-  if (!s.host || !s.user || !s.pass || !s.fromEmail || !s.toEmail) return;
-  const { default: nodemailer } = await import('nodemailer');
-  const port = Number(s.port) || 587;
+// Emails the admin about the new review and thanks the reviewer — both from
+// the site's address (Admin → Email / SMTP). Skipped if SMTP isn't set up.
+async function sendEmails(db, t, email) {
+  const s = await smtpSettings(db);
+  if (!s) return;
+  const transport = await createTransport(s);
   const rows = [
     ['Name', t.name],
     ['Email', email],
@@ -39,10 +41,9 @@ async function notifyAdmin(db, t, email) {
     ['Rating', `${t.rating} / 5`],
     ['LinkedIn', t.linkedinUrl || '—'],
   ];
-  await nodemailer
-    .createTransport({ host: s.host, port, secure: port === 465, auth: { user: s.user, pass: s.pass }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000 })
-    .sendMail({
-      from: { name: s.fromName || 'Portfolio', address: s.fromEmail },
+  const results = await Promise.allSettled([
+    transport.sendMail({
+      from: fromAddress(s),
       to: s.toEmail,
       replyTo: { name: t.name, address: email },
       subject: `New testimonial pending approval — ${t.name}`,
@@ -54,8 +55,46 @@ async function notifyAdmin(db, t, email) {
         .join('')}</table>
 <div style="white-space:pre-wrap;background:#f3f4f6;border-radius:8px;padding:14px">${esc(t.message)}</div>
 <p><a href="https://www.vishwjeet.in/admin" style="color:#2563eb">Approve or reject it in Admin → Testimonials</a></p></div>`,
-    });
+    }),
+    // Thank-you note to the reviewer. Fixed text — only their first name is
+    // used, and not even that if it looks like a link (spam).
+    transport.sendMail({
+      from: fromAddress(s),
+      to: { name: t.name, address: email },
+      replyTo: s.toEmail,
+      subject: 'Thank you for your review!',
+      text: thankYouText(t.name),
+      html: thankYouHtml(t.name),
+    }),
+  ]);
+  results.forEach((r, i) => r.status === 'rejected' && console.error(`testimonial: ${i ? 'thank-you' : 'admin'} email failed`, r.reason?.message));
 }
+
+function firstName(name) {
+  if (/https?:|www\.|\.[a-z]{2,}\b|@/i.test(name)) return 'there';
+  return name.split(' ')[0].slice(0, 40) || 'there';
+}
+
+const thankYouText = (name) => `Hi ${firstName(name)},
+
+Thank you so much for taking the time to review our work together — I really appreciate it.
+
+I've received your review. It will appear on my portfolio (https://www.vishwjeet.in) once I've checked it.
+
+If there's anything else I can help you with, just reply to this email.
+
+Best regards,
+Vishwjeet Kumar
+Full Stack Laravel & Vue.js Developer
+https://www.vishwjeet.in`;
+
+const thankYouHtml = (name) => `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1f2937;max-width:600px">
+<p>Hi ${esc(firstName(name))},</p>
+<p>Thank you so much for taking the time to review our work together — I really appreciate it.</p>
+<p>I've received your review. It will appear on <a href="https://www.vishwjeet.in" style="color:#2563eb">my portfolio</a> once I've checked it.</p>
+<p>If there's anything else I can help you with, just reply to this email.</p>
+<p>Best regards,<br><b>Vishwjeet Kumar</b><br>Full Stack Laravel &amp; Vue.js Developer<br><a href="https://www.vishwjeet.in" style="color:#2563eb">www.vishwjeet.in</a></p>
+</div>`;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -127,9 +166,9 @@ export default async function handler(req, res) {
     await batch.commit();
 
     try {
-      await notifyAdmin(db, t, email);
+      await sendEmails(db, t, email);
     } catch (err) {
-      console.error('testimonial: admin email failed', err.message);
+      console.error('testimonial: emails failed', err.message);
     }
     return res.status(200).json({ ok: true });
   } catch (err) {

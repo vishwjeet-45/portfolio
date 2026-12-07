@@ -188,7 +188,7 @@ const llms = [
   '',
   `> ${line(content.summary?.text || seo.HOME_DESCRIPTION)}`,
   '',
-  `${seo.SITE_NAME} is a Full Stack Developer (Laravel, PHP, Vue.js, React Native) based in India and available for Laravel and full stack development work.`,
+  `${seo.SITE_NAME} is a ${seo.ROLE} (PHP, React, React Native) based in India and available for Laravel and full stack development work.`,
   content.hero?.email ? `Contact: ${content.hero.email} · ${seo.SITE_URL}/#contact` : `Contact: ${seo.SITE_URL}/#contact`,
   '',
   '## Skills',

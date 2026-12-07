@@ -58,25 +58,10 @@ service cloud.firestore {
                         && request.resource.data.visitors in [resource.data.visitors, resource.data.visitors + 1]);
     }
 
-    // Project comments: anyone can submit a comment — it's visible
-    // immediately (approved: true by default). Only the signed-in admin
-    // can hide (set approved: false) or delete a comment later.
+    // Project comments — the comment form was removed from the site, so
+    // only the signed-in admin can still read or delete old comments.
     match /comments/{commentId} {
-      allow read: if resource.data.approved == true || request.auth != null;
-
-      allow create: if request.resource.data.name is string
-                    && request.resource.data.name.size() > 0
-                    && request.resource.data.name.size() < 100
-                    && request.resource.data.comment is string
-                    && request.resource.data.comment.size() > 0
-                    && request.resource.data.comment.size() < 1000
-                    && request.resource.data.rating is int
-                    && request.resource.data.rating >= 1
-                    && request.resource.data.rating <= 5
-                    && request.resource.data.projectIndex is int
-                    && request.resource.data.approved == true;
-
-      allow update, delete: if request.auth != null;
+      allow read, write: if request.auth != null;
     }
   }
 }

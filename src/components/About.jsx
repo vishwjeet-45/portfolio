@@ -22,7 +22,7 @@ export default function About() {
                 src={photo}
                 srcSet={about.photoUrl ? undefined : '/images/vishwjeet-kumar-about-400.webp 400w, /images/vishwjeet-kumar-about.webp 600w'}
                 sizes="(min-width: 768px) 340px, min(340px, 90vw)"
-                alt="Vishwjeet Kumar, Full Stack Laravel and Vue.js developer"
+                alt="Vishwjeet Kumar, Full Stack Laravel & Vue.js Developer"
                 width={600}
                 height={750}
                 loading="lazy"

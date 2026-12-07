@@ -7,6 +7,8 @@
 //
 // POST /api/contact { test: true } with the admin's Firebase ID token
 // (Authorization: Bearer …) sends a test email to check the SMTP settings.
+import { verifyAdmin } from './_lib/adminAuth.js';
+
 // Heavy server libraries are loaded on first use, so a load failure returns
 // a readable error instead of crashing the function.
 let nodemailer, FieldValue, auth, db, isConfigured;
@@ -80,12 +82,7 @@ function queryEmail(q, s) {
 }
 
 async function sendTest(req, res) {
-  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  try {
-    await auth().verifyIdToken(token);
-  } catch {
-    return res.status(401).json({ ok: false, error: 'unauthorized' });
-  }
+  if (!(await verifyAdmin(req, auth))) return res.status(401).json({ ok: false, error: 'unauthorized' });
   const s = await smtpSettings();
   if (!s) return res.status(400).json({ ok: false, error: 'smtp-missing' });
   try {

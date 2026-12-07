@@ -20,9 +20,12 @@ export const HERO_PHOTO = {
 // Matches the photo box in Hero.jsx: w-[280px] sm:w-[360px] lg:w-[440px]
 export const HERO_SIZES = '(min-width: 1024px) 440px, (min-width: 640px) 360px, 280px';
 
-export const HOME_TITLE = 'Vishwjeet Kumar | Full Stack Laravel & Vue.js Developer';
+// The one job title used across the site, SEO and share texts.
+export const ROLE = 'Full Stack Laravel & Vue.js Developer';
+
+export const HOME_TITLE = `Vishwjeet Kumar | ${ROLE}`;
 export const HOME_DESCRIPTION =
-  'Vishwjeet Kumar – Full Stack Developer (Laravel, PHP, Vue.js) with 3.5+ years building SaaS platforms, REST APIs and React Native apps. Projects & contact.';
+  'Vishwjeet Kumar – Full Stack Laravel & Vue.js Developer with 3.5+ years building SaaS platforms, REST APIs and React Native apps. Projects & contact.';
 
 export function slugify(text) {
   return (text || '')
@@ -62,7 +65,7 @@ function truncate(text, max) {
 export function projectMeta(project) {
   const shortName = (project.name || '').split(' — ')[0];
   return {
-    title: `${shortName} — Project by Vishwjeet Kumar, Full Stack Developer`,
+    title: `${shortName} — Project by Vishwjeet Kumar, ${ROLE}`,
     description: truncate(`${project.desc || ''} Built with ${project.tech || 'Laravel'}.`, 158),
     path: projectPath(project),
     image: ogImage(project.screenshots?.[0]),
@@ -109,7 +112,7 @@ export function homeJsonLd(content) {
     name: 'Vishwjeet Kumar',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/vishwjeet-kumar-about.webp`,
-    jobTitle: 'Full Stack Developer',
+    jobTitle: ROLE,
     description: content.summary?.text,
     email: hero.email ? `mailto:${hero.email}` : undefined,
     address: { '@type': 'PostalAddress', addressLocality: 'Aurangabad', addressRegion: 'Bihar', addressCountry: 'IN' },

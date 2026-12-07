@@ -31,7 +31,7 @@ function Card({ t }) {
         {t.photoUrl ? (
           <img
             src={optimizedImage(t.photoUrl, 96)}
-            alt=""
+            alt={t.name}
             width={44}
             height={44}
             loading="lazy"

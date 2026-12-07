@@ -34,7 +34,7 @@ function PostCard({ post }) {
         {post.coverImage ? (
           <img
             src={optimizedImage(post.coverImage, 640)}
-            alt=""
+            alt={post.coverAlt || post.title}
             width={640}
             height={360}
             loading="lazy"
