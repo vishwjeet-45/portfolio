@@ -55,16 +55,16 @@ export default function About() {
         </div>
 
         {about.stats?.length > 0 && (
-          <dl className="glass rounded-3xl p-6 grid grid-cols-2 lg:grid-cols-1 gap-5 md:col-span-2 lg:col-span-1">
+          <dl className="glass rounded-3xl p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-6 sm:gap-5 md:col-span-2 lg:col-span-1">
             {about.stats.map((s, i) => {
               const Icon = STAT_ICONS[i % STAT_ICONS.length];
               return (
                 // <dl> groups may hold only <dt>/<dd>: label (dt) comes first in
                 // the markup and is shown under the number with flex-col-reverse.
-                <div key={s.label} className="relative pl-16 min-h-12 flex flex-col-reverse justify-center">
+                <div key={s.label} className="relative pt-[52px] sm:pt-0 sm:pl-16 min-h-12 flex flex-col-reverse justify-end sm:justify-center">
                   <dt className="text-[13px] text-text-dim mt-1">{s.label}</dt>
-                  <dd className="text-[28px] font-extrabold leading-none text-text">
-                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-xl bg-gradient-to-br from-blue/30 to-violet/30 border border-white/10 flex items-center justify-center text-teal" aria-hidden="true">
+                  <dd className="text-[26px] sm:text-[28px] font-extrabold leading-none text-text">
+                    <span className="absolute left-0 top-0 sm:top-1/2 sm:-translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue/30 to-violet/30 border border-white/10 flex items-center justify-center text-teal" aria-hidden="true">
                       <Icon size={22} />
                     </span>
                     {s.value}

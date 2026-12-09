@@ -93,7 +93,7 @@ function Points({ points }) {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls={id}
-          className="md:hidden mt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold text-teal hover:underline"
+          className="md:hidden mt-auto pt-3 self-start inline-flex items-center gap-1 text-[13.5px] font-semibold text-teal hover:underline"
         >
           {open ? 'Show less' : 'Read more'}
           <ChevronDown size={15} aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -127,7 +127,7 @@ export default function Experience() {
               >
                 <Briefcase size={12} className="text-white" />
               </span>
-              <article className="h-full glass glass-hover rounded-2xl p-5 md:p-7">
+              <article className="h-full flex flex-col glass glass-hover rounded-2xl p-5 md:p-7">
                 <div className="flex items-start gap-4">
                   <CompanyLogo job={job} />
                   <div className="min-w-0">
