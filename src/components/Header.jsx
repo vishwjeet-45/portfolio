@@ -7,7 +7,7 @@ import { navLinks } from './ui';
 
 function Logo() {
   return (
-    <svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true">
+    <svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true" className="shrink-0">
       <defs>
         <linearGradient id="vk-logo" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#3B82F6" />
@@ -64,10 +64,10 @@ export default function Header() {
         scrolled || open ? 'bg-bg/85 backdrop-blur-md border-b border-line' : 'bg-transparent'
       }`}
     >
-      <nav aria-label="Main" className="max-w-[1200px] mx-auto px-5 sm:px-7 h-[72px] flex items-center justify-between gap-4">
-        <a href={isHome ? '#home' : '/'} className="flex items-center gap-2.5 shrink-0" aria-label={`${brand} — home`}>
+      <nav aria-label="Main" className="max-w-[1200px] mx-auto px-5 sm:px-7 h-[72px] flex items-center justify-between gap-3">
+        <a href={isHome ? '#home' : '/'} className="flex items-center gap-2.5 min-w-0" aria-label={`${brand} — home`}>
           <Logo />
-          <span className="leading-tight">
+          <span className="leading-tight min-w-0">
             <span className="block font-extrabold text-[17px] text-text">{brand}</span>
             <span className="block text-[11px] text-text-dim">{brandSuffix}</span>
           </span>
@@ -89,7 +89,7 @@ export default function Header() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <ShareButton label="Share portfolio" />
           <a
             href={resumeUrl}

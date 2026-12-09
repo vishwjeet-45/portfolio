@@ -1,4 +1,5 @@
-import { Briefcase } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Briefcase, ChevronDown } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading } from './ui';
 import { optimizedImage } from '../seo';
@@ -50,6 +51,58 @@ function CompanyLogo({ job }) {
   );
 }
 
+// Job bullets. On phones (the slider) the list is cut to one height with a
+// "Read more" button, so every card is the same size; md and up show it all.
+function Points({ points }) {
+  const ref = useRef(null);
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const [cut, setCut] = useState(false); // is the list taller than the clamp?
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setCut(el.scrollHeight > el.clientHeight + 2);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  const clamped = !open;
+  return (
+    <>
+      <div className="mt-4">
+        <ul
+          ref={ref}
+          id={id}
+          className={`flex flex-col gap-2.5 ${clamped ? 'max-md:max-h-[240px] max-md:overflow-hidden' : ''} ${
+            clamped && cut ? 'max-md:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]' : ''
+          }`}
+        >
+          {points.map((p) => (
+            <li key={p} className="relative pl-5 text-text-body text-[14.5px] leading-relaxed">
+              <span className="absolute left-0 top-[9px] w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true" />
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {(cut || open) && (
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls={id}
+          className="md:hidden mt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold text-teal hover:underline"
+        >
+          {open ? 'Show less' : 'Read more'}
+          <ChevronDown size={15} aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+      )}
+    </>
+  );
+}
+
 export default function Experience() {
   const { content } = useContent();
   const { heading, jobs } = content.experience;
@@ -63,7 +116,7 @@ export default function Experience() {
             sits outside the list — lists may only contain <li>). */}
         <div className="relative">
         <span className="hidden md:block absolute left-[13px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue via-violet to-transparent" aria-hidden="true" />
-        <Carousel label="Work experience" itemLabel="Job" autoPlay={false} mobileOnly desktopClass="md:block md:pl-12" slideClass="w-[88%] md:w-auto md:mb-6 md:last:mb-0">
+        <Carousel label="Work experience" itemLabel="Job" autoPlay={false} mobileOnly desktopClass="md:block md:pl-12 [&:has([aria-expanded=true])>li]:self-start" slideClass="w-[88%] md:w-auto md:mb-6 md:last:mb-0">
           {jobs.map((job) => (
             <div key={`${job.company}-${job.date}`} className="w-full">
               <span
@@ -99,14 +152,7 @@ export default function Experience() {
                     )}
                   </div>
                 </div>
-                <ul className="mt-4 flex flex-col gap-2.5">
-                  {(job.points || []).map((p) => (
-                    <li key={p} className="relative pl-5 text-text-body text-[14.5px] leading-relaxed">
-                      <span className="absolute left-0 top-[9px] w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+                <Points points={job.points || []} />
               </article>
             </div>
           ))}

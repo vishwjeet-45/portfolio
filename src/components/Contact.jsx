@@ -22,7 +22,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative py-12 md:py-16">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
-        <div className="glass rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div className="glass rounded-3xl p-3 sm:p-10 relative overflow-hidden">
           <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue/25 blur-3xl pointer-events-none" aria-hidden="true" />
           <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] items-start">
             <div>
@@ -68,7 +68,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-bg/40 p-5 sm:p-7">
+            <div className="rounded-2xl border border-white/10 bg-bg/40 p-4 sm:p-7">
               <h3 className="text-[20px] font-bold">Send me a message</h3>
               <p className="mt-1 mb-5 text-[14px] text-text-dim">Have a project, job offer or question? I usually reply within 24 hours.</p>
               <ContactForm email={email} whatsapp={whatsapp} />
