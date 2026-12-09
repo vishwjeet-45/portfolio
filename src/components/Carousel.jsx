@@ -6,7 +6,10 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 // keyboard scrolling work without a library. Auto-scroll pauses on hover,
 // focus or touch, while the tab is hidden, and is off for users who prefer
 // reduced motion. All slides share one row, so they get equal heights.
-export default function Carousel({ label, itemLabel = 'Item', interval = 4000, slideClass = '', children }) {
+//
+// mobileOnly: a slider on phones only; from the md breakpoint the list is a
+// normal layout given by desktopClass (e.g. a grid) and the controls hide.
+export default function Carousel({ label, itemLabel = 'Item', interval = 4000, slideClass = '', autoPlay = true, mobileOnly = false, desktopClass = '', children }) {
   const slides = Children.toArray(children);
   const total = slides.length;
   const trackRef = useRef(null);
@@ -15,10 +18,20 @@ export default function Carousel({ label, itemLabel = 'Item', interval = 4000, s
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [inView, setInView] = useState(false);
+  const [desktop, setDesktop] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
-  }, []);
+    if (!autoPlay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
+  }, [autoPlay]);
+
+  useEffect(() => {
+    if (!mobileOnly) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [mobileOnly]);
 
   // Only auto-scroll while the slider is on screen.
   useEffect(() => {
@@ -67,23 +80,24 @@ export default function Carousel({ label, itemLabel = 'Item', interval = 4000, s
   );
 
   useEffect(() => {
-    if (!playing || hovered || !inView || total <= visible) return;
+    if (!playing || hovered || !inView || desktop || total <= visible) return;
     const id = setInterval(() => {
       if (!document.hidden) goTo(current + 1);
     }, interval);
     return () => clearInterval(id);
-  }, [playing, hovered, inView, current, total, visible, interval, goTo]);
+  }, [playing, hovered, inView, desktop, current, total, visible, interval, goTo]);
 
   const pad = (n) => String(n).padStart(2, '0');
   const from = Math.min(current + 1, total);
   const to = Math.min(current + visible, total);
   const canSlide = total > visible;
+  const slider = !desktop; // false only for mobileOnly sliders on md+ screens
 
   return (
     <div
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={label}
+      role={slider ? 'region' : undefined}
+      aria-roledescription={slider ? 'carousel' : undefined}
+      aria-label={slider ? label : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setHovered(true)}
@@ -96,22 +110,27 @@ export default function Carousel({ label, itemLabel = 'Item', interval = 4000, s
         // it the browser snapped the track 4px on load, and Chrome treats that
         // as a scroll — which stops Largest Contentful Paint (mobile
         // Lighthouse reported NO_LCP).
-        className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-1 scroll-smooth pb-2 -mx-1 px-1"
+        // relative: absolutely positioned bits inside slides (sr-only link
+        // text) must stay inside the scroll box — otherwise they sit far to
+        // the right and widen the whole page on phones.
+        className={`relative no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-1 scroll-smooth pb-2 -mx-1 px-1 ${
+          mobileOnly ? `md:overflow-visible md:snap-none md:mx-0 md:px-0 md:pb-0 ${desktopClass}` : ''
+        }`}
       >
         {slides.map((slide, i) => (
           <li
             key={i}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${itemLabel} ${i + 1} of ${total}`}
-            className={`snap-start shrink-0 flex ${slideClass}`}
+            role={slider ? 'group' : undefined}
+            aria-roledescription={slider ? 'slide' : undefined}
+            aria-label={slider ? `${itemLabel} ${i + 1} of ${total}` : undefined}
+            className={`relative snap-start shrink-0 flex ${slideClass}`}
           >
             {slide}
           </li>
         ))}
       </ul>
 
-      <div className="flex items-center justify-between gap-4 mt-6">
+      <div className={`flex items-center justify-between gap-4 mt-6 ${mobileOnly ? 'md:hidden' : ''}`}>
         <p data-carousel-count className="font-mono text-[14px] text-text-dim" aria-live={playing ? 'off' : 'polite'}>
           <span aria-hidden="true">
             <span className="text-text font-bold text-[18px]">{visible > 1 && to > from ? `${pad(from)}–${pad(to)}` : pad(from)}</span>

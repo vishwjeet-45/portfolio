@@ -2,6 +2,7 @@ import { Briefcase } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { SectionHeading } from './ui';
 import { optimizedImage } from '../seo';
+import Carousel from './Carousel';
 
 // Saved experience in Firestore predates the logo/website fields, so known
 // companies fall back to the bundled logos.
@@ -58,21 +59,22 @@ export default function Experience() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
         <SectionHeading id="experience-title" title={heading} sub="My journey so far" />
 
-        {/* Timeline line sits outside the <ol> — lists may only contain <li>. */}
+        {/* Phones: a slider of job cards. md and up: the timeline (its line
+            sits outside the list — lists may only contain <li>). */}
         <div className="relative">
-        <span className="absolute left-[9px] md:left-[13px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue via-violet to-transparent" aria-hidden="true" />
-        <ol className="relative pl-8 md:pl-12">
+        <span className="hidden md:block absolute left-[13px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue via-violet to-transparent" aria-hidden="true" />
+        <Carousel label="Work experience" itemLabel="Job" autoPlay={false} mobileOnly desktopClass="md:block md:pl-12" slideClass="w-[88%] md:w-auto md:mb-6 md:last:mb-0">
           {jobs.map((job) => (
-            <li key={`${job.company}-${job.date}`} className="relative mb-6 last:mb-0">
+            <div key={`${job.company}-${job.date}`} className="w-full">
               <span
-                className={`absolute -left-8 md:-left-12 top-6 w-5 h-5 md:w-7 md:h-7 rounded-full flex items-center justify-center ${
+                className={`hidden md:flex absolute -left-12 top-6 w-7 h-7 rounded-full items-center justify-center ${
                   job.current ? 'bg-gradient-to-br from-blue to-teal shadow-[0_0_0_6px_rgba(59,130,246,0.18)]' : 'bg-bg-raised border-2 border-blue/60'
                 }`}
                 aria-hidden="true"
               >
-                <Briefcase size={12} className="text-white hidden md:block" />
+                <Briefcase size={12} className="text-white" />
               </span>
-              <article className="glass glass-hover rounded-2xl p-5 md:p-7">
+              <article className="h-full glass glass-hover rounded-2xl p-5 md:p-7">
                 <div className="flex items-start gap-4">
                   <CompanyLogo job={job} />
                   <div className="min-w-0">
@@ -106,9 +108,9 @@ export default function Experience() {
                   ))}
                 </ul>
               </article>
-            </li>
+            </div>
           ))}
-        </ol>
+        </Carousel>
         </div>
       </div>
     </section>
