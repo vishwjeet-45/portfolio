@@ -51,31 +51,36 @@ function CompanyLogo({ job }) {
   );
 }
 
-// Job bullets. On phones (the slider) the list is cut to one height with a
-// "Read more" button, so every card is the same size; md and up show it all.
+// Job bullets. On phones (the slider) the list is cut with a "Read more"
+// button. The list box reserves 240px and then grows to fill the rest of the
+// card (cards are as tall as the tallest one), so every card shows text down
+// to its "Read more" — a card with a shorter header just shows more lines.
+// md and up show it all.
 function Points({ points }) {
   const ref = useRef(null);
   const id = useId();
   const [open, setOpen] = useState(false);
-  const [cut, setCut] = useState(false); // is the list taller than the clamp?
+  const [cut, setCut] = useState(false); // is the list taller than its box?
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const check = () => setCut(el.scrollHeight > el.clientHeight + 2);
     check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
+    // The box height follows the other cards, not only the window.
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open]);
 
   const clamped = !open;
   return (
     <>
-      <div className="mt-4">
+      <div className={`mt-4 ${clamped ? 'max-md:relative max-md:flex-1 max-md:min-h-[240px]' : ''}`}>
         <ul
           ref={ref}
           id={id}
-          className={`flex flex-col gap-2.5 ${clamped ? 'max-md:max-h-[240px] max-md:overflow-hidden' : ''} ${
+          className={`flex flex-col gap-2.5 ${clamped ? 'max-md:absolute max-md:inset-0 max-md:overflow-hidden' : ''} ${
             clamped && cut ? 'max-md:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]' : ''
           }`}
         >
