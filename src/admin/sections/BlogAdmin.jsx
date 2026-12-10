@@ -21,6 +21,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { adminDb } from '../adminDb';
+import { settingsRef, triggerRebuild } from '../rebuild';
 import { TextField, TextAreaField, ToggleField } from '../fields';
 import ImageUpload from '../ImageUpload';
 import { uploadToCloudinary } from '../../cloudinary';
@@ -34,8 +35,6 @@ import { blogPath, slugify } from '../../seo';
 // "Save changes" button, which only saves the site content document.
 const postsCol = () => collection(adminDb, 'blogs');
 const postRef = (slug) => doc(adminDb, 'blogs', slug);
-// Admin-only settings (the Vercel deploy hook). Rules: signed-in admin only.
-const settingsRef = () => doc(adminDb, 'private', 'settings');
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -52,11 +51,6 @@ const emptyPost = () => ({
 });
 
 const inputClass = 'w-full px-3 py-2 rounded-lg bg-bg border border-line text-text text-sm outline-none focus:border-teal';
-
-async function triggerRebuild(hookUrl) {
-  // Deploy hooks don't send CORS headers; "no-cors" still delivers the POST.
-  await fetch(hookUrl, { method: 'POST', mode: 'no-cors' });
-}
 
 function PostEditor({ initial, originalSlug, hookUrl, onDone }) {
   const [form, setForm] = useState(initial);

@@ -3,6 +3,7 @@ import { addDoc, collection, deleteDoc, doc, onSnapshot, query, serverTimestamp,
 import { AlertTriangle, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Pencil, Plus, Star, Trash2, User, X } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa6';
 import { adminDb } from '../adminDb';
+import { scheduleRebuild } from '../rebuild';
 import { TextField, TextAreaField } from '../fields';
 import ImageUpload from '../ImageUpload';
 import { StarPicker } from '../../components/StarRatingWidgets';
@@ -153,6 +154,8 @@ export default function TestimonialsAdmin({ value, onChange }) {
     setError('');
     try {
       await fn();
+      // Approved testimonials are baked into the static HTML — rebuild it.
+      scheduleRebuild();
     } catch (err) {
       setError(`${failText}: ${err.message || err}`);
     }
@@ -198,6 +201,7 @@ export default function TestimonialsAdmin({ value, onChange }) {
 
   async function saveEdit(t, f) {
     await updateDoc(tRef(t.id), pick(f));
+    if (t.status === 'approved') scheduleRebuild();
     if ((f.email || '') !== (emails[t.id] || '')) {
       await setDoc(contactRef(t.id), { kind: 'testimonialContact', testimonialId: t.id, email: f.email.trim() }, { merge: true });
     }
@@ -215,6 +219,7 @@ export default function TestimonialsAdmin({ value, onChange }) {
       createdAt: serverTimestamp(),
       ...(f.publish ? { approvedAt: serverTimestamp() } : {}),
     });
+    if (f.publish) scheduleRebuild();
     if (f.email.trim()) await setDoc(contactRef(ref.id), { kind: 'testimonialContact', testimonialId: ref.id, email: f.email.trim() });
     setEditing(null);
     setTab(f.publish ? 'approved' : 'pending');

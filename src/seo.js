@@ -62,10 +62,19 @@ function truncate(text, max) {
   return t.slice(0, t.lastIndexOf(' ', max - 1)) + '…';
 }
 
+// Google shows ~60 characters of a title; longer ones get cut mid-word.
+const TITLE_MAX = 60;
+const SUFFIX = ` | ${SITE_NAME}`;
+function pageTitle(main, extra = '') {
+  if (extra && `${main}${extra}${SUFFIX}`.length <= TITLE_MAX) return `${main}${extra}${SUFFIX}`;
+  if (`${main}${SUFFIX}`.length <= TITLE_MAX) return `${main}${SUFFIX}`;
+  return main;
+}
+
 export function projectMeta(project) {
   const shortName = (project.name || '').split(' — ')[0];
   return {
-    title: `${shortName} — Project by Vishwjeet Kumar, ${ROLE}`,
+    title: pageTitle(shortName, ' – Case Study'),
     description: truncate(`${project.desc || ''} Built with ${project.tech || 'Laravel'}.`, 158),
     path: projectPath(project),
     image: ogImage(project.screenshots?.[0]),
@@ -140,13 +149,36 @@ export function homeJsonLd(content) {
 
 export function projectJsonLd(project) {
   const meta = projectMeta(project);
+  const name = (project.name || '').split(' — ')[0];
+  const url = `${SITE_URL}${meta.path}`;
+  const keywords = String(project.tech || '')
+    .split(/[·,|]/)
+    .map((t) => t.trim())
+    .filter(Boolean);
   return {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/#projects` },
-      { '@type': 'ListItem', position: 3, name: (project.name || '').split(' — ')[0], item: `${SITE_URL}${meta.path}` },
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${url}#project`,
+        name,
+        headline: project.name || name,
+        description: project.desc || undefined,
+        url,
+        mainEntityOfPage: url,
+        image: project.screenshots?.[0] ? meta.image : undefined,
+        keywords: keywords.length ? keywords.join(', ') : undefined,
+        inLanguage: 'en',
+        author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/#projects` },
+          { '@type': 'ListItem', position: 3, name, item: url },
+        ],
+      },
     ],
   };
 }
@@ -172,7 +204,7 @@ export const reviewMeta = () => ({
 
 export function blogPostMeta(post) {
   return {
-    title: `${post.title} | Vishwjeet Kumar`,
+    title: pageTitle(post.title),
     description: truncate(post.excerpt || post.content || post.title, 158),
     path: blogPath(post.slug),
     image: ogImage(post.coverImage, 'auto'),

@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { LayoutGrid, LogOut, Save, ExternalLink, Check, AlertTriangle, FileText, Menu, X } from 'lucide-react';
 import { auth } from '../firebaseAuth';
 import { contentDocRef } from './adminDb';
+import { scheduleRebuild } from './rebuild';
 import { applyResumeContent, resolveContent } from '../contentSync';
 
 import HeaderEditor from './sections/HeaderEditor';
@@ -80,6 +81,11 @@ export default function AdminDashboard() {
       await setDoc(contentDocRef(), draft);
       setStatus({ state: 'saved', message: 'Saved! Site par 1-2 second me update dikhega.' });
       setTimeout(() => setStatus({ state: 'idle', message: '' }), 3000);
+      // Rebuild the static HTML so Google / link previews get the new content
+      // (and new project pages exist). Needs the hook from Admin → Blog.
+      scheduleRebuild(3000).then((r) => {
+        if (r === 'no-hook') setStatus({ state: 'saved', message: 'Saved. Google/preview ke liye Admin → Blog me "Auto rebuild" hook set karo.' });
+      });
     } catch (err) {
       setStatus({ state: 'error', message: 'Save fail hua — Firestore rules/connection check karo.' });
     }
