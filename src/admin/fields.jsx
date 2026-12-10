@@ -1,4 +1,5 @@
 import { ChevronUp, ChevronDown } from 'lucide-react';
+import { parseVideo, videoLabel } from '../video';
 
 // Swap item i with its neighbour (dir -1 = up, +1 = down) in a list field.
 function moveItem(list, i, dir) {
@@ -159,6 +160,32 @@ export function PairListField({ label, value = [], onChange, keyA, keyB, placeho
         ))}
       </div>
       <button type="button" onClick={add} className="text-xs text-amber mt-2 hover:underline font-mono">+ Add</button>
+    </div>
+  );
+}
+
+// YouTube / Google Drive / .mp4 link, with a live check of what was pasted.
+export function VideoUrlField({ label, value, onChange, helpText }) {
+  const text = (value || '').trim();
+  const video = parseVideo(text);
+  return (
+    <div className="mb-4">
+      <label className="block text-xs text-text-dim mb-1 font-mono">{label}</label>
+      {helpText && <p className="text-[11px] text-text-dim mb-1.5">{helpText}</p>}
+      <input
+        type="url"
+        value={value ?? ''}
+        placeholder="https://youtu.be/…  ya  https://drive.google.com/file/d/…"
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-3 py-2 rounded-lg bg-bg border border-line text-text text-sm outline-none focus:border-teal"
+      />
+      {text && (
+        <p className={`mt-1 text-[11px] ${video ? 'text-teal' : 'text-red-400'}`}>
+          {video
+            ? `✓ ${videoLabel(video)} — website par lagega.${video.kind === 'drive' ? ' Drive file "Anyone with the link" par share honi chahiye; autoplay ke liye YouTube (Unlisted) zyada reliable hai.' : ''}`
+            : '✗ Ye link pehchana nahi gaya — YouTube, Google Drive ya .mp4 link daalo. Website par video nahi dikhega.'}
+        </p>
+      )}
     </div>
   );
 }

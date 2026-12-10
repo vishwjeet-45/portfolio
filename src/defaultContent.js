@@ -31,6 +31,8 @@ export const defaultContent = {
     // Banner photo — empty means the bundled cut-out photo is used. Upload a
     // new one from Admin → Hero (transparent PNG/WebP looks best).
     photoUrl: '',
+    // Intro video (YouTube / Google Drive / .mp4) — fades in over the photo.
+    introVideoUrl: '',
     resumeUrl: '/resume.pdf',
     githubUrl: 'https://github.com/vishwjeet-45',
     phone: '+91 9546977391',

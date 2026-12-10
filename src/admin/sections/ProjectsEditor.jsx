@@ -30,6 +30,7 @@ export default function ProjectsEditor({ value, onChange }) {
           challenges: [],
           outcome: '',
           screenshots: [],
+          videoUrl: '',
         }}
         fields={[
           {
@@ -56,6 +57,13 @@ export default function ProjectsEditor({ value, onChange }) {
           { key: 'challenges', label: 'Challenges & solutions (detail page)', type: 'stringlist' },
           { key: 'outcome', label: 'Outcome / impact (detail page)', type: 'textarea' },
           { key: 'screenshots', label: 'Screenshots (up to 8, gallery on detail page)', type: 'imagelist' },
+          {
+            key: 'videoUrl',
+            label: 'Project video (YouTube / Google Drive link)',
+            type: 'video',
+            helpText:
+              'Video ho to card par screenshot ki jagah chup-chaap (muted) auto play hoga, aur detail page par video player + screenshots dono dikhenge. Khaali chhodoge to sirf screenshot.',
+          },
           { key: 'feats', label: 'Feature tags', type: 'stringlist' },
           { key: 'tech', label: 'Tech stack line', type: 'text' },
           { key: 'links', label: 'Links (label / URL)', type: 'linklist' },

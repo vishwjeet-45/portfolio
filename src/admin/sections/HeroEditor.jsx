@@ -1,4 +1,4 @@
-import { TextField, TextAreaField } from '../fields';
+import { TextField, TextAreaField, VideoUrlField } from '../fields';
 import ImageUpload from '../ImageUpload';
 
 export default function HeroEditor({ value, onChange }) {
@@ -14,6 +14,13 @@ export default function HeroEditor({ value, onChange }) {
         onChange={set('photoUrl')}
         helpText="Transparent background wali PNG/WebP sabse achhi lagti hai (jaise remove.bg se). Khaali chhodoge to default photo dikhegi."
         emptyText="Default banner photo use ho rahi hai."
+      />
+
+      <VideoUrlField
+        label="Intro video (YouTube / Google Drive link)"
+        value={value.introVideoUrl}
+        onChange={set('introVideoUrl')}
+        helpText="Banner me pehle photo dikhegi, 3 second baad isi jagah video muted auto play hoga. Neeche 'Watch my intro' button se awaaz ke saath poora video khulega. Khaali chhodoge to sirf photo."
       />
 
       <TextField label="Greeting" value={value.greeting} onChange={set('greeting')} />

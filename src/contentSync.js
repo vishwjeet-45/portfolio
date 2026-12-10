@@ -28,7 +28,7 @@ const RENAMED_PROJECTS = {
 };
 
 // Updates saved projects with the latest default (resume) text while keeping
-// what only the admin adds: screenshots, links and the saved order (comments
+// what only the admin adds: screenshots, links, video and the saved order (comments
 // are linked to a project by position). Projects the admin deleted are not
 // re-added.
 function syncProjects(items) {
@@ -42,6 +42,7 @@ function syncProjects(items) {
           ...def,
           screenshots: item.screenshots?.length ? item.screenshots : def.screenshots,
           links: item.links?.length ? item.links : def.links,
+          videoUrl: item.videoUrl || def.videoUrl || '',
         }
       : item;
     // Tag numbers ("01 / Open Source") follow the saved order, not the defaults.
@@ -53,12 +54,12 @@ function syncProjects(items) {
 // projects, hero text, footer subtext) with the latest defaults. Photos,
 // resume file, testimonials, certifications and education are left untouched.
 export function applyResumeContent(draft) {
-  const { photoUrl, resumeUrl } = draft.hero;
+  const { photoUrl, resumeUrl, introVideoUrl } = draft.hero;
   return {
     ...draft,
     contentVersion: defaultContent.contentVersion,
     header: { ...draft.header, ...defaultContent.header },
-    hero: { ...draft.hero, ...defaultContent.hero, photoUrl, resumeUrl },
+    hero: { ...draft.hero, ...defaultContent.hero, photoUrl, resumeUrl, introVideoUrl },
     summary: defaultContent.summary,
     skills: defaultContent.skills,
     experience: defaultContent.experience,

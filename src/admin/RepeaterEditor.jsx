@@ -1,12 +1,12 @@
 import { Plus, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
-import { TextField, TextAreaField, CheckboxField, ToggleField, StringListField, PairListField } from './fields';
+import { TextField, TextAreaField, CheckboxField, ToggleField, StringListField, PairListField, VideoUrlField } from './fields';
 import ImageUpload from './ImageUpload';
 import ImageListUpload from './ImageListUpload';
 import { StarPicker } from '../components/StarRatingWidgets';
 
 /**
  * fields: [{ key, label, type }]
- * type: 'text' | 'textarea' | 'checkbox' | 'toggle' | 'stringlist' | 'image' | 'imagelist' | 'linklist' | 'rating' | 'month'
+ * type: 'text' | 'textarea' | 'video' | 'checkbox' | 'toggle' | 'stringlist' | 'image' | 'imagelist' | 'linklist' | 'rating' | 'month'
  * itemTitle: optional (item) => string shown next to "Project #1"
  * itemBadge: optional (item) => { text, tone: 'off' | 'on' | 'info' } | null
  */
@@ -61,6 +61,9 @@ export default function RepeaterEditor({ items = [], onChange, fields, emptyItem
 
           {fields.map((f) => {
             const val = item[f.key];
+            if (f.type === 'video') {
+              return <VideoUrlField key={f.key} label={f.label} value={val} onChange={(v) => update(idx, f.key, v)} helpText={f.helpText} />;
+            }
             if (f.type === 'textarea') {
               return (
                 <TextAreaField key={f.key} label={f.label} value={val} onChange={(v) => update(idx, f.key, v)} helpText={f.helpText} />

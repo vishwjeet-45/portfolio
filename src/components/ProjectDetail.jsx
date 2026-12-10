@@ -7,6 +7,8 @@ import ShareButton from './ShareButton';
 import useSeo from '../hooks/useSeo';
 import usePageView from '../hooks/usePageView';
 import { optimizedImage, projectMeta, projectPath, projectSlug, projectTag, ROLE } from '../seo';
+import { parseVideo } from '../video';
+import { VideoPlayer } from './VideoMedia';
 
 // Comments are stored against the project's position (projectIndex), so the
 // slug is resolved back to that index.
@@ -52,6 +54,7 @@ export default function ProjectDetail() {
   }
 
   const screenshots = project.screenshots || [];
+  const hasVideo = Boolean(parseVideo(project.videoUrl));
   const shortName = project.name.split(' — ')[0];
   const techs = (project.tech || '').split('·').map((t) => t.trim()).filter(Boolean);
   const listSections = [
@@ -102,6 +105,12 @@ export default function ProjectDetail() {
           </ul>
         )}
 
+        {hasVideo && (
+          <div className="mb-6 glass rounded-2xl overflow-hidden">
+            <VideoPlayer url={project.videoUrl} title={`${shortName} — video walkthrough`} />
+          </div>
+        )}
+
         {screenshots.length > 0 ? (
           <div className="mb-10">
             <div className="glass rounded-2xl overflow-hidden mb-3">
@@ -133,6 +142,8 @@ export default function ProjectDetail() {
               </div>
             )}
           </div>
+        ) : hasVideo ? (
+          <div className="mb-4" />
         ) : (
           <div className="mb-10 glass rounded-2xl p-10 flex flex-col items-center justify-center gap-2 text-text-dim">
             <ImageOff size={22} aria-hidden="true" />

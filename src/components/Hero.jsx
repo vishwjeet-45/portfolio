@@ -1,8 +1,14 @@
-import { ArrowRight, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Mail, Play } from 'lucide-react';
 import { SiLaravel, SiVuedotjs, SiPhp } from 'react-icons/si';
 import { useContent } from '../context/ContentContext';
 import { SocialLinks } from './ui';
 import { HERO_PHOTO as DEFAULT_PHOTO, HERO_SIZES, optimizedImage } from '../seo';
+import { parseVideo } from '../video';
+import { BackgroundVideo, VideoDialog } from './VideoMedia';
+
+// How long the photo stays before the intro video (if any) fades in.
+const INTRO_DELAY_MS = 3000;
 
 function HeroPhoto({ url, alt }) {
   const sizes = HERO_SIZES;
@@ -40,6 +46,9 @@ export default function Hero() {
   const { content } = useContent();
   const hero = content.hero;
   const socials = content.footer.socials || [];
+  const intro = parseVideo(hero.introVideoUrl) ? hero.introVideoUrl : '';
+  const [videoOn, setVideoOn] = useState(false);
+  const [dialog, setDialog] = useState(false);
 
   return (
     <section id="home" aria-label="Introduction" className="relative overflow-hidden pt-[104px] md:pt-[120px]">
@@ -96,9 +105,33 @@ export default function Hero() {
             <div className="ring-spin absolute inset-0 rounded-full opacity-90" />
           </div>
 
-          <div className="enter-image absolute inset-x-0 bottom-0 h-full flex justify-center overflow-hidden rounded-b-[999px]">
+          <div
+            className={`enter-image absolute inset-x-0 bottom-0 h-full flex justify-center overflow-hidden rounded-b-[999px] transition-opacity duration-700 ${
+              videoOn ? 'opacity-0' : ''
+            }`}
+          >
             <HeroPhoto url={hero.photoUrl} alt={`${hero.name} — ${hero.titleBefore} ${hero.titleHighlight}`} />
           </div>
+
+          {/* Intro video: after a few seconds on the photo it fades in,
+              muted and looping, inside the ring. */}
+          {intro && (
+            <>
+              <BackgroundVideo
+                url={intro}
+                delay={INTRO_DELAY_MS}
+                onShow={() => setVideoOn(true)}
+                className="absolute left-1/2 bottom-[10.4%] -translate-x-1/2 w-[82%] aspect-square rounded-full"
+              />
+              <button
+                type="button"
+                onClick={() => setDialog(true)}
+                className="absolute z-20 left-1/2 -translate-x-1/2 bottom-0 translate-y-1/2 inline-flex items-center gap-2 whitespace-nowrap rounded-full glass px-4 py-2 text-[13.5px] font-semibold text-text hover:text-teal hover:border-teal/60 transition-colors"
+              >
+                <Play size={15} className="text-amber fill-amber" aria-hidden="true" /> Watch my intro
+              </button>
+            </>
+          )}
 
           <span className="float z-10 absolute -left-2 top-[18%] w-12 h-12 rounded-xl glass flex items-center justify-center" style={{ '--d': '0s', '--r': '-8deg' }} aria-hidden="true">
             <SiLaravel size={22} color="#FF2D20" />
@@ -114,6 +147,8 @@ export default function Hero() {
           </span>
         </div>
       </div>
+
+      {dialog && <VideoDialog url={intro} title={`${hero.name} — intro video`} onClose={() => setDialog(false)} />}
 
       <svg className="absolute bottom-0 left-0 w-full h-16 md:h-24 pointer-events-none" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <defs>

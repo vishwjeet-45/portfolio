@@ -4,9 +4,37 @@ import { useContent } from '../context/ContentContext';
 import { SectionHeading, techIcon } from './ui';
 import Carousel from './Carousel';
 import { optimizedImage, projectPath, projectTag } from '../seo';
+import { parseVideo, youtubeThumb } from '../video';
+import { BackgroundVideo } from './VideoMedia';
 
+// Card cover: the first screenshot (or the video's thumbnail); when the
+// project has a video it starts playing silently over it once the card is
+// on screen.
 function ProjectCover({ project }) {
+  const video = parseVideo(project.videoUrl);
+  return (
+    <div className="relative w-full h-full">
+      <ProjectImage project={project} video={video} />
+      {video && <BackgroundVideo url={project.videoUrl} delay={800} className="absolute inset-0" />}
+    </div>
+  );
+}
+
+function ProjectImage({ project, video }) {
   const shot = project.screenshots?.[0];
+  if (!shot && video?.kind === 'youtube') {
+    return (
+      <img
+        src={youtubeThumb(video.id)}
+        alt={`${project.name.split(' — ')[0]} video`}
+        width={480}
+        height={360}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full object-cover"
+      />
+    );
+  }
   if (shot) {
     return (
       <img
