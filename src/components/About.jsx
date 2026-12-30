@@ -78,12 +78,13 @@ export default function About() {
     <section id="about" aria-labelledby="about-title" className="relative py-12 md:py-16 overflow-x-clip">
       <div className="pointer-events-none absolute -left-40 top-10 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.16),transparent_65%)]" aria-hidden="true" />
       <div className="relative max-w-[1200px] mx-auto px-5 sm:px-7">
+        {/* Same place as every other section heading: top left, full width. */}
+        <SectionHeading id="about-title" title={about.heading} />
         <div className="grid gap-9 md:gap-12 lg:gap-14 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:grid-cols-[360px_minmax(0,1fr)] items-center">
           {/* Text first in the markup (and on phones); the photo moves left from md up. */}
           <div className="md:order-2 min-w-0">
-            <SectionHeading id="about-title" title={about.heading} />
             {about.headline && (
-              <p className="-mt-5 mb-4 text-[clamp(22px,2.6vw,30px)] font-extrabold tracking-tight leading-[1.2] text-text max-w-[640px]">
+              <p className="mb-4 text-[clamp(22px,2.6vw,30px)] font-extrabold tracking-tight leading-[1.2] text-text max-w-[640px]">
                 {about.headline}{' '}
                 {about.headlineHighlight && <span className="text-gradient">{about.headlineHighlight}</span>}
               </p>
