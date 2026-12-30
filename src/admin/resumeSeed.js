@@ -18,13 +18,13 @@ export const resumeSeed = {
     {
       type: 'text',
       title: 'Professional Summary',
-      text: 'Full Stack Laravel & Vue.js Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP, Laravel, Vue.js, React.js and React Native. Built the backend of a database-per-tenant NDIS workforce platform with 277+ API endpoints across 8 modules, real-time WebSockets and three React Native apps. Experienced in performance tuning on PostgreSQL, MySQL, Microsoft SQL Server and Redis, including tables with 40M+ rows, and in AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of JobBot, an open-source Laravel AI chatbot package on Packagist.',
+      text: 'Full Stack Laravel & Vue.js Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP, Laravel, Vue.js, React.js and React Native. Built the backend of a database-per-tenant NDIS workforce platform with 780+ API endpoints across 9 modules, real-time WebSockets and a React Native app for three user roles. Experienced in performance tuning on PostgreSQL, MySQL, Microsoft SQL Server and Redis, including tables with 40M+ rows, and in AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of two open-source packages: JobBot, a Laravel AI chatbot package on Packagist, and @vishwjeet/vue-scheduler, a zero-dependency Vue 3 scheduler on npm.',
     },
     {
       type: 'skills',
       title: 'Technical Skills',
       items: [
-        { label: 'Languages', value: 'PHP 8, JavaScript (ES6+), SQL, HTML5, CSS3' },
+        { label: 'Languages', value: 'PHP 8, JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3' },
         { label: 'Backend', value: 'Laravel, Laravel Octane (Swoole), CodeIgniter, Livewire, RESTful API Design, Repository Pattern, Modular Architecture, Queues, Jobs, Events, Scheduled Commands, Webhooks' },
         { label: 'Frontend and Mobile', value: 'Vue.js 3, Inertia.js, Pinia, React.js, React Native, Tailwind CSS, Bootstrap, ECharts' },
         { label: 'Databases and Caching', value: 'PostgreSQL, MySQL, Microsoft SQL Server (MSSQL), Redis, Eloquent ORM, Indexing, Query Optimization' },
@@ -44,9 +44,9 @@ export const resumeSeed = {
           subtitle: 'DDT Software & Ecommerce Pvt Ltd, New Delhi',
           date: 'Sep 2025 – Present',
           bullets: [
-            'Built the backend of Support on Wheels, a multi-tenant NDIS workforce platform, using modular Laravel with database-per-tenant isolation (stancl/tenancy), UUID keys and 277+ REST API endpoints across 8 modules.',
+            'Built the backend of Support on Wheels, a multi-tenant NDIS workforce platform, using modular Laravel with database-per-tenant isolation (stancl/tenancy), UUID keys and 780+ REST API endpoints across 9 modules.',
             'Implemented the booking and shift lifecycle with OTP-verified check-in and check-out, Laravel Sanctum authentication, Spatie role-based permissions, claims and dispute handling, and NDIS rate-band pricing.',
-            'Built 3 React Native apps (Worker, Participant, Provider) with live location tracking and real-time updates over Laravel Reverb WebSockets, sharing one API contract with the Vue.js web app.',
+            'Built a React Native app for Worker, Participant and Provider roles with live location tracking and real-time updates over Laravel Reverb WebSockets, sharing one API contract with the Vue.js web app.',
             'Set up production on AWS Lightsail: Nginx, wildcard SSL via DNS-01 challenge, Supervisor queue workers, Reverb as a systemd service and GitHub Actions CI/CD.',
             'Diagnosed sync performance on a 40M-row Microsoft SQL Server attendance table and fixed PHP-FPM pool exhaustion for an enterprise attendance and compliance platform; planned its upgrade from PHP 8.2 to 8.5 and move to Laravel Octane (Swoole).',
             'Built and maintain JobBot, an open-source Laravel AI chatbot package on Packagist with resume parsing, candidate and job search, voice input and configurable intents.',

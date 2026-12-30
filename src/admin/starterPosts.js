@@ -8,7 +8,7 @@
 
 const multiTenant = `Support on Wheels is a workforce platform for the NDIS (National Disability Insurance Scheme) sector. Participants, service providers and support workers use it to request support, assign workers and manage every shift from booking to completion.
 
-I built its backend at DDT Software as a modular Laravel application: **database-per-tenant isolation**, **277+ REST endpoints across 8 modules**, real-time updates over **Laravel Reverb** and **three React Native apps** (Worker, Participant and Provider) talking to the same API. This post covers the decisions that mattered most, and what I would tell anyone starting a similar SaaS.
+I built its backend at DDT Software as a modular Laravel application: **database-per-tenant isolation**, **780+ REST endpoints across 9 modules**, real-time updates over **Laravel Reverb** and **a React Native app for three roles** (Worker, Participant and Provider) talking to the same API. This post covers the decisions that mattered most, and what I would tell anyone starting a similar SaaS.
 
 ## Why database-per-tenant?
 
@@ -56,7 +56,7 @@ Every table uses UUID primary keys (Laravel's \`HasUuids\` trait). With many dat
 
 ## One API, four clients
 
-The hardest part of the project wasn't the backend itself — it was keeping **one API contract** in sync with the web app and three mobile apps. A few rules made that work:
+The hardest part of the project wasn't the backend itself — it was keeping **one API contract** in sync with the web app and the mobile app. A few rules made that work:
 
 - **The backend is the source of truth.** Web and mobile consume the same endpoints; no "mobile-only" variants of business logic.
 - **API Resources for every response**, so the shape of a booking or shift is defined in one place.
@@ -215,7 +215,7 @@ export const starterPosts = [
     slug: 'building-multi-tenant-saas-laravel-database-per-tenant',
     title: 'Building a Multi-Tenant SaaS in Laravel: Lessons from Support on Wheels',
     excerpt:
-      'How I built a database-per-tenant Laravel backend with 277+ APIs, OTP-verified shifts, Reverb WebSockets and three React Native apps on one API contract.',
+      'How I built a database-per-tenant Laravel backend with 780+ APIs, OTP-verified shifts, Reverb WebSockets and a React Native app for three roles on one API contract.',
     tags: ['Laravel', 'Multi-Tenancy', 'SaaS', 'React Native', 'WebSockets'],
     content: multiTenant,
   },

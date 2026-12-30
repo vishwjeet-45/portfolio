@@ -65,8 +65,11 @@ export default function Hero() {
             {hero.greeting} <span aria-hidden="true">👋</span>
           </p>
           <h1 className="mt-1">
+            {/* Gradient text is painted only inside the line box: enough
+                line-height + a little bottom padding keeps the descender of
+                "j" from being clipped. */}
             <span
-              className="enter block font-extrabold tracking-tight leading-[1.02] text-[clamp(42px,5.6vw,76px)] bg-gradient-to-b from-white to-[#C9D6FF] bg-clip-text text-transparent"
+              className="enter block font-extrabold tracking-tight leading-[1.15] pb-[0.08em] -mb-[0.08em] text-[clamp(42px,5.6vw,76px)] bg-gradient-to-b from-white to-[#C9D6FF] bg-clip-text text-transparent"
               style={{ '--d': '.08s' }}
             >
               {hero.name}

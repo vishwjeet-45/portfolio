@@ -27,7 +27,7 @@ export const defaultContent = {
     titleHighlight: 'Developer',
     techLine: 'Laravel | Vue.js | PHP | MySQL | React Native | And More...',
     intro:
-      'I build modern, scalable and user-friendly web and mobile applications — multi-tenant SaaS platforms, REST APIs and AI-enabled products — with a passion for clean code and great UX.',
+      'I build multi-tenant SaaS platforms with Laravel & Vue: 780+ APIs, a React Native app for 3 user roles and 40M-row databases in production.',
     // Banner photo — empty means the bundled cut-out photo is used. Upload a
     // new one from Admin → Hero (transparent PNG/WebP looks best).
     photoUrl: '',
@@ -46,7 +46,7 @@ export const defaultContent = {
 
   summary: {
     heading: 'Summary',
-    text: 'Full Stack Laravel & Vue.js Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP/Laravel, Vue.js, React.js and React Native. Designed and shipped a database-per-tenant NDIS workforce platform with 277+ API endpoints across 8 modules, real-time WebSockets and three React Native apps. Experienced in PostgreSQL, MySQL, Microsoft SQL Server and Redis performance tuning, including large tables of 40M+ rows, plus AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of JobBot, an open-source Laravel AI chatbot package on Packagist.',
+    text: 'Full Stack Laravel & Vue.js Developer with 3.5+ years of experience building multi-tenant SaaS platforms, REST APIs, mobile apps and AI-enabled products with PHP/Laravel, Vue.js, React.js and React Native. Designed and shipped a database-per-tenant NDIS workforce platform with 780+ API endpoints across 9 modules, real-time WebSockets and a React Native app for three user roles. Experienced in PostgreSQL, MySQL, Microsoft SQL Server and Redis performance tuning, including large tables of 40M+ rows, plus AWS deployment, CI/CD with GitHub Actions and Linux server administration. Author of two open-source packages: JobBot, a Laravel AI chatbot package on Packagist, and @vishwjeet/vue-scheduler, a zero-dependency Vue 3 scheduler on npm.',
   },
 
   skills: {
@@ -76,8 +76,8 @@ export const defaultContent = {
     // Real numbers from my resume — keep these factual.
     stats: [
       { value: '3.5+', label: 'Years of experience' },
-      { value: '277+', label: 'REST API endpoints shipped' },
-      { value: '3', label: 'React Native apps built' },
+      { value: '780+', label: 'REST API endpoints shipped' },
+      { value: '2', label: 'Open-source packages (npm & Packagist)' },
       { value: '40M+', label: 'Rows in the largest table I tuned' },
     ],
   },
@@ -106,9 +106,9 @@ export const defaultContent = {
         date: 'Sep 2025 — Present',
         current: true,
         points: [
-          'Built the backend of Support on Wheels, a multi-tenant NDIS workforce platform: modular Laravel with database-per-tenant isolation (stancl/tenancy), UUID keys and 277+ REST endpoints across 8 modules.',
+          'Built the backend of Support on Wheels, a multi-tenant NDIS workforce platform: modular Laravel with database-per-tenant isolation (stancl/tenancy), UUID keys and 780+ REST endpoints across 9 modules.',
           'Implemented the booking and shift lifecycle with OTP-verified check-in/check-out, Sanctum authentication, Spatie role-based permissions, claims/dispute handling and NDIS rate-band pricing.',
-          'Built 3 React Native apps (Worker, Participant, Provider) with live location tracking and real-time updates over Laravel Reverb WebSockets.',
+          'Built a React Native app for Worker, Participant and Provider roles with live location tracking and real-time updates over Laravel Reverb WebSockets.',
           'Set up production on AWS Lightsail: Nginx, wildcard SSL via DNS-01 challenge, Supervisor queue workers, Reverb as a systemd service and GitHub Actions CI/CD.',
           'Diagnosed sync performance on a 40M-row MS SQL Server attendance table and fixed PHP-FPM pool exhaustion for an enterprise attendance and compliance platform; planned its PHP 8.2 → 8.5 upgrade and move to Laravel Octane (Swoole).',
           'Built and maintain JobBot, an open-source Laravel AI chatbot package on Packagist with resume parsing, candidate/job search, voice input and configurable intents.',
@@ -378,32 +378,32 @@ export const defaultContent = {
       {
         tag: 'NDIS Platform',
         name: 'Support on Wheels — NDIS Workforce Platform',
-        desc: 'Multi-tenant NDIS workforce platform — database-per-tenant Laravel backend with 277+ REST endpoints across 8 modules, OTP-verified shifts, real-time WebSockets and three React Native apps.',
-        feats: ['DB-per-Tenant', '277+ APIs', 'OTP Check-in/out', 'Reverb WebSockets', '3 React Native Apps'],
+        desc: 'Multi-tenant NDIS workforce platform — database-per-tenant Laravel backend with 780+ REST endpoints across 9 modules, OTP-verified shifts, real-time WebSockets and a React Native app for three user roles.',
+        feats: ['DB-per-Tenant', '780+ APIs', 'OTP Check-in/out', 'Reverb WebSockets', 'React Native App (3 Roles)'],
         tech: 'Laravel · stancl/tenancy · PostgreSQL · Redis · Sanctum · Spatie Permission · Laravel Reverb · React Native · AWS Lightsail',
         links: [],
         highlight: true,
         role: 'Full Stack Developer — backend, mobile apps & deployment (DDT Software)',
         longDescription:
-          'Support on Wheels is a workforce platform for the NDIS (National Disability Insurance Scheme) sector. It connects participants, service providers and support workers on one platform to request support, assign workers and manage every shift from booking to completion.\n\nI built the backend as a modular Laravel application with database-per-tenant isolation (stancl/tenancy) and UUID keys, exposing 277+ REST endpoints across 8 modules. The same API powers the Vue.js web app and three React Native apps — Worker, Participant and Provider — with real-time updates over Laravel Reverb WebSockets.',
+          'Support on Wheels is a workforce platform for the NDIS (National Disability Insurance Scheme) sector. It connects participants, service providers and support workers on one platform to request support, assign workers and manage every shift from booking to completion.\n\nI built the backend as a modular Laravel application with database-per-tenant isolation (stancl/tenancy) and UUID keys, exposing 780+ REST endpoints across 9 modules. The same API powers the Vue.js web app and a React Native app for three roles — Worker, Participant and Provider — with real-time updates over Laravel Reverb WebSockets.',
         highlights: [
           'Database-per-tenant multi-tenancy with stancl/tenancy and UUID primary keys',
-          '277+ REST endpoints organised across 8 modules',
+          '780+ REST endpoints organised across 9 modules',
           'Booking and shift lifecycle with OTP-verified check-in / check-out',
           'Claims and dispute handling with NDIS rate-band pricing',
           'Sanctum authentication and Spatie role-based permissions',
           'Live location tracking and real-time updates over Laravel Reverb WebSockets',
-          'Three React Native apps — Worker, Participant and Provider',
+          'One React Native app for three roles — Worker, Participant and Provider',
         ],
         responsibilities: [
           'Designed and built the modular, multi-tenant Laravel backend',
           'Implemented the booking/shift lifecycle, OTP verification, claims and pricing logic',
-          'Built the Worker, Participant and Provider React Native apps',
+          'Built the React Native app with its Worker, Participant and Provider roles',
           'Set up production on AWS Lightsail — Nginx, wildcard SSL via DNS-01 challenge, Supervisor queue workers, Reverb as a systemd service',
           'Set up CI/CD with GitHub Actions',
         ],
         challenges: [
-          'Keeping one API contract in sync across backend, web and three mobile apps',
+          'Keeping one API contract in sync across backend, web and the mobile app',
           'Wildcard SSL for tenant subdomains — solved with DNS-01 challenge certificates',
           'Running WebSockets and queue workers reliably in production with systemd and Supervisor',
         ],
@@ -455,11 +455,8 @@ export const defaultContent = {
   certifications: {
     heading: 'Learning & Courses', // not shown — headings are automatic (src/certifications.js)
     items: [
-      { label: 'AWS', sub: 'Cloud fundamentals' },
-      { label: 'Docker', sub: 'Containerization' },
-      { label: 'LLM Application Development', sub: 'Prompting & RAG' },
-      { label: 'OpenAI / OpenRouter APIs', sub: 'AI integration' },
-      { label: 'Laravel Package Development', sub: 'Publishing on Packagist' },
+      { type: 'learning', label: 'LLM Application Development', sub: 'RAG & AI agents' },
+      { type: 'learning', label: 'Laravel Octane (Swoole)', sub: 'Long-running PHP for high traffic' },
     ],
   },
 
@@ -479,7 +476,7 @@ export const defaultContent = {
 
   footer: {
     heading: "Let's build something scalable.",
-    subtext: 'Open to Full Stack / Laravel Developer roles — product-based, SaaS and remote-first teams, or on-site in Delhi NCR.',
+    subtext: 'Open to Full Stack / Laravel Developer roles and freelance projects — product and SaaS teams, remote or on-site in Delhi NCR, and clients worldwide.',
     ctaEmail: 'info@vishwjeet.in',
     ctaPhone: '+91 9546977391',
     ctaProjectLabel: 'View live HMS project',
