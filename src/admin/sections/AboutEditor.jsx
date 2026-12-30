@@ -20,9 +20,9 @@ export default function AboutEditor({ value, onChange }) {
       <p className="text-xs text-text-dim mb-5">
         Headline, intro, photo cards, stats aur "What I bring" cards yaha edit karo. Stats hamesha real rakho.
       </p>
-      <TextField label="Small label above headline (e.g. About Me)" value={value.heading} onChange={set('heading')} />
-      <TextField label="Headline" value={value.headline} onChange={set('headline')} placeholder="I build Laravel & Vue systems that" />
-      <TextField label="Headline highlight (blue gradient)" value={value.headlineHighlight} onChange={set('headlineHighlight')} placeholder="stay fast at scale" />
+      <TextField label="Section heading (e.g. About Me)" value={value.heading} onChange={set('heading')} />
+      <TextField label="Line under heading" value={value.headline} onChange={set('headline')} placeholder="I build Laravel & Vue systems that" />
+      <TextField label="Line under heading: blue part" value={value.headlineHighlight} onChange={set('headlineHighlight')} placeholder="stay fast at scale" />
       <TextAreaField
         label="Intro"
         value={value.lead}

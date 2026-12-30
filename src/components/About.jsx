@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Download, LayoutGrid, Zap, Smartphone, Package } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { optimizedImage } from '../seo';
+import { SectionHeading } from './ui';
 
 const BRING_ICONS = {
   architecture: [LayoutGrid, 'bg-blue/15 text-[#60A5FA]'],
@@ -65,7 +66,6 @@ export default function About() {
   const role = about.currentRole || {};
   const open = about.availability || {};
   const bring = about.bring || [];
-  const heading = about.headline || about.heading;
   const [active, setActive] = useState(0);
   const onBringScroll = (e) => {
     const el = e.currentTarget;
@@ -81,11 +81,13 @@ export default function About() {
         <div className="grid gap-9 md:gap-12 lg:gap-14 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:grid-cols-[360px_minmax(0,1fr)] items-center">
           {/* Text first in the markup (and on phones); the photo moves left from md up. */}
           <div className="md:order-2 min-w-0">
-            <p className="font-mono text-[13px] tracking-[0.18em] uppercase text-teal">// {about.heading}</p>
-            <h2 id="about-title" className="mt-2.5 mb-4 text-[clamp(28px,3.6vw,42px)] font-extrabold tracking-tight leading-[1.12] max-w-[640px]">
-              {heading}{' '}
-              {about.headline && about.headlineHighlight && <span className="text-gradient">{about.headlineHighlight}</span>}
-            </h2>
+            <SectionHeading id="about-title" title={about.heading} />
+            {about.headline && (
+              <p className="-mt-5 mb-4 text-[clamp(22px,2.6vw,30px)] font-extrabold tracking-tight leading-[1.2] text-text max-w-[640px]">
+                {about.headline}{' '}
+                {about.headlineHighlight && <span className="text-gradient">{about.headlineHighlight}</span>}
+              </p>
+            )}
             <p className="text-[15.5px] sm:text-[17px] text-text-body leading-[1.75] max-w-[640px]">
               {richText(about.lead || content.summary?.text)}
             </p>
