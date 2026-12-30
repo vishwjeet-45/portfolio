@@ -9,6 +9,8 @@ import { BlogContext } from './context/BlogContext';
 
 export { resolveContent } from './contentSync';
 export * as seo from './seo';
+export { vueSchedulerJsonLd, vueSchedulerGuideJsonLd } from './vueSchedulerContent';
+export { GUIDES as vueSchedulerGuides } from './vueScheduler';
 export { fetchPostSummaries, fetchPost } from './blog';
 export { fetchApprovedTestimonials, withTestimonials } from './testimonials';
 

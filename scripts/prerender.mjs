@@ -15,7 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const env = { ...loadEnv('production', root, ''), ...process.env };
 
-const { render, resolveContent, seo, fetchPostSummaries, fetchPost, fetchApprovedTestimonials, withTestimonials } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
+const { render, resolveContent, seo, fetchPostSummaries, fetchPost, fetchApprovedTestimonials, withTestimonials, vueSchedulerJsonLd, vueSchedulerGuideJsonLd, vueSchedulerGuides } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
 
 // Firestore REST value → plain JS
 function fromFirestore(v) {
@@ -155,6 +155,15 @@ for (const summary of posts) {
   }
 }
 
+// /vue-scheduler — open-source package landing page and its guides.
+const vsPages = [
+  { path: '/vue-scheduler', meta: seo.vueSchedulerMeta(), jsonLd: vueSchedulerJsonLd() },
+  ...vueSchedulerGuides.map((g) => ({ path: `/vue-scheduler/${g.slug}`, meta: seo.vueSchedulerGuideMeta(g), jsonLd: vueSchedulerGuideJsonLd(g) })),
+];
+for (const vp of vsPages) {
+  write(`${vp.path.slice(1)}.html`, await page(vp.path, content, headFor({ ...vp.meta, ogType: vp.path === '/vue-scheduler' ? 'website' : 'article', jsonLd: vp.jsonLd })));
+}
+
 // /review — the testimonial form shared with clients. Not linked in the menu,
 // kept out of the sitemap and search results.
 write('review.html', await page('/review', content, headFor({ ...seo.reviewMeta(), noindex: true })));
@@ -170,6 +179,9 @@ const entries = [
   ...[...seen].map((p) => ({ path: p, changefreq: 'yearly', priority: '0.7' })),
   { path: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: postPages[0]?.lastmod },
   ...postPages.map((p) => ({ ...p, changefreq: 'monthly', priority: '0.7' })),
+  ...vsPages.map((vp, i) => ({ path: vp.path, changefreq: 'monthly', priority: i ? '0.7' : '0.9' })),
+  // The interactive demo is a static Vite app in public/demos (not prerendered here).
+  { path: '/demos/vue-scheduler/', changefreq: 'monthly', priority: '0.6' },
 ];
 const urls = entries.map((e) => e.path);
 write(
@@ -211,6 +223,11 @@ const llms = [
   `- [Blog](${seo.SITE_URL}/blog): ${seo.BLOG_DESCRIPTION}`,
   ...posts.map((p) => `- [${line(p.title)}](${seo.SITE_URL}${seo.blogPath(p.slug)})${p.excerpt ? `: ${line(p.excerpt)}` : ''}`),
   `- [Resume (PDF)](${seo.SITE_URL}/resume.pdf)`,
+  '',
+  '## Open source: Vue Scheduler',
+  '',
+  ...vsPages.map((vp) => `- [${line(vp.meta.title)}](${seo.SITE_URL}${vp.path}): ${line(vp.meta.description)}`),
+  `- [Live demo](${seo.SITE_URL}/demos/vue-scheduler/)`,
   '',
 ].join('\n');
 write('llms.txt', llms);

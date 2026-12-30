@@ -1,3 +1,4 @@
+import { VS, LANDING_META, GUIDES, guidePath } from './vueScheduler';
 // Shared SEO helpers — used by the client (useSeo) and by the build-time
 // prerender script (scripts/prerender.mjs), so both emit the same metadata.
 
@@ -277,3 +278,19 @@ export function blogPostJsonLd(post) {
     ],
   };
 }
+
+// ---- /vue-scheduler (open-source package landing page and guides) ----
+// JSON-LD for these pages is in vueSchedulerContent.js (page-only chunk).
+export const ogAuthor = author;
+const VS_IMAGE = `${SITE_URL}/images/vue-scheduler/cover.jpg`;
+
+export const vueSchedulerMeta = () => ({ ...LANDING_META, path: VS.path, image: VS_IMAGE });
+
+export const vueSchedulerGuideMeta = (g) => ({
+  title: `${g.title} | Vue Scheduler`,
+  description: g.description,
+  path: guidePath(g),
+  image: VS_IMAGE,
+});
+
+export const vueSchedulerPaths = () => [VS.path, ...GUIDES.map(guidePath)];
