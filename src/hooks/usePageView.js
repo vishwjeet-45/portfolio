@@ -19,7 +19,7 @@ import { useEffect } from 'react';
 export const IGNORE_KEY = 'pv_ignore';
 const PREFIX = 'pv:';
 
-function shouldSkip() {
+export function shouldSkip() {
   if (import.meta.env.DEV || typeof window === 'undefined') return true;
   try {
     if (localStorage.getItem(IGNORE_KEY) === '1') return true;

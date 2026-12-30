@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { collection, getDocs, onSnapshot } from 'firebase/firestore';
-import { BarChart3, Eye, Users, FolderKanban, FileText, Home, BookOpen } from 'lucide-react';
+import { collection, getCountFromServer, getDocs, onSnapshot, query, where } from 'firebase/firestore';
+import { BarChart3, Eye, Users, FolderKanban, FileText, Home, BookOpen, Download, MessageCircle, Mail, Phone, Send, MonitorPlay } from 'lucide-react';
 import { adminDb as db } from '../adminDb';
 import { useContent } from '../../context/ContentContext';
 import { projectSlug } from '../../seo';
@@ -93,6 +93,7 @@ export default function AnalyticsAdmin() {
   const [counters, setCounters] = useState(null);
   const [posts, setPosts] = useState([]);
   const [error, setError] = useState('');
+  const [queries, setQueries] = useState(null);
   const [ignoreMe, setIgnoreMe] = useState(() => localStorage.getItem(IGNORE_KEY) === '1');
 
   useEffect(() => {
@@ -101,6 +102,10 @@ export default function AnalyticsAdmin() {
       (snap) => setCounters(snap.docs.map((d) => d.data())),
       () => setError('Analytics load nahi ho paye — Firestore rules publish kiye hain? (ADMIN_SETUP.md dekho)')
     );
+    // Contact form submissions = the saved queries (Admin → Queries).
+    getCountFromServer(query(collection(db, 'private'), where('kind', '==', 'query')))
+      .then((snap) => setQueries(snap.data().count))
+      .catch(() => {});
     getDocs(collection(db, 'blogs'))
       .then((snap) => setPosts(snap.docs.map((d) => ({ slug: d.id, title: d.data().title, published: d.data().published }))))
       .catch(() => {});
@@ -158,6 +163,26 @@ export default function AnalyticsAdmin() {
             <StatCard icon={FileText} label="Blog post views" value={sum(blogRows)} hint="Sabhi blog posts milake" />
             <StatCard icon={BookOpen} label="Blog list views" value={blogList.views} hint={`${fmt(blogList.visitors)} visitors · /blog`} />
           </div>
+
+          <section className="mt-8">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-text mb-1">
+              <Send size={15} className="text-amber" /> Actions
+            </h3>
+            <p className="text-[11px] text-text-dim mb-3">Clicks = kitni baar click hua · visitors = kitne alag browsers ne kiya. (Ye tracking 30 Dec 2026 se shuru hui.)</p>
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+              <StatCard icon={Send} label="Contact form submissions" value={queries} hint="Queries tab me saved messages" />
+              {[
+                ['cv-download', Download, 'CV downloads'],
+                ['whatsapp-click', MessageCircle, 'WhatsApp clicks'],
+                ['email-click', Mail, 'Email clicks'],
+                ['phone-click', Phone, 'Phone clicks'],
+                ['demo-open', MonitorPlay, 'Live demo opens'],
+              ].map(([slug, Icon, label]) => {
+                const c = one('event', slug);
+                return <StatCard key={slug} icon={Icon} label={label} value={c.views} hint={`${fmt(c.visitors)} visitors · last: ${fmtDate(c.lastViewedAt)}`} />;
+              })}
+            </div>
+          </section>
 
           <CounterTable title="Projects" icon={FolderKanban} rows={projectRows} empty="Koi project nahi hai." />
           <CounterTable title="Blog posts" icon={FileText} rows={blogRows} empty="Koi blog post nahi hai." />

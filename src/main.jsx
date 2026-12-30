@@ -9,6 +9,7 @@ import '@fontsource/space-mono/700.css'
 import './index.css'
 import App from './App.jsx'
 import { ContentProvider } from './context/ContentContext.jsx'
+import { installClickTracking } from './track'
 
 const app = (
   <StrictMode>
@@ -27,3 +28,6 @@ const app = (
 const root = document.getElementById('root')
 if (root.firstElementChild) hydrateRoot(root, app)
 else createRoot(root).render(app)
+
+// CV download / WhatsApp / email / phone / demo clicks → Admin → Analytics.
+installClickTracking()
