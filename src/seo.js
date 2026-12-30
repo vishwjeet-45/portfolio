@@ -287,7 +287,7 @@ const VS_IMAGE = `${SITE_URL}/images/vue-scheduler/cover.jpg`;
 export const vueSchedulerMeta = () => ({ ...LANDING_META, path: VS.path, image: VS_IMAGE });
 
 export const vueSchedulerGuideMeta = (g) => ({
-  title: `${g.title} | Vue Scheduler`,
+  title: g.title,
   description: g.description,
   path: guidePath(g),
   image: VS_IMAGE,

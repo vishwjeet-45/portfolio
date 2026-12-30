@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ExternalLink, ImageOff, Check, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ExternalLink, ImageOff, Check, ChevronRight } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import NotFound from './NotFound';
 import ShareButton from './ShareButton';
@@ -237,13 +237,17 @@ export default function ProjectDetail() {
               <div>
                 <h2 className="text-[12px] uppercase tracking-wider text-text-dim mb-2">Links</h2>
                 <ul className="flex flex-col gap-2">
-                  {project.links.map(({ label, href }) => (
-                    <li key={label}>
-                      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-teal hover:underline">
-                        <ExternalLink size={14} aria-hidden="true" /> {label}
-                      </a>
-                    </li>
-                  ))}
+                  {project.links.map(({ label, href }) => {
+                    // Links to this site ("/vue-scheduler", "/demos/…") open in the same tab.
+                    const internal = href?.startsWith('/');
+                    return (
+                      <li key={label}>
+                        <a href={href} {...(internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-teal hover:underline">
+                          {internal ? <ArrowRight size={14} aria-hidden="true" /> : <ExternalLink size={14} aria-hidden="true" />} {label}
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}

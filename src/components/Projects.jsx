@@ -116,19 +116,22 @@ function ProjectsSection({ heading, items }) {
                       <Link to={projectPath(p)} className="inline-flex items-center gap-1.5 text-teal hover:underline">
                         Details<span className="sr-only"> — {p.name.split(' — ')[0]}</span> <ArrowRight size={15} aria-hidden="true" />
                       </Link>
-                      {(p.links || []).map(({ label, href }) => (
-                        <a
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-amber hover:underline"
-                        >
-                          {/github/i.test(label) ? <FolderGit2 size={14} aria-hidden="true" /> : <ExternalLink size={14} aria-hidden="true" />}
-                          {label}
-                          <span className="sr-only"> — {p.name.split(' — ')[0]} (opens in a new tab)</span>
-                        </a>
-                      ))}
+                      {(p.links || []).map(({ label, href }) => {
+                        // Links to this site ("/vue-scheduler", "/demos/…") open in the same tab.
+                        const internal = href?.startsWith('/');
+                        return (
+                          <a
+                            key={label}
+                            href={href}
+                            {...(internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                            className="inline-flex items-center gap-1.5 text-amber hover:underline"
+                          >
+                            {/github/i.test(label) ? <FolderGit2 size={14} aria-hidden="true" /> : internal ? <ArrowRight size={14} aria-hidden="true" /> : <ExternalLink size={14} aria-hidden="true" />}
+                            {label}
+                            <span className="sr-only"> — {p.name.split(' — ')[0]}{internal ? '' : ' (opens in a new tab)'}</span>
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </article>
