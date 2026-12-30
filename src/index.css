@@ -123,7 +123,8 @@
   .prose-blog blockquote { border-left: 3px solid var(--color-amber); padding: .4em 0 .4em 1.1em; color: var(--color-text); font-style: italic; background: rgba(255, 159, 46, 0.05); border-radius: 0 10px 10px 0; }
   .prose-blog :not(pre) > code { font-family: var(--font-mono); font-size: .86em; color: var(--color-amber); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); padding: .1em .4em; border-radius: 6px; }
   .prose-blog pre { font-family: var(--font-mono); font-size: 14px; line-height: 1.65; background: #0A1128; border: 1px solid var(--color-line); border-radius: 14px; padding: 1.1em 1.25em; overflow-x: auto; color: #DCE4FF; }
-  .prose-blog img { width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
+  /* Tall screenshots (phones) are capped in height and centred; wide ones still fill the column. */
+  .prose-blog img { display: block; width: auto; max-width: 100%; max-height: 760px; height: auto; margin-inline: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
   .prose-blog p > img { margin: .4em 0; }
   .prose-blog figcaption { margin-top: .5em; text-align: center; font-size: 14px; color: var(--color-text-dim); }
   .prose-blog hr { border: 0; height: 1px; background: var(--color-line); margin: 2.2em 0; }
