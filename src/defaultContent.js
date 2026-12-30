@@ -68,10 +68,28 @@ export const defaultContent = {
 
   about: {
     heading: 'About Me',
+    // Big headline; the highlight part is shown in the blue gradient.
+    headline: 'I build Laravel & Vue systems that',
+    headlineHighlight: 'stay fast at scale',
+    // Short intro under the headline. Wrap words in **double stars** to make them bold.
+    lead:
+      'Full Stack Developer with **3.5+ years** building multi-tenant SaaS, REST APIs and mobile apps. My biggest project is **Support on Wheels**, an NDIS platform with one database per provider, realtime updates and a React Native app for three user roles.',
+    // Small cards on the photo. Leave a title empty to hide that card.
+    currentRole: { badge: 'DDT', title: 'Full Stack Developer', sub: 'DDT Software · since Sep 2025' },
+    availability: { title: 'Open to work', sub: 'Delhi NCR / Remote' },
+    bringHeading: 'What I bring to a team',
+    bringSub: 'Four things I do every week',
+    // icon: architecture | performance | mobile | deploy
+    bring: [
+      { icon: 'architecture', title: 'SaaS architecture', desc: 'Multi-tenant Laravel with one database per tenant, split into clear modules.', tags: ['stancl/tenancy', '9 modules', 'RBAC'] },
+      { icon: 'performance', title: 'Performance tuning', desc: 'Indexes and queries on 40M-row tables, plus fixing PHP-FPM pool exhaustion.', tags: ['MSSQL', 'PostgreSQL', 'Redis'] },
+      { icon: 'mobile', title: 'Web + mobile, end to end', desc: 'One Laravel API behind a Vue web app and a React Native app, with realtime updates.', tags: ['Vue 3', 'React Native', 'Reverb'] },
+      { icon: 'deploy', title: 'Deploy & open source', desc: 'AWS servers with CI/CD, and two packages others install: vue-scheduler and JobBot.', tags: ['AWS', 'GitHub Actions', 'npm'] },
+    ],
     // About photo — empty means the bundled photo is used.
     photoUrl: '',
     philosophy:
-      'I care about software that stays easy to change and fast in production: clear module boundaries, one well-defined API contract shared by web and mobile, and databases tuned for real data volumes.',
+      'I care about code that stays easy to change: clear module boundaries, one API contract for web and mobile, and databases tuned for real data.',
     strengths: ['Clean, maintainable code', 'Problem solving', 'Performance tuning', 'Team player'],
     // Real numbers from my resume — keep these factual.
     stats: [
