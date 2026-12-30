@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, ImageOff, Check, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ExternalLink, ImageOff, Check, ChevronRight } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import NotFound from './NotFound';
 import ShareButton from './ShareButton';
@@ -18,6 +18,65 @@ function findProject(items, slug) {
   // Old URLs were /projects/<index> — still resolve them, then redirect.
   if (/^\d+$/.test(slug) && items[Number(slug)]) return { project: items[Number(slug)], index: Number(slug), legacy: true };
   return { project: null, index: -1, legacy: false };
+}
+
+// Results: [{ value: '780+', label: 'API routes in production' }].
+function Results({ items }) {
+  const list = (items || []).filter((r) => r?.value && r?.label);
+  if (!list.length) return null;
+  return (
+    <section aria-labelledby="results-title" className="mb-10">
+      <h2 id="results-title" className="text-[22px] font-bold mb-4">Results</h2>
+      <dl className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px,1fr))' }}>
+        {list.map((r) => (
+          <div key={`${r.value}-${r.label}`} className="glass rounded-2xl p-5 flex flex-col-reverse">
+            <dt className="text-[13.5px] text-text-dim mt-1.5 leading-snug">{r.label}</dt>
+            <dd className="text-[28px] font-extrabold leading-none text-gradient">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+// Architecture: one line per layer, top to bottom — "Layer: part, part".
+// Drawn as stacked boxes with arrows; it stays readable on a phone.
+function parseLayers(lines) {
+  return (lines || [])
+    .map((line) => {
+      const i = line.indexOf(':');
+      const title = (i > -1 ? line.slice(0, i) : '').trim();
+      const parts = (i > -1 ? line.slice(i + 1) : line).split(',').map((x) => x.trim()).filter(Boolean);
+      return { title, parts };
+    })
+    .filter((l) => l.parts.length);
+}
+
+function Architecture({ lines, name }) {
+  const layers = parseLayers(lines);
+  if (layers.length < 2) return null;
+  return (
+    <section aria-labelledby="architecture-title" className="mb-10">
+      <h2 id="architecture-title" className="text-[22px] font-bold mb-4">Architecture</h2>
+      <figure className="glass rounded-2xl p-4 sm:p-6">
+        <ol className="flex flex-col items-stretch" aria-label={`${name} architecture, top to bottom`}>
+          {layers.map((l, i) => (
+            <li key={`${l.title}-${i}`} className="flex flex-col items-center">
+              <div className="w-full rounded-xl border border-white/10 bg-bg/40 p-3 sm:p-4 sm:flex sm:items-center sm:gap-4">
+                {l.title && <p className="text-[11.5px] font-mono font-bold uppercase tracking-wider text-amber mb-2 sm:mb-0 sm:w-36 sm:shrink-0">{l.title}</p>}
+                <ul className="flex flex-wrap gap-2">
+                  {l.parts.map((part) => (
+                    <li key={part} className="text-[13.5px] text-text bg-blue/10 border border-blue/30 px-3 py-1.5 rounded-lg">{part}</li>
+                  ))}
+                </ul>
+              </div>
+              {i < layers.length - 1 && <ArrowDown size={20} className="my-1.5 text-teal" aria-hidden="true" />}
+            </li>
+          ))}
+        </ol>
+      </figure>
+    </section>
+  );
 }
 
 function ProjectSeo({ project }) {
@@ -190,6 +249,9 @@ export default function ProjectDetail() {
             )}
           </aside>
         </div>
+
+        <Results items={project.results} />
+        <Architecture lines={project.architecture} name={shortName} />
 
         {listSections.length > 0 && (
           <div className="grid gap-5 mb-10" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(290px,1fr))' }}>

@@ -29,6 +29,8 @@ export default function ProjectsEditor({ value, onChange }) {
           responsibilities: [],
           challenges: [],
           outcome: '',
+          results: [],
+          architecture: [],
           screenshots: [],
           videoUrl: '',
         }}
@@ -56,6 +58,18 @@ export default function ProjectsEditor({ value, onChange }) {
           { key: 'responsibilities', label: 'My contribution (detail page)', type: 'stringlist' },
           { key: 'challenges', label: 'Challenges & solutions (detail page)', type: 'stringlist' },
           { key: 'outcome', label: 'Outcome / impact (detail page)', type: 'textarea' },
+          {
+            key: 'results',
+            label: 'Results — numbers (detail page, e.g. "780+" / "API routes in production")',
+            type: 'metrics',
+            helpText: 'Sirf asli, measure kiye hue numbers. Before/after ho to label me likho, jaise "Sync time: 40 min → 4 min".',
+          },
+          {
+            key: 'architecture',
+            label: 'Architecture diagram — ek line = ek layer, upar se neeche (format: "Layer: part 1, part 2")',
+            type: 'stringlist',
+            helpText: 'Jaise "Clients: Vue web app, React Native app" → "API: Laravel, Sanctum" → "Data: PostgreSQL, Redis". Website par boxes aur arrows ka diagram banega.',
+          },
           { key: 'screenshots', label: 'Screenshots (up to 8, gallery on detail page)', type: 'imagelist' },
           {
             key: 'videoUrl',

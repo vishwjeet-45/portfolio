@@ -130,7 +130,29 @@ export default function RepeaterEditor({ items = [], onChange, fields, emptyItem
               );
             }
             if (f.type === 'stringlist') {
-              return <StringListField key={f.key} label={f.label} value={val || []} onChange={(v) => update(idx, f.key, v)} />;
+              return (
+                <div key={f.key}>
+                  <StringListField label={f.label} value={val || []} onChange={(v) => update(idx, f.key, v)} />
+                  {f.helpText && <p className="text-[11px] text-text-dim -mt-3 mb-4">{f.helpText}</p>}
+                </div>
+              );
+            }
+            if (f.type === 'metrics') {
+              // [{ value: '780+', label: 'API routes' }] — the Results strip on a project page
+              return (
+                <div key={f.key}>
+                <PairListField
+                  label={f.label}
+                  value={val || []}
+                  onChange={(v) => update(idx, f.key, v)}
+                  keyA="value"
+                  keyB="label"
+                  placeholderA="780+"
+                  placeholderB="What the number means"
+                />
+                {f.helpText && <p className="text-[11px] text-text-dim -mt-3 mb-4">{f.helpText}</p>}
+                </div>
+              );
             }
             if (f.type === 'linklist') {
               return (
