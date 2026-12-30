@@ -28,7 +28,8 @@ import { uploadToCloudinary } from '../../cloudinary';
 import Markdown from '../../components/blog/Markdown';
 import { formatDate, readingMinutes, sortPosts } from '../../blog';
 import { starterPosts } from '../starterPosts';
-import { blogPath, slugify } from '../../seo';
+import { blogPath, projectSlug, slugify } from '../../seo';
+import { useContent } from '../../context/ContentContext';
 
 // Blog posts are separate Firestore documents (collection `blogs`, document
 // ID = slug), saved from here directly — not with the dashboard's
@@ -45,6 +46,7 @@ const emptyPost = () => ({
   coverImage: '',
   coverAlt: '',
   tags: '',
+  relatedProject: '',
   publishedAt: today(),
   content: '',
   published: false,
@@ -53,6 +55,7 @@ const emptyPost = () => ({
 const inputClass = 'w-full px-3 py-2 rounded-lg bg-bg border border-line text-text text-sm outline-none focus:border-teal';
 
 function PostEditor({ initial, originalSlug, hookUrl, onDone }) {
+  const projects = (useContent().content.projects?.items || []).filter((p) => !p.hidden && p.name);
   const [form, setForm] = useState(initial);
   const [slugEdited, setSlugEdited] = useState(Boolean(originalSlug));
   const [preview, setPreview] = useState(false);
@@ -131,6 +134,7 @@ function PostEditor({ initial, originalSlug, hookUrl, onDone }) {
         coverImage: form.coverImage || '',
         coverAlt: form.coverAlt.trim(),
         tags: form.tags.split(',').map((t) => t.trim()).filter(Boolean),
+        relatedProject: form.relatedProject || '',
         publishedAt: form.publishedAt || today(),
         content: form.content,
         published: Boolean(form.published),
@@ -248,6 +252,18 @@ function PostEditor({ initial, originalSlug, hookUrl, onDone }) {
           <label className="block text-xs text-text-dim mb-1 font-mono">Publish date</label>
           <input type="date" value={form.publishedAt} onChange={(e) => set('publishedAt')(e.target.value)} className={inputClass} />
         </div>
+      </div>
+
+      <div className="mb-4">
+        <label htmlFor="blog-related" className="block text-xs text-text-dim mb-1 font-mono">Related project (post ke end me card + "Hire me")</label>
+        <select id="blog-related" value={form.relatedProject || ''} onChange={(e) => set('relatedProject')(e.target.value)} className={`${inputClass} [color-scheme:dark]`}>
+          <option value="">— None —</option>
+          {projects.map((p) => (
+            <option key={projectSlug(p)} value={projectSlug(p)}>
+              {p.name.split(' — ')[0]}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="mb-2 flex items-center justify-between gap-3">
@@ -388,6 +404,7 @@ export default function BlogAdmin() {
         ...emptyPost(),
         ...post,
         tags: (post.tags || []).join(', '),
+        relatedProject: post.relatedProject || '',
         coverAlt: post.coverAlt || '',
         excerpt: post.excerpt || '',
         content: post.content || '',

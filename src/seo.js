@@ -84,6 +84,8 @@ export function projectMeta(project) {
 // A project's first screenshot as a 1200x630 JPEG banner (Cloudinary crops
 // it); falls back to the site banner.
 export function ogImage(url, gravity = 'north') {
+  // Images bundled with the site (public/…): usable as-is when they're JPG/PNG.
+  if (/^\/[^/].*\.(jpe?g|png)$/i.test(url || '')) return `${SITE_URL}${url}`;
   if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) return OG_IMAGE;
   return url.replace('/image/upload/', `/image/upload/c_fill,g_${gravity},w_1200,h_630,f_jpg,q_80/`);
 }

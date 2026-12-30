@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, MessageSquare } from 'lucide-react';
 import Header from '../Header';
 import Footer from '../Footer';
 import NotFound from '../NotFound';
@@ -11,7 +11,43 @@ import useSeo from '../../hooks/useSeo';
 import usePageView from '../../hooks/usePageView';
 import { useInitialBlog } from '../../context/BlogContext';
 import { fetchPost } from '../../blog';
-import { blogPath, blogPostMeta, optimizedImage } from '../../seo';
+import { blogPath, blogPostMeta, optimizedImage, projectPath, projectSlug } from '../../seo';
+import { useContent } from '../../context/ContentContext';
+
+// End of every article: the related project (Admin → Blog → "Related
+// project") and a short hire-me box for both job offers and freelance work.
+function PostFooterCta({ slug }) {
+  const { content } = useContent();
+  const project = slug ? (content.projects?.items || []).find((p) => !p.hidden && projectSlug(p) === slug) : null;
+  const shot = project?.screenshots?.[0];
+  return (
+    <div className="mt-14 grid gap-4">
+      {project && (
+        <Link to={projectPath(project)} className="group glass glass-hover rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+          {shot && (
+            <img src={optimizedImage(shot, 240)} alt="" width={120} height={80} loading="lazy" className="hidden sm:block w-[120px] h-[80px] rounded-lg object-cover object-top border border-white/10 shrink-0" />
+          )}
+          <span className="min-w-0">
+            <span className="block text-[11.5px] font-mono uppercase tracking-wider text-amber">Related project</span>
+            <span className="block text-[17px] font-bold text-text group-hover:text-teal">{project.name.split(' — ')[0]}</span>
+            {project.desc && <span className="block text-[13.5px] text-text-dim line-clamp-2">{project.desc}</span>}
+          </span>
+          <ArrowRight size={18} className="ml-auto shrink-0 text-teal" aria-hidden="true" />
+        </Link>
+      )}
+      <aside aria-label="Work with me" className="rounded-2xl border border-teal/30 bg-gradient-to-br from-blue/15 to-teal/10 p-5 sm:p-6">
+        <p className="text-[18px] font-bold text-text">Need a Laravel & Vue.js developer?</p>
+        <p className="mt-1 text-[14.5px] text-text-body">I'm open to full-time roles and freelance projects — SaaS platforms, REST APIs, dashboards and mobile apps.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href="/#contact" className="btn-primary">
+            <MessageSquare size={16} aria-hidden="true" /> Hire me
+          </a>
+          <a href="/#projects" className="btn-outline">See my projects</a>
+        </div>
+      </aside>
+    </div>
+  );
+}
 
 function PostSeo({ post }) {
   useSeo(blogPostMeta(post));
@@ -113,6 +149,8 @@ export default function BlogPost() {
             )}
 
             <Markdown source={post.content} />
+
+            <PostFooterCta slug={post.relatedProject} />
 
             <div className="mt-14 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
               <Link to="/blog" className="btn-outline">
