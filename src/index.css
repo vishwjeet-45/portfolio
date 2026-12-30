@@ -199,3 +199,18 @@
     .glass-hover:hover { transform: none; }
   }
 }
+
+/* Skill → project flow diagram (SkillFlow.jsx). */
+.skillflow { padding: 4px; }
+.skillflow .colh { fill: var(--color-text-dim); font-weight: 700; text-anchor: middle; letter-spacing: .02em; }
+.skillflow .lk path { fill: none; stroke: rgba(151, 166, 200, .22); stroke-width: 1.4; }
+.skillflow .pk { fill: #C9D3EE; }
+.skillflow .pk.alt { fill: #fff; }
+.skillflow .nd text { text-anchor: middle; font-weight: 700; }
+.skillflow .src rect { fill: rgba(255, 255, 255, .06); stroke: rgba(255, 255, 255, .14); }
+.skillflow .src text { fill: var(--color-text); font-weight: 600; }
+.skillflow .mid rect { fill: #2F5BEA; }
+.skillflow .mid text { fill: #fff; }
+.skillflow .out rect { fill: #EEF2FF; }
+.skillflow .out text { fill: #0C1430; }
+@media (prefers-reduced-motion: reduce) { .skillflow circle { display: none; } }

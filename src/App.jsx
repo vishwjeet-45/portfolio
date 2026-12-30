@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
+import SkillFlow from './components/SkillFlow';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -46,6 +47,7 @@ function Portfolio() {
       <Header />
       <main id="main">
         <Hero />
+        <SkillFlow />
         <Skills />
         <About />
         <Experience />
