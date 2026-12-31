@@ -73,7 +73,7 @@ function Avatar({ size = 36 }) {
   );
 }
 
-export default function ChatPanel({ open, onClose }) {
+export default function ChatPanel({ open, side = 'left', onClose }) {
   const { content } = useContent();
   const cfg = content.chatbot || {};
   const hero = content.hero || {};
@@ -268,7 +268,7 @@ export default function ChatPanel({ open, onClose }) {
       role="dialog"
       aria-modal="false"
       aria-label={cfg.title || 'Chat assistant'}
-      className={`chat-panel fixed z-[60] inset-0 sm:inset-auto sm:right-6 sm:bottom-6 sm:w-[400px] sm:h-[min(660px,calc(100dvh-48px))] ${open ? 'flex' : 'hidden'} flex-col bg-bg sm:rounded-2xl border-0 sm:border border-[rgba(120,150,255,0.22)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden`}
+      className={`chat-panel fixed z-[60] inset-0 sm:inset-auto ${side === 'left' ? 'sm:left-6' : 'sm:right-6'} sm:bottom-6 sm:w-[400px] sm:h-[min(660px,calc(100dvh-48px))] ${open ? 'flex' : 'hidden'} flex-col bg-bg sm:rounded-2xl border-0 sm:border border-[rgba(120,150,255,0.22)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden`}
     >
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-line bg-bg-raised">
