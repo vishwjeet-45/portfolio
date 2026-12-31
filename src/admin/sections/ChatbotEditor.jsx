@@ -250,7 +250,7 @@ export default function ChatbotEditor({ value = {}, onChange }) {
       <TextAreaField label="Greeting bubble text" value={value.teaser} onChange={set('teaser')} rows={2} />
       <TextField label="Greeting delay (seconds)" value={String(value.teaserDelay ?? 4)} onChange={(v) => set('teaserDelay')(Number(v.replace(/\D/g, '')) || 4)} />
       <ToggleField
-        label="Open the chat by itself on large screens (instead of the bubble)"
+        label="Open the chat window by itself (small size) instead of showing the bubble"
         checked={Boolean(value.autoOpen)}
         onChange={set('autoOpen')}
         helpText="Browsers don't allow sound before the visitor clicks, so the first answer is text. Voice starts once they use the mic or the speaker button."

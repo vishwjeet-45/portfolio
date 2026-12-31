@@ -13,7 +13,6 @@ const loadPanel = () => import('./chat/ChatPanel');
 const ChatPanel = lazy(loadPanel);
 
 const TEASER_KEY = 'chat:teaser-dismissed';
-const OPENED_KEY = 'chat:opened';
 const session = {
   get: (k) => {
     try {
@@ -47,10 +46,11 @@ export default function ChatWidget() {
 
   // Teaser bubble (or auto-open on large screens) a few seconds after landing.
   useEffect(() => {
-    if (!mounted || hidden || session.get(TEASER_KEY) || session.get(OPENED_KEY)) return;
+    // Shown on every page load; only the bubble's × hides it (for this tab).
+    if (!mounted || hidden || session.get(TEASER_KEY)) return;
     const delay = Math.max(1, Number(cfg.teaserDelay) || 4) * 1000;
     const t = setTimeout(() => {
-      if (cfg.autoOpen && window.innerWidth >= 1024) openChat();
+      if (cfg.autoOpen) openChat();
       else if (cfg.showTeaser !== false && cfg.teaser) {
         setTeaser(true);
         loadPanel(); // warm up, so opening is instant
@@ -64,7 +64,6 @@ export default function ChatWidget() {
     setTeaser(false);
     setLoaded(true);
     setOpen(true);
-    session.set(OPENED_KEY);
     track('chat-open');
   }
   function dismissTeaser() {

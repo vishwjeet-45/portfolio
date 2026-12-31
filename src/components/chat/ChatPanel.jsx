@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp, Mail, Mic, Phone, RotateCcw, Square, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowUp, Mail, Mic, Phone, Maximize2, Minimize2, RotateCcw, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { useContent } from '../../context/ContentContext';
 import { buildFacts, DEFAULT_SUGGESTIONS, localAnswer } from '../../chatbot/knowledge';
@@ -95,6 +95,9 @@ export default function ChatPanel({ open, side = 'left', onClose }) {
     }
   });
 
+  // Compact window by default; the header button maximizes it (full screen
+  // on phones, almost full window on larger screens) and back.
+  const [max, setMax] = useState(false);
   const abortRef = useRef(null);
   const stopMicRef = useRef(null);
   const heardRef = useRef('');
@@ -113,24 +116,29 @@ export default function ChatPanel({ open, side = 'left', onClose }) {
   }, [messages, open]);
 
   // Open: focus the input (not on phones: the keyboard would cover the
-  // answer), lock page scroll on phones, close on Escape.
+  // answer). Escape restores a maximized window, then closes it.
   useEffect(() => {
     if (!open) return;
-    const phone = window.innerWidth < 640;
-    if (!phone) setTimeout(() => inputRef.current?.focus(), 50);
-    const prev = document.body.style.overflow;
-    if (phone) document.body.style.overflow = 'hidden';
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    if (window.innerWidth >= 640) setTimeout(() => inputRef.current?.focus(), 50);
+    const onKey = (e) => e.key === 'Escape' && (max ? setMax(false) : onClose());
     window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose, max]);
+
+  // Maximized on a phone: the page behind it shouldn't scroll.
+  useEffect(() => {
+    if (!open || !max || window.innerWidth >= 640) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
     };
-  }, [open, onClose]);
+  }, [open, max]);
 
   // Closing the window stops voice and the mic.
   useEffect(() => {
     if (open) return;
+    setMax(false);
     stopSpeaking();
     setSpeakingId(null);
     stopMicRef.current?.();
@@ -268,7 +276,11 @@ export default function ChatPanel({ open, side = 'left', onClose }) {
       role="dialog"
       aria-modal="false"
       aria-label={cfg.title || 'Chat assistant'}
-      className={`chat-panel fixed z-[60] inset-0 sm:inset-auto ${side === 'left' ? 'sm:left-6' : 'sm:right-6'} sm:bottom-6 sm:w-[400px] sm:h-[min(660px,calc(100dvh-48px))] ${open ? 'flex' : 'hidden'} flex-col bg-bg sm:rounded-2xl border-0 sm:border border-[rgba(120,150,255,0.22)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden`}
+      className={`chat-panel fixed z-[60] ${
+        max
+          ? 'inset-0 sm:inset-6 sm:rounded-2xl sm:border'
+          : `inset-x-3 bottom-3 h-[min(540px,calc(100dvh-96px))] rounded-2xl border sm:inset-x-auto sm:bottom-6 sm:w-[390px] sm:h-[min(600px,calc(100dvh-48px))] ${side === 'left' ? 'sm:left-6' : 'sm:right-6'}`
+      } ${open ? 'flex' : 'hidden'} flex-col bg-bg border-[rgba(120,150,255,0.22)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden`}
     >
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-line bg-bg-raised">
@@ -297,7 +309,17 @@ export default function ChatPanel({ open, side = 'left', onClose }) {
             <RotateCcw size={17} />
           </button>
         )}
-        <button type="button" onClick={onClose} title="Close" aria-label="Close chat" className="p-2 rounded-full text-text-dim hover:text-text hover:bg-white/5">
+        <button
+          type="button"
+          onClick={() => setMax((m) => !m)}
+          title={max ? 'Restore size' : 'Maximize'}
+          aria-label={max ? 'Restore chat window size' : 'Maximize chat window'}
+          aria-pressed={max}
+          className="p-2 rounded-full text-text-dim hover:text-text hover:bg-white/5"
+        >
+          {max ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+        </button>
+        <button type="button" onClick={onClose} title="Minimize" aria-label="Minimize chat" className="p-2 rounded-full text-text-dim hover:text-text hover:bg-white/5">
           <X size={19} />
         </button>
       </div>
