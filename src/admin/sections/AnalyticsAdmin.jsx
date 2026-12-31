@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { collection, getCountFromServer, getDocs, onSnapshot, query, where } from 'firebase/firestore';
-import { BarChart3, Eye, Users, FolderKanban, FileText, Home, BookOpen, Download, MessageCircle, Mail, Phone, Send, MonitorPlay } from 'lucide-react';
+import { BarChart3, Eye, Users, FolderKanban, FileText, Home, BookOpen, Download, MessageCircle, Mail, Phone, Send, MonitorPlay, Sparkles, MessageSquare, WifiOff } from 'lucide-react';
 import { adminDb as db } from '../adminDb';
 import { useContent } from '../../context/ContentContext';
 import { projectSlug } from '../../seo';
@@ -177,6 +177,9 @@ export default function AnalyticsAdmin() {
                 ['email-click', Mail, 'Email clicks'],
                 ['phone-click', Phone, 'Phone clicks'],
                 ['demo-open', MonitorPlay, 'Live demo opens'],
+                ['chat-open', Sparkles, 'Chatbot opened'],
+                ['chat-question', MessageSquare, 'Chatbot questions'],
+                ['chat-offline', WifiOff, 'Answered without AI'],
               ].map(([slug, Icon, label]) => {
                 const c = one('event', slug);
                 return <StatCard key={slug} icon={Icon} label={label} value={c.views} hint={`${fmt(c.visitors)} visitors · last: ${fmtDate(c.lastViewedAt)}`} />;

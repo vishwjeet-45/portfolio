@@ -1,11 +1,12 @@
 // POST /api/track — counts visitor actions for Admin → Analytics:
-// CV downloads, WhatsApp / email / phone clicks and live-demo opens.
+// CV downloads, WhatsApp / email / phone clicks, live-demo opens and
+// chatbot use (chat opened, questions asked, answered without AI).
 // Sent by src/track.js with navigator.sendBeacon, body {"event": "...", "newVisitor": true}.
 //
 // Counters live next to the page views, as pageViews/event__<name>
 // ({ type: 'event', slug, views, visitors, lastViewedAt }). They are written
 // here with the admin SDK, so the public Firestore rules stay unchanged.
-const EVENTS = new Set(['cv-download', 'whatsapp-click', 'email-click', 'phone-click', 'demo-open']);
+const EVENTS = new Set(['cv-download', 'whatsapp-click', 'email-click', 'phone-click', 'demo-open', 'chat-open', 'chat-question', 'chat-offline']);
 
 const LIMIT = { max: 40, windowMs: 60 * 60 * 1000 };
 const hits = new Map(); // ip → timestamps (per warm instance; a light spam brake)

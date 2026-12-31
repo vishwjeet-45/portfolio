@@ -15,6 +15,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import NotFound from './components/NotFound';
 import WhatsAppButton from './components/WhatsAppButton';
+import ChatWidget from './components/ChatWidget';
 import useSeo from './hooks/useSeo';
 import usePageView from './hooks/usePageView';
 import { homeMeta } from './seo';
@@ -69,6 +70,7 @@ export default function App() {
   return (
     <>
     <WhatsAppButton />
+    <ChatWidget />
     <Routes>
       <Route path="/" element={<Portfolio />} />
       <Route path="/projects/:slug" element={page(<ProjectDetail />)} />

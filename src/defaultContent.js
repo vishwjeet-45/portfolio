@@ -492,6 +492,31 @@ export const defaultContent = {
     ],
   },
 
+  // Chat widget (src/components/ChatWidget.jsx) — Admin → Chatbot.
+  // The AI model and its API key are in Firestore private/chatbot instead.
+  chatbot: {
+    enabled: true,
+    launcherLabel: 'Ask about Vishwjeet',
+    showTeaser: true,
+    teaserDelay: 4,
+    teaser: "Hi! I'm Vishwjeet's AI assistant. Ask me anything about his experience, projects or skills.",
+    autoOpen: false,
+    title: "Vishwjeet's AI assistant",
+    subtitle: 'Type or use your voice',
+    welcome:
+      "Hi! I'm Vishwjeet's AI assistant. Ask me about the companies he has worked at, his projects, his skills or how to hire him. You can type, or tap the mic and ask out loud.",
+    suggestions: [
+      'Which companies has he worked at?',
+      'What are his main skills?',
+      'How does Support on Wheels work?',
+      'Is he open to new roles?',
+    ],
+    offlineNote: "The AI is busy right now, so here's a quick answer from Vishwjeet's profile.",
+    unknownAnswer: "I don't have that detail. Ask Vishwjeet directly, he usually replies quickly:",
+    contactPrompt: 'Talk to Vishwjeet directly',
+    readAloud: false,
+    extraInfo: '',
+  },
   footer: {
     heading: "Let's build something scalable.",
     subtext: 'Open to Full Stack / Laravel Developer roles and freelance projects — product and SaaS teams, remote or on-site in Delhi NCR, and clients worldwide.',

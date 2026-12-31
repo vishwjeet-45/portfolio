@@ -22,6 +22,7 @@ export default function ExperienceEditor({ value, onChange }) {
             type: 'image',
             helpText: 'Khaali chhodoge to website se logo apne aap aa jayega. Square logo sabse achha lagta hai.',
           },
+          { key: 'location', label: 'Company city (optional, the chatbot uses it), e.g. Noida', type: 'text' },
           { key: 'date', label: 'Date range', type: 'text' },
           { key: 'current', label: 'Currently working here?', type: 'checkbox' },
           { key: 'points', label: 'Responsibilities / bullet points', type: 'stringlist' },

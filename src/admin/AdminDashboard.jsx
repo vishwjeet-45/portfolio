@@ -26,6 +26,7 @@ import QueriesAdmin from './sections/QueriesAdmin';
 import SmtpAdmin from './sections/SmtpAdmin';
 import ComposeAdmin from './sections/ComposeAdmin';
 import ResumeAdmin from './sections/ResumeAdmin';
+import ChatbotEditor from './sections/ChatbotEditor';
 import { IGNORE_KEY } from '../hooks/usePageView';
 
 const TABS = [
@@ -52,6 +53,8 @@ const TABS = [
   { key: 'certifications', label: 'Certifications', Editor: CertificationsEditor },
   { key: 'education', label: 'Education', Editor: EducationEditor },
   { key: 'footer', label: 'Footer', Editor: FooterEditor },
+  // Widget texts use "Save changes"; the AI model card saves itself.
+  { key: 'chatbot', label: 'Chatbot', Editor: ChatbotEditor },
 ];
 
 export default function AdminDashboard() {
